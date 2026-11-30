@@ -33,7 +33,7 @@ function NavBar() {
 		{ label: t('settings'), to: CUSTOMER_SETTINGS_PATH },
 		{ label: t('myOrders'), to: CUSTOMER_ORDERS_PATH },
 	]
-	const restaurantLinks = [
+	const restaurantManagerLinks = [
 		{ label: t('orders'), to: RESTAURANT_ORDERS_PATH },
 		{ label: t('businessProfile'), to: RESTAURANT_PROFILE_PATH },
 	]
@@ -42,7 +42,7 @@ function NavBar() {
 		isAuthenticated,
 		isCustomer,
 		customerId,
-		isRestaurant,
+		isRestaurantManager,
 		isDeliveryAgent,
 		isLoading,
 		isLoggingOut,
@@ -103,10 +103,10 @@ function NavBar() {
 								onClick={logout}
 								disabled={isLoggingOut}
 							/>
-							{isRestaurant ? (
+							{isRestaurantManager ? (
 								<Dropdown
 									label={t('restaurant')}
-									links={restaurantLinks}
+									links={restaurantManagerLinks}
 									buttonClassName={styles.account}
 								/>
 							) : isCustomer || isDeliveryAgent ? (

@@ -1,6 +1,6 @@
 # Handle API errors the same way in every view
 
-**Version:** 3.0 · **Date:** 2026-11-27 · **Issue:** #51 · **Feature flag:** None. Built after `orderingEnabled` and `authEnabled` were removed (#34, #22)
+**Version:** 3.1 · **Date:** 2026-11-30 · **Issue:** #51 · **Feature flag:** None. Built after `orderingEnabled` and `authEnabled` were removed (#34, #22)
 
 ## Acceptance criteria
 
@@ -27,7 +27,7 @@ Copied from #51. The issue is the source: change the issue first, then this copy
 11. When a saved delivery address chosen at checkout no longer exists, checkout says "Den valgte adresse findes ikke længere. Din kurv er gemt. Vælg en anden adresse, eller indtast den manuelt."
 12. Login and register keep their own messages for `400`, `401`, `404` and `409`. A `403` and any other refusal show the general message, and a network failure shows the client's connection message from behaviour 8.
 13. When saving the customer's settings fails, the customer sees the general message, preceded by "Nogle ændringer er gemt." when part of the save succeeded. The reference appears once.
-14. When a restaurant user changes an order's status and gets a `404` or `409`, the order list is refreshed and the restaurant user sees "Ordren kan have ændret sig. Listen opdateres.", as a delivery agent does.
+14. When a restaurant manager changes an order's status and gets a `404` or `409`, the order list is refreshed and the restaurant manager sees "Ordren kan have ændret sig. Listen opdateres.", as a delivery agent does.
 15. Any other failed status change shows the general message on the restaurant's orders and on the delivery agent's orders.
 16. On a `5xx`, these views show the error reference under their own Danish heading: the restaurant directory and the homepage's featured restaurants, the restaurant's menu, the customer's settings when they fail to load, and the order notifications.
 17. On a `5xx`, the order confirmation, the customer's order list and detail, the restaurant's orders and the delivery agent's orders show the error reference with the general message.
@@ -88,8 +88,9 @@ Grilled together with #41, which stays separate. No glossary term: "Fejlreferenc
 
 ## Changelog
 
-| Version | Date       | Change                                                   | Issue |
-| ------- | ---------- | -------------------------------------------------------- | ----- |
-| 1.0     | 2026-11-26 | First version                                            | #51   |
-| 2.0     | 2026-11-26 | Show logout feedback on the homepage                     | -     |
-| 3.0     | 2026-11-27 | Show the Danish pause message for a maintenance response | #69   |
+| Version | Date       | Change                                                            | Issue |
+| ------- | ---------- | ----------------------------------------------------------------- | ----- |
+| 1.0     | 2026-11-26 | First version                                                     | #51   |
+| 2.0     | 2026-11-26 | Show logout feedback on the homepage                              | -     |
+| 3.0     | 2026-11-27 | Show the Danish pause message for a maintenance response          | #69   |
+| 3.1     | 2026-11-30 | Call the restaurant role restaurant manager, as the glossary does | #60   |

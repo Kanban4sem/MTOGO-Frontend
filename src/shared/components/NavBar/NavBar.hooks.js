@@ -11,7 +11,7 @@ export function useNavBar() {
 		isAuthenticated,
 		isCustomer,
 		customerId: isCustomer ? user.id : null,
-		isRestaurant: user?.role === USER_ROLES.RESTAURANT,
+		isRestaurantManager: user?.role === USER_ROLES.RESTAURANT,
 		isDeliveryAgent: user?.role === USER_ROLES.DELIVERY_AGENT,
 		isLoading,
 		isLoggingOut,
