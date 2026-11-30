@@ -1,0 +1,34 @@
+.dialog {
+	width: min(28rem, calc(100vw - 2rem));
+	padding: 1.5rem;
+	border: 1px solid var(--mtogo-border);
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-surface);
+	color: var(--mtogo-text-primary);
+}
+
+.dialog::backdrop {
+	background: rgb(17 24 39 / 45%);
+}
+
+.dialog h2 {
+	margin-top: 0;
+	font-size: 1.125rem;
+}
+
+.dialog p {
+	color: var(--mtogo-text-secondary);
+}
+
+.actions {
+	composes: actions from "../FormFooter/FormFooter.module.css";
+}
+
+.dialog ul {
+	padding-left: 1.25rem;
+	color: var(--mtogo-text-primary);
+}
+
+.dialog li + li {
+	margin-top: 0.5rem;
+}

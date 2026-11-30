@@ -22,6 +22,9 @@ export const RESTAURANT_ORDERS_PATH = '/restaurant/orders'
 export const RESTAURANT_PROFILE_PATH = '/restaurant/profile'
 export const DASHBOARD_PATH = '/dashboard'
 export const DASHBOARD_ORDERS_PATH = `${DASHBOARD_PATH}/orders`
+// The admin's pages. /dashboard is the delivery agent's.
+export const ADMIN_PATH = '/admin'
+export const ADMIN_COMMISSION_SCALES_PATH = `${ADMIN_PATH}/commission-scales`
 export const CUSTOMER_ORDER_ROUTE = `${CUSTOMER_ORDERS_PATH}/:orderId`
 export const ORDER_FEEDBACK_SECTION_ID = 'feedback'
 

@@ -1,0 +1,118 @@
+.page {
+	display: grid;
+	gap: 1rem;
+	min-width: 0;
+}
+
+.heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.heading h1,
+.note {
+	margin: 0;
+}
+
+.note {
+	color: var(--mtogo-text-secondary);
+}
+
+.page h2 {
+	margin: 1rem 0 0.75rem;
+	font-size: 1.125rem;
+}
+
+.tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+	gap: 0.75rem;
+	margin: 0;
+}
+
+.tile {
+	display: grid;
+	gap: 0.25rem;
+	padding: var(--mtogo-component-padding);
+	border: 1px solid var(--mtogo-border);
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-surface);
+}
+
+.tile dt {
+	color: var(--mtogo-text-secondary);
+}
+
+.tile dd {
+	margin: 0;
+	font-size: 1.375rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.tableScroll {
+	max-width: 100%;
+	overflow-x: auto;
+	border: 1px solid var(--mtogo-border);
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-surface);
+}
+
+.tableScroll:focus-visible {
+	outline: 2px solid var(--mtogo-active);
+	outline-offset: 2px;
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.table th,
+.table td {
+	padding: 0.625rem 0.75rem;
+	border-bottom: 1px solid var(--mtogo-border);
+	text-align: end;
+	white-space: nowrap;
+}
+
+.table thead th {
+	background: var(--mtogo-muted);
+	color: var(--mtogo-text-secondary);
+	font-weight: 600;
+	vertical-align: bottom;
+}
+
+.table th:first-child {
+	position: sticky;
+	left: 0;
+	background: var(--mtogo-surface);
+	text-align: start;
+}
+
+.table thead th:first-child {
+	background: var(--mtogo-muted);
+}
+
+.table tbody tr:last-child > * {
+	border-bottom: 0;
+}
+
+.table tbody tr:hover > * {
+	background: var(--mtogo-highlight);
+}
+
+.acceptance {
+	padding: 0.125rem 0.5rem;
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-success-surface);
+	font-weight: 600;
+}
+
+.acceptance[data-accepts="false"] {
+	background: var(--mtogo-error-surface);
+	color: var(--mtogo-error-text);
+}

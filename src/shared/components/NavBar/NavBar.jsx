@@ -8,6 +8,7 @@ import Dropdown from '@/shared/components/Dropdown/Dropdown.jsx'
 import LanguageIndicator from '@/shared/components/LanguageIndicator/LanguageIndicator.jsx'
 import NotificationDropdown from '@/shared/components/NotificationDropdown/NotificationDropdown.jsx'
 import {
+	ADMIN_PATH,
 	CHECKOUT_PATH,
 	CUSTOMER_ORDERS_PATH,
 	CUSTOMER_SETTINGS_PATH,
@@ -18,6 +19,7 @@ import {
 	RESTAURANT_ORDERS_PATH,
 	RESTAURANT_PROFILE_PATH,
 } from '@/shared/data/paths.js'
+import { USER_ROLES } from '@/shared/data/userRoles.js'
 import { useBasket } from '@/shared/hooks/useBasket.js'
 import { useMaintenance } from '@/shared/hooks/useMaintenance.js'
 import { MAINTENANCE_FEATURES } from '@/shared/data/maintenanceFeatures.js'
@@ -28,26 +30,44 @@ import styles from '@/shared/components/NavBar/NavBar.module.css'
 function NavBar() {
 	const { language } = useLanguage()
 	const t = useTranslations(messages)
-	const customerLinks = [
-		{ label: t('profileOverview'), to: PROFILE_PATH },
-		{ label: t('settings'), to: CUSTOMER_SETTINGS_PATH },
-		{ label: t('myOrders'), to: CUSTOMER_ORDERS_PATH },
-	]
-	const restaurantManagerLinks = [
-		{ label: t('orders'), to: RESTAURANT_ORDERS_PATH },
-		{ label: t('businessProfile'), to: RESTAURANT_PROFILE_PATH },
-	]
-	const deliveryAgentLinks = [{ label: t('dashboard'), to: DASHBOARD_PATH }]
 	const {
 		isAuthenticated,
 		isCustomer,
 		customerId,
-		isRestaurantManager,
-		isDeliveryAgent,
+		role,
 		isLoading,
 		isLoggingOut,
 		logout,
 	} = useNavBar()
+	// The links of each role: entries next to Restaurants, and the account menu. A role without an
+	// account menu gets a plain link to the profile. RESTAURANT is the restaurant manager's role.
+	const roleNavigation = {
+		[USER_ROLES.CUSTOMER]: {
+			label: t('yourProfile'),
+			links: [
+				{ label: t('profileOverview'), to: PROFILE_PATH },
+				{ label: t('settings'), to: CUSTOMER_SETTINGS_PATH },
+				{ label: t('myOrders'), to: CUSTOMER_ORDERS_PATH },
+			],
+		},
+		[USER_ROLES.RESTAURANT]: {
+			label: t('restaurant'),
+			links: [
+				{ label: t('orders'), to: RESTAURANT_ORDERS_PATH },
+				{ label: t('businessProfile'), to: RESTAURANT_PROFILE_PATH },
+			],
+		},
+		[USER_ROLES.DELIVERY_AGENT]: {
+			label: t('yourProfile'),
+			links: [{ label: t('dashboard'), to: DASHBOARD_PATH }],
+		},
+		[USER_ROLES.ADMIN]: {
+			entries: [{ label: t('dashboard'), to: ADMIN_PATH }],
+			label: t('yourProfile'),
+			links: [{ label: t('dashboard'), to: ADMIN_PATH }],
+		},
+	}
+	const navigation = roleNavigation[role]
 	const { itemCount } = useBasket()
 	const { pauses, isLoading: isMaintenanceLoading } = useMaintenance()
 	const showBasket =
@@ -67,6 +87,11 @@ function NavBar() {
 							{t('restaurants')}
 						</NavLink>
 					</li>
+					{navigation?.entries?.map(({ label, to }) => (
+						<li key={to}>
+							<NavLink to={to}>{label}</NavLink>
+						</li>
+					))}
 				</ul>
 				<div className={styles.actions}>
 					{showBasket && (
@@ -103,20 +128,10 @@ function NavBar() {
 								onClick={logout}
 								disabled={isLoggingOut}
 							/>
-							{isRestaurantManager ? (
+							{navigation ? (
 								<Dropdown
-									label={t('restaurant')}
-									links={restaurantManagerLinks}
-									buttonClassName={styles.account}
-								/>
-							) : isCustomer || isDeliveryAgent ? (
-								<Dropdown
-									label={t('yourProfile')}
-									links={
-										isDeliveryAgent
-											? deliveryAgentLinks
-											: customerLinks
-									}
+									label={navigation.label}
+									links={navigation.links}
 									buttonClassName={styles.account}
 								/>
 							) : (

@@ -1,0 +1,42 @@
+.form,
+.tiers {
+	display: grid;
+	gap: 1rem;
+	min-width: 0;
+}
+
+.form h2 {
+	margin: 0;
+}
+
+.tiers {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.tier {
+	display: grid;
+	gap: 1rem;
+	min-width: 0;
+	margin: 0;
+	padding: clamp(0.875rem, 3vw, 1.5rem);
+	border: 1px solid var(--mtogo-border);
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-surface);
+}
+
+.tier > legend {
+	padding-inline: 0.375rem;
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.minimumSales {
+	max-width: 20rem;
+}
+
+.removeTier,
+.addTier {
+	justify-self: start;
+}

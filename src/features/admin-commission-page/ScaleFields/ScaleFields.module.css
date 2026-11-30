@@ -1,0 +1,79 @@
+.scale {
+	display: grid;
+	gap: 1rem;
+	min-width: 0;
+}
+
+.serviceFee {
+	max-width: 20rem;
+}
+
+.brackets {
+	display: grid;
+	gap: 0.75rem;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.brackets legend {
+	margin-bottom: 0.5rem;
+	padding: 0;
+	font-weight: 600;
+}
+
+.bracketList {
+	display: grid;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bracket {
+	display: grid;
+	grid-template-columns: 6rem repeat(2, minmax(0, 1fr)) 2.75rem;
+	align-items: start;
+	gap: 0.75rem;
+	padding: 0.75rem;
+	border: 1px solid var(--mtogo-border);
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-muted);
+}
+
+.bracketName {
+	padding-top: 2.1rem;
+	font-weight: 600;
+}
+
+.removeBracket {
+	align-self: start;
+	margin-top: 1.85rem;
+	min-height: 2.75rem;
+}
+
+.addBracket {
+	justify-self: start;
+}
+
+@media (max-width: 36rem) {
+	.bracket {
+		grid-template-columns: minmax(0, 1fr) 2.75rem;
+	}
+
+	.bracketName {
+		padding-top: 0;
+	}
+
+	.bracket > :nth-child(2),
+	.bracket > :nth-child(3) {
+		grid-column: 1;
+	}
+
+	.removeBracket {
+		grid-column: 2;
+		grid-row: 1;
+		margin-top: 0;
+	}
+}

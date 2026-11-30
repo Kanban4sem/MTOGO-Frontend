@@ -47,3 +47,8 @@
 .input[aria-invalid="true"] {
 	border-color: var(--mtogo-status-error);
 }
+
+.error {
+	margin: 0;
+	color: var(--mtogo-error-text);
+}

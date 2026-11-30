@@ -1,7 +1,15 @@
 import { useId } from 'react'
 import styles from '@/shared/components/Input/Input.module.css'
 
-function Input({ label, size = 'm', id, className, error, ...options }) {
+function Input({
+	label,
+	size = 'm',
+	id,
+	className,
+	error,
+	showError = false,
+	...options
+}) {
 	const generatedId = useId()
 	const inputId = id ?? generatedId
 	const errorId = `${inputId}-error`
@@ -24,7 +32,10 @@ function Input({ label, size = 'm', id, className, error, ...options }) {
 				})}
 			/>
 			{error && (
-				<p id={errorId} className="visuallyHidden">
+				<p
+					id={errorId}
+					className={showError ? styles.error : 'visuallyHidden'}
+				>
 					{error}
 				</p>
 			)}

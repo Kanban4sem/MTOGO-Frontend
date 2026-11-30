@@ -1,0 +1,10 @@
+.page {
+	display: grid;
+	gap: 2rem;
+	max-width: 60rem;
+	min-width: 0;
+}
+
+.page h1 {
+	margin: 0;
+}

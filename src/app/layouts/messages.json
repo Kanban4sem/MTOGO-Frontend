@@ -8,7 +8,9 @@
 		"deliveryAgent": "Leveringsbud",
 		"skipToContent": "Gå til indhold",
 		"footerTagline": "God mad. Gode øjeblikke.",
-		"footerDescription": "Et godt måltid er kun et kig væk."
+		"footerDescription": "Et godt måltid er kun et kig væk.",
+		"admin": "Admin",
+		"commissionScales": "Kommissionsskalaer"
 	},
 	"en": {
 		"backHome": "Back to the homepage",
@@ -19,6 +21,8 @@
 		"deliveryAgent": "Delivery agent",
 		"skipToContent": "Skip to content",
 		"footerTagline": "Good food. Good moments.",
-		"footerDescription": "A good meal is just a look away."
+		"footerDescription": "A good meal is just a look away.",
+		"admin": "Admin",
+		"commissionScales": "Commission scales"
 	}
 }

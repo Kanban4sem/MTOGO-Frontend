@@ -3,6 +3,7 @@ import RequestState from '@/shared/components/RequestState/RequestState.jsx'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
 import HomeLayout from '@/app/layouts/HomeLayout.jsx'
 import DeliveryAgentLayout from '@/app/layouts/DeliveryAgentLayout.jsx'
+import AdminLayout from '@/app/layouts/AdminLayout.jsx'
 import {
 	createBrowserRouter,
 	createRoutesFromElements,
@@ -10,6 +11,8 @@ import {
 	RouterProvider,
 } from 'react-router-dom'
 import {
+	ADMIN_COMMISSION_SCALES_PATH,
+	ADMIN_PATH,
 	CHECKOUT_PATH,
 	CUSTOMER_ORDERS_PATH,
 	CUSTOMER_ORDER_ROUTE,
@@ -58,6 +61,12 @@ const loadRestaurantOrdersPage = loadPage(
 const loadRestaurantProfilePage = loadPage(
 	() => import('@/app/pages/RestaurantProfilePage.jsx'),
 )
+const loadAdminDashboardPage = loadPage(
+	() => import('@/app/pages/AdminDashboardPage.jsx'),
+)
+const loadAdminCommissionPage = loadPage(
+	() => import('@/app/pages/AdminCommissionPage.jsx'),
+)
 const loadNotFoundPage = loadPage(() => import('@/app/pages/NotFoundPage.jsx'))
 
 async function loadAvailableDeliveryOrders() {
@@ -79,6 +88,13 @@ const router = createBrowserRouter(
 				<Route
 					path={DASHBOARD_ORDERS_PATH}
 					lazy={loadDeliveryOrdersPage}
+				/>
+			</Route>
+			<Route path={ADMIN_PATH} element={<AdminLayout />}>
+				<Route index lazy={loadAdminDashboardPage} />
+				<Route
+					path={ADMIN_COMMISSION_SCALES_PATH}
+					lazy={loadAdminCommissionPage}
 				/>
 			</Route>
 			<Route element={<HomeLayout />}>

@@ -1,22 +1,9 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
-import { registerHooks } from 'node:module'
 import { test } from 'node:test'
+import './support/sourceImports.js'
 
 const sourceRoot = new URL('../src/', import.meta.url)
-
-registerHooks({
-	resolve(specifier, context, nextResolve) {
-		const target = specifier.startsWith('@/')
-			? new URL(specifier.slice(2), sourceRoot).href
-			: specifier
-		const resolution = nextResolve(target, context)
-		if (resolution.url.endsWith('.json')) {
-			return { ...resolution, importAttributes: { type: 'json' } }
-		}
-		return resolution
-	},
-})
 
 const { DEFAULT_LANGUAGE, isSupportedLanguage, readLanguage, saveLanguage } =
 	await import('../src/shared/i18n/language.js')

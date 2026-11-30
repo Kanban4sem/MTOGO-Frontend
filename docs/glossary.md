@@ -1,6 +1,6 @@
 # Glossary
 
-**Version:** 1.1 · **Date:** 2026-11-27
+**Version:** 1.2 · **Date:** 2026-11-30
 
 The domain language of MTOGO. Code, issues, specs and documentation call each concept by the name recorded here, as described in [CONTRIBUTING](../CONTRIBUTING.md#language). Terms are added while an issue is grilled.
 
@@ -95,6 +95,10 @@ _Avoid_: Overview, report, statistics page
 One number on the dashboard, such as the number of open orders. A figure is calculated from the orders when the dashboard is shown, unlike a metric.
 _Avoid_: KPI, statistic, key figure
 
+**Period**:
+The time a figure covers, counted in whole days back from now, from 1 to 365 days. A period always ends now.
+_Avoid_: Range, window, time frame, interval
+
 **Metric**:
 A measurement the backend exposes to Prometheus to monitor MTOGO while it runs, such as the number of orders placed or how long requests take.
 _Avoid_: Figure, KPI, statistic
@@ -178,3 +182,11 @@ _Avoid_: Pay period
 **Bonus cap**:
 The most a delivery can earn in bonus, based on its commission.
 _Avoid_: Bonus budget
+
+## Changelog
+
+| Version | Date       | Change               | Issue |
+| ------- | ---------- | -------------------- | ----- |
+| 1.0     | 2026-11-27 | Add maintenance mode | #99   |
+| 1.1     | 2026-11-27 | Add delivery bonuses | #25   |
+| 1.2     | 2026-11-30 | Add period           | #16   |
