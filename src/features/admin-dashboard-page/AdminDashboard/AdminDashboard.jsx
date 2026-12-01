@@ -1,113 +1,43 @@
+import { Link } from 'react-router-dom'
 import messages from '@/features/admin-dashboard-page/messages.json'
 import { useLanguage } from '@/shared/i18n/useLanguage.js'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
-import Button from '@/shared/components/Button/Button.jsx'
 import RequestState from '@/shared/components/RequestState/RequestState.jsx'
-import SubNavBar from '@/shared/components/SubNavBar/SubNavBar.jsx'
-import { getOrderStatusName, ORDER_STATUS } from '@/shared/data/orderStatus.js'
-import { getRequestErrorMessage } from '@/shared/utils/requestErrors.js'
-import { PERIODS } from '@/features/admin-dashboard-page/AdminDashboard/dashboardPeriod.js'
 import {
-	formatCount,
-	formatMinutes,
-	formatOrdersPer24Hours,
-	formatSales,
-} from '@/features/admin-dashboard-page/AdminDashboard/formatFigure.js'
+	getAdminMtogoPath,
+	getAdminRestaurantViewPath,
+} from '@/shared/data/paths.js'
+import DashboardPeriod from '@/features/admin-dashboard-page/DashboardPeriod/DashboardPeriod.jsx'
+import DashboardHeading from '@/features/admin-dashboard-page/DashboardHeading/DashboardHeading.jsx'
+import FiguresRequest from '@/features/admin-dashboard-page/FiguresRequest/FiguresRequest.jsx'
+import FigureTiles from '@/features/admin-dashboard-page/FigureTiles/FigureTiles.jsx'
+import {
+	DASHBOARD_DEFINITIONS,
+	getFigureLabel,
+} from '@/features/admin-dashboard-page/FigureTiles/dashboardFigures.js'
 import { useAdminDashboard } from '@/features/admin-dashboard-page/AdminDashboard/AdminDashboard.hooks.js'
 import styles from '@/features/admin-dashboard-page/AdminDashboard/AdminDashboard.module.css'
 
-const OPEN_STATUSES = [
-	ORDER_STATUS.PLACED,
-	ORDER_STATUS.ACCEPTED,
-	ORDER_STATUS.READY,
-	ORDER_STATUS.PICKED_UP,
-]
-
-// Every figure from GET /v1/admin/dashboard, in the order the tiles and the table columns show them.
-const FIGURES = [
-	{
-		key: 'openOrders',
-		labelKey: 'openOrders',
-		read: (figures) => figures.openOrders,
-		format: formatCount,
-	},
-	...OPEN_STATUSES.map((status) => ({
-		key: status,
-		labelKey: 'openInStatus',
-		status,
-		read: (figures) => figures.openOrdersByStatus?.[status],
-		format: formatCount,
-	})),
-	{
-		key: 'ordersPer24Hours',
-		labelKey: 'ordersPer24Hours',
-		read: (figures) => figures.ordersPer24Hours,
-		format: formatOrdersPer24Hours,
-	},
-	{
-		key: 'rejectedOrders',
-		labelKey: 'rejectedOrders',
-		read: (figures) => figures.rejectedOrders,
-		format: formatCount,
-	},
-	{
-		key: 'sales',
-		labelKey: 'sales',
-		read: (figures) => figures.sales,
-		format: formatSales,
-	},
-	{
-		key: 'averageDeliveryTime',
-		labelKey: 'averageDeliveryTime',
-		read: (figures) => figures.averageDeliveryTimeMinutes,
-		format: formatMinutes,
-	},
-	...[
-		['acceptance', 'averageAcceptanceTime'],
-		['preparation', 'averagePreparationTime'],
-		['pickup', 'averagePickupTime'],
-		['transit', 'averageTransitTime'],
-	].map(([step, labelKey]) => ({
-		key: step,
-		labelKey,
-		read: (figures) => figures.averageStepMinutes?.[step],
-		format: formatMinutes,
-	})),
-]
-
-function useFigureLabel() {
-	const { language } = useLanguage()
+function TotalFigures({ figures, days }) {
 	const t = useTranslations(messages)
-	return ({ labelKey, status }) =>
-		t(labelKey, {
-			statusName: status && getOrderStatusName({ status }, language),
-		})
-}
-
-function TotalFigures({ figures }) {
-	const { language } = useLanguage()
-	const t = useTranslations(messages)
-	const label = useFigureLabel()
 
 	return (
 		<section aria-labelledby="dashboard-total-title">
 			<h2 id="dashboard-total-title">{t('allOfMtogo')}</h2>
-			<dl className={styles.tiles}>
-				{FIGURES.map((figure) => (
-					<div key={figure.key} className={styles.tile}>
-						<dt>{label(figure)}</dt>
-						<dd>{figure.format(figure.read(figures), language)}</dd>
-					</div>
-				))}
-			</dl>
+			<FigureTiles
+				definitions={DASHBOARD_DEFINITIONS}
+				figures={figures}
+			/>
+			<Link className={styles.detailsLink} to={getAdminMtogoPath(days)}>
+				{t('showDetails')}
+			</Link>
 		</section>
 	)
 }
 
-function RestaurantFigures({ restaurants }) {
+function RestaurantFigures({ restaurants, days }) {
 	const { language } = useLanguage()
 	const t = useTranslations(messages)
-	const label = useFigureLabel()
 
 	return (
 		<section aria-labelledby="dashboard-restaurants-title">
@@ -126,9 +56,13 @@ function RestaurantFigures({ restaurants }) {
 							<tr>
 								<th scope="col">{t('restaurant')}</th>
 								<th scope="col">{t('acceptsOrders')}</th>
-								{FIGURES.map((figure) => (
-									<th key={figure.key} scope="col">
-										{label(figure)}
+								{DASHBOARD_DEFINITIONS.map((definition) => (
+									<th key={definition.key} scope="col">
+										{getFigureLabel(
+											definition,
+											t,
+											language,
+										)}
 									</th>
 								))}
 							</tr>
@@ -136,7 +70,16 @@ function RestaurantFigures({ restaurants }) {
 						<tbody>
 							{restaurants.map((restaurant) => (
 								<tr key={restaurant.id}>
-									<th scope="row">{restaurant.name}</th>
+									<th scope="row">
+										<Link
+											to={getAdminRestaurantViewPath(
+												restaurant.id,
+												days,
+											)}
+										>
+											{restaurant.name}
+										</Link>
+									</th>
 									<td>
 										<span
 											className={styles.acceptance}
@@ -149,10 +92,10 @@ function RestaurantFigures({ restaurants }) {
 												: t('no')}
 										</span>
 									</td>
-									{FIGURES.map((figure) => (
-										<td key={figure.key}>
-											{figure.format(
-												figure.read(restaurant),
+									{DASHBOARD_DEFINITIONS.map((definition) => (
+										<td key={definition.key}>
+											{definition.format(
+												definition.read(restaurant),
 												language,
 											)}
 										</td>
@@ -167,26 +110,6 @@ function RestaurantFigures({ restaurants }) {
 	)
 }
 
-function DashboardFigures({ dashboard, isLoading, error }) {
-	const { language } = useLanguage()
-	const t = useTranslations(messages)
-
-	if (isLoading) return <RequestState title={t('loadingFigures')} isLoading />
-	if (error) {
-		return (
-			<RequestState title={t('figuresFailed')}>
-				{getRequestErrorMessage(error, language)}
-			</RequestState>
-		)
-	}
-	return (
-		<>
-			<TotalFigures figures={dashboard.total} />
-			<RestaurantFigures restaurants={dashboard.restaurants} />
-		</>
-	)
-}
-
 export default function AdminDashboard() {
 	const t = useTranslations(messages)
 	const { days, selectPeriod, dashboard, isLoading, error, reload } =
@@ -197,32 +120,24 @@ export default function AdminDashboard() {
 			className={styles.page}
 			aria-labelledby="admin-dashboard-title"
 		>
-			<header className={styles.heading}>
-				<h1 id="admin-dashboard-title">{t('dashboard')}</h1>
-				<Button
-					label={t('refreshFigures')}
-					variant="secondary"
-					disabled={isLoading}
-					onClick={reload}
-				/>
-			</header>
-			<SubNavBar
-				label={t('choosePeriod')}
-				options={PERIODS.map((period) => ({
-					value: period.days,
-					label: t(period.labelKey),
-				}))}
-				selected={days}
-				onSelect={selectPeriod}
-			/>
-			<p className={styles.note}>
-				{days === 1 ? t('periodNoteOneDay') : t('periodNote', { days })}
-			</p>
-			<DashboardFigures
-				dashboard={dashboard}
+			<DashboardHeading
+				titleId="admin-dashboard-title"
+				title={t('dashboard')}
 				isLoading={isLoading}
-				error={error}
+				onRefresh={reload}
 			/>
+			<DashboardPeriod days={days} onSelect={selectPeriod} />
+			<FiguresRequest isLoading={isLoading} error={error}>
+				{() => (
+					<>
+						<TotalFigures figures={dashboard.total} days={days} />
+						<RestaurantFigures
+							restaurants={dashboard.restaurants}
+							days={days}
+						/>
+					</>
+				)}
+			</FiguresRequest>
 		</section>
 	)
 }

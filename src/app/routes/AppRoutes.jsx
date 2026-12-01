@@ -12,7 +12,9 @@ import {
 } from 'react-router-dom'
 import {
 	ADMIN_COMMISSION_SCALES_PATH,
+	ADMIN_MTOGO_PATH,
 	ADMIN_PATH,
+	ADMIN_RESTAURANT_VIEW_ROUTE,
 	CHECKOUT_PATH,
 	CUSTOMER_ORDERS_PATH,
 	CUSTOMER_ORDER_ROUTE,
@@ -64,6 +66,12 @@ const loadRestaurantProfilePage = loadPage(
 const loadAdminDashboardPage = loadPage(
 	() => import('@/app/pages/AdminDashboardPage.jsx'),
 )
+const loadAdminMtogoPage = loadPage(
+	() => import('@/app/pages/AdminMtogoPage.jsx'),
+)
+const loadAdminRestaurantViewPage = loadPage(
+	() => import('@/app/pages/AdminRestaurantViewPage.jsx'),
+)
 const loadAdminCommissionPage = loadPage(
 	() => import('@/app/pages/AdminCommissionPage.jsx'),
 )
@@ -92,6 +100,11 @@ const router = createBrowserRouter(
 			</Route>
 			<Route path={ADMIN_PATH} element={<AdminLayout />}>
 				<Route index lazy={loadAdminDashboardPage} />
+				<Route path={ADMIN_MTOGO_PATH} lazy={loadAdminMtogoPage} />
+				<Route
+					path={ADMIN_RESTAURANT_VIEW_ROUTE}
+					lazy={loadAdminRestaurantViewPage}
+				/>
 				<Route
 					path={ADMIN_COMMISSION_SCALES_PATH}
 					lazy={loadAdminCommissionPage}

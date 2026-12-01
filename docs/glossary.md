@@ -1,6 +1,6 @@
 # Glossary
 
-**Version:** 1.2 · **Date:** 2026-11-30
+**Version:** 1.3 · **Date:** 2026-12-01
 
 The domain language of MTOGO. Code, issues, specs and documentation call each concept by the name recorded here, as described in [CONTRIBUTING](../CONTRIBUTING.md#language). Terms are added while an issue is grilled.
 
@@ -99,6 +99,10 @@ _Avoid_: KPI, statistic, key figure
 The time a figure covers, counted in whole days back from now, from 1 to 365 days. A period always ends now.
 _Avoid_: Range, window, time frame, interval
 
+**Restaurant view**:
+The admin's page on the dashboard for one restaurant, with all its figures for a period. It is also where the admin finds the restaurant's orders and managers and can deactivate it.
+_Avoid_: Restaurant details, restaurant page, drill-down
+
 **Metric**:
 A measurement the backend exposes to Prometheus to monitor MTOGO while it runs, such as the number of orders placed or how long requests take.
 _Avoid_: Figure, KPI, statistic
@@ -190,3 +194,4 @@ _Avoid_: Bonus budget
 | 1.0     | 2026-11-27 | Add maintenance mode | #99   |
 | 1.1     | 2026-11-27 | Add delivery bonuses | #25   |
 | 1.2     | 2026-11-30 | Add period           | #16   |
+| 1.3     | 2026-12-01 | Add restaurant view  | #74   |

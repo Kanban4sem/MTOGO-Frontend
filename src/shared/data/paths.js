@@ -25,6 +25,32 @@ export const DASHBOARD_ORDERS_PATH = `${DASHBOARD_PATH}/orders`
 // The admin's pages. /dashboard is the delivery agent's.
 export const ADMIN_PATH = '/admin'
 export const ADMIN_COMMISSION_SCALES_PATH = `${ADMIN_PATH}/commission-scales`
+export const ADMIN_MTOGO_PATH = `${ADMIN_PATH}/mtogo`
+export const ADMIN_RESTAURANT_VIEW_ROUTE = `${ADMIN_PATH}/restaurants/:restaurantId`
+// The dashboard and its detail pages keep the period in the address, so a link between them keeps it.
+export const ADMIN_PERIOD_PARAMETER = 'days'
+
+function withPeriod(path, days) {
+	const query = new URLSearchParams({
+		[ADMIN_PERIOD_PARAMETER]: String(days),
+	})
+	return `${path}?${query}`
+}
+
+export function getAdminDashboardPath(days) {
+	return withPeriod(ADMIN_PATH, days)
+}
+
+export function getAdminMtogoPath(days) {
+	return withPeriod(ADMIN_MTOGO_PATH, days)
+}
+
+export function getAdminRestaurantViewPath(restaurantId, days) {
+	return withPeriod(
+		`${ADMIN_PATH}/restaurants/${encodeURIComponent(restaurantId)}`,
+		days,
+	)
+}
 export const CUSTOMER_ORDER_ROUTE = `${CUSTOMER_ORDERS_PATH}/:orderId`
 export const ORDER_FEEDBACK_SECTION_ID = 'feedback'
 

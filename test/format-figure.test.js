@@ -4,7 +4,7 @@ import { importSource } from './support/sourceImports.js'
 
 const { formatCount, formatMinutes, formatOrdersPer24Hours, formatSales } =
 	await importSource(
-		'features/admin-dashboard-page/AdminDashboard/formatFigure.js',
+		'features/admin-dashboard-page/FigureTiles/formatFigure.js',
 	)
 
 const FORMATTERS = {

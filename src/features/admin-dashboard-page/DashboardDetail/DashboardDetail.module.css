@@ -1,0 +1,40 @@
+.page {
+	display: grid;
+	gap: 1rem;
+	min-width: 0;
+}
+
+.backLink {
+	justify-self: start;
+	font-weight: 600;
+}
+
+.section {
+	display: grid;
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.section h2 {
+	margin: 1rem 0 0;
+	font-size: 1.125rem;
+}
+
+.lead {
+	margin: 0;
+	color: var(--mtogo-text-secondary);
+}
+
+.acceptance {
+	justify-self: start;
+	margin: 0;
+	padding: 0.125rem 0.5rem;
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-success-surface);
+	font-weight: 600;
+}
+
+.acceptance[data-accepts="false"] {
+	background: var(--mtogo-error-surface);
+	color: var(--mtogo-error-text);
+}

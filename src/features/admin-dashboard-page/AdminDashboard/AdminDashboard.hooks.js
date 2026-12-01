@@ -1,15 +1,10 @@
 import { useCallback } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import { useRequest } from '@/shared/hooks/useRequest.js'
-import {
-	PERIOD_PARAMETER,
-	readPeriod,
-} from '@/features/admin-dashboard-page/AdminDashboard/dashboardPeriod.js'
+import { useDashboardPeriod } from '@/features/admin-dashboard-page/DashboardPeriod/DashboardPeriod.hooks.js'
 import { getAdminDashboard } from '@/features/admin-dashboard-page/services/adminDashboardService.js'
 
 export function useAdminDashboard() {
-	const [searchParams, setSearchParams] = useSearchParams()
-	const days = readPeriod(searchParams.get(PERIOD_PARAMETER))
+	const { days, selectPeriod } = useDashboardPeriod()
 	const loadDashboard = useCallback(
 		(signal) => getAdminDashboard(days, signal),
 		[days],
@@ -20,17 +15,6 @@ export function useAdminDashboard() {
 		error,
 		reload,
 	} = useRequest(loadDashboard)
-
-	function selectPeriod(nextDays) {
-		setSearchParams(
-			(current) => {
-				const next = new URLSearchParams(current)
-				next.set(PERIOD_PARAMETER, String(nextDays))
-				return next
-			},
-			{ replace: true },
-		)
-	}
 
 	return { days, selectPeriod, dashboard, isLoading, error, reload }
 }

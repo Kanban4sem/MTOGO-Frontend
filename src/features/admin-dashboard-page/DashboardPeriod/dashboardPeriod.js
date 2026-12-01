@@ -11,8 +11,6 @@ export const PERIODS = [
 
 export const DEFAULT_PERIOD = 7
 
-export const PERIOD_PARAMETER = 'days'
-
 export function readPeriod(days) {
 	const period = PERIODS.find((option) => String(option.days) === days)
 	return period?.days ?? DEFAULT_PERIOD

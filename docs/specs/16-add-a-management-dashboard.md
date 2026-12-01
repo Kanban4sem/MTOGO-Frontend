@@ -1,13 +1,16 @@
 # Add a management dashboard
 
-**Version:** 1.0 · **Date:** 2026-11-30 · **Issue:** #16 · **Feature flag:** None. Kanban4sem/MTOGO-Backend#44 removed the ordering flag, and the views are complete when delivered
+**Version:** 2.0 · **Date:** 2026-12-01 · **Issue:** #16, amended by #74 · **Feature flag:** None. Kanban4sem/MTOGO-Backend#44 removed the ordering flag, and the views are complete when delivered. #74 needs none either, because the API doesn't change
 
 ## Acceptance criteria
 
-Copied from #16. The issue is the source: change the issue first, then this copy.
+Copied from #16 and #74. The issues are the source: change the issue first, then this copy.
+
+### From #16
+
+The first criterion from #74 replaced the criterion that the dashboard shows every figure for all of MTOGO and every restaurant. #74 also adds the glossary term Restaurant view, which Kanban4sem/MTOGO-Backend#108 copies, so the glossary matches the backend apart from Period and Restaurant view until both copies are made.
 
 - [ ] Only admins can open the admin pages. A logged-out visitor is sent to login and back, and other roles see that access is denied
-- [ ] The dashboard shows every figure from Kanban4sem/MTOGO-Backend#26 for all of MTOGO and for every restaurant, with whether that restaurant accepts orders
 - [ ] A figure with no value is shown as "–"
 - [ ] The admin can pick the period: day (1), week (7), month (30), quarter (90), half year (182) or year (365). Week is the default, and the period is kept in the address
 - [ ] The admin can see the sales tiers and replace them: minimum sales, service fee and brackets per tier. The default scale's minimum and each scale's first lower limit are fixed at 0.00
@@ -16,7 +19,18 @@ Copied from #16. The issue is the source: change the issue first, then this copy
 - [ ] Saving the sales tiers or an own scale, and removing a tier, a bracket or an own scale, is confirmed in a pop-up first. A save with a broken rule lists the broken rules in a pop-up
 - [ ] The minimum viable product matches the backend copy. The glossary matches it apart from Period, which Kanban4sem/MTOGO-Backend#103 copies
 
+### From #74
+
+- [ ] The dashboard shows, for all of MTOGO and for each restaurant, only open orders, orders per 24 hours, rejected orders, sales and average delivery time, plus whether each restaurant accepts orders
+- [ ] Clicking a restaurant opens its restaurant view at its own address, which keeps the period
+- [ ] A restaurant view shows every figure for the restaurant, grouped into orders and sales, open orders per status, and delivery with the average time of each step
+- [ ] The same details for all of MTOGO open from the dashboard at their own address, which keeps the period
+- [ ] The admin can change the period on a detail page and go back to the dashboard with the same period
+- [ ] A restaurant with no orders shows zeros and "–", and an unknown restaurant shows that it wasn't found
+
 ## Behaviour
+
+Behaviours 1–51 come from #16, and #74 changed behaviour 8. Behaviours 52–67 come from #74. A detail page is a restaurant view or the details for all of MTOGO.
 
 1. An admin can open the admin pages: the dashboard and the commission scales.
 2. A visitor who isn't logged in and opens an admin page is sent to login, and returns to the same address, period included, after logging in.
@@ -25,7 +39,7 @@ Copied from #16. The issue is the source: change the issue first, then this copy
 5. A logged-in admin sees a Dashboard link to the admin pages directly in the navigation bar, next to Restaurants, and in the account menu.
 6. The admin sees the figures for all of MTOGO and a row for every restaurant, sorted by name as the backend sends them, including a restaurant that doesn't accept orders and one with no orders.
 7. Each restaurant row shows whether the restaurant accepts orders.
-8. For all of MTOGO and for each restaurant, the dashboard shows open orders, open orders per status (Placed, Accepted, Ready and PickedUp, with their status names), orders per 24 hours, rejected orders, sales, and the average delivery, acceptance, preparation, pickup and transit time.
+8. For all of MTOGO and for each restaurant, the dashboard shows only open orders, orders per 24 hours, rejected orders, sales and the average delivery time. The other figures are on the detail pages.
 9. Counts are shown as whole numbers, orders per 24 hours with 1 decimal, sales as a price in DKK, and each average time in whole minutes with a unit, all in the selected language's number format.
 10. An average time with no value is shown as "–".
 11. The admin can pick the period: day (1), week (7), month (30), quarter (90), half year (182) or year (365). The dashboard says which period the figures cover, in the singular for 1 day.
@@ -64,11 +78,30 @@ Copied from #16. The issue is the source: change the issue first, then this copy
 44. When saving, changing or removing fails for any other reason, the form shows the shared error message, with the error reference on a 5xx, and keeps the admin's input.
 45. A successful save, change or removal is confirmed with a notification.
 46. The minimum viable product is the same as the backend's copy, version 2.0.
-47. The glossary is the same as the backend's copy, with its changelog, plus the term Period.
+47. The glossary is the same as the backend's copy, with its changelog, plus the terms Period and Restaurant view.
 48. Saving the sales tiers or a restaurant's own scale first asks in a pop-up, saying what the save changes. Only Yes sends it. No keeps the form as it is.
 49. Removing a tier or a bracket from the form first asks in a pop-up. No keeps it. The removal reaches the backend only when the form is saved, which asks again.
 50. A save with a broken rule opens a pop-up that lists every broken rule with the field it belongs to, such as "Sales tier 2 › Bracket 3 › Commission rate (%)", and says nothing was saved. The messages also stay at the fields.
 51. Every pop-up is in the user's language.
+52. Each restaurant's name in the dashboard's table is a link to its restaurant view, with the dashboard's period.
+53. Below the figures for all of MTOGO, a "Show details" link opens the details for all of MTOGO, with the dashboard's period.
+54. A restaurant view has its own address, `/admin/restaurants/<id>?days=<period>`, and the details for all of MTOGO are at `/admin/mtogo?days=<period>`. A reload or a shared link shows the same page and period, and behaviours 2, 3 and 13 apply to both addresses.
+55. A detail page is headed with the restaurant's name or "All of MTOGO". A restaurant view shows whether the restaurant accepts orders, also when it doesn't.
+56. A detail page shows every figure for the restaurant or for all of MTOGO, in three sections, in this order:
+    - **Orders and sales:** orders per 24 hours, rejected orders and sales.
+    - **Open orders:** open orders, then open orders per status in the order Placed, Accepted, Ready and PickedUp, with their status names. The section says that open orders are counted right now, not for the period.
+    - **Delivery:** the average delivery time, then the average acceptance, preparation, pickup and transit time in that order, each with a line saying from which status to which it runs.
+57. The Delivery section doesn't present the step times as adding up to the delivery time.
+58. Each section has its own heading and a short lead sentence that says what it shows.
+59. Figures on a detail page are formatted as in behaviours 9 and 10. A restaurant with no orders shows 0 for each count and sales, and "–" for each average time.
+60. A detail page has the same period picker and period note as the dashboard, and behaviours 11–14 apply to it.
+61. A detail page has a refresh button and doesn't update by itself.
+62. A "Back to dashboard" link on a detail page opens the dashboard with the detail page's current period.
+63. The sidebar marks Dashboard as the current page on the dashboard and on both detail pages, and not on the commission scales.
+64. When the restaurant in the address isn't among the restaurants on the dashboard, the restaurant view says that the restaurant wasn't found and links back to the dashboard with the period. It isn't shown as a failed request.
+65. When the figures can't be loaded, a detail page shows the shared error state, with the error reference on a 5xx.
+66. On a narrow screen a detail page fits the screen, without the page scrolling sideways.
+67. Every text on the detail pages is in the user's language.
 
 ## Implementation decisions
 
@@ -81,7 +114,7 @@ Copied from #16. The issue is the source: change the issue first, then this copy
   - `GET /v1/admin/commission-scales`, `PUT /v1/admin/commission-scales/tiers`, `PUT /v1/admin/commission-scales/restaurants/{id}` and `DELETE /v1/admin/commission-scales/restaurants/{id}` from Kanban4sem/MTOGO-Backend#23
 - **Every restaurant:** the commission page takes the restaurants it can pick from from the dashboard endpoint, with the shortest period, because it is the only endpoint that lists every restaurant, including those that don't accept orders. `GET /v1/restaurants` lists only restaurants that accept orders. The commission service says why in a comment. No follow-up issue: a dedicated admin restaurant list would only remove this dependency.
 - **Period:** a pure function reads the period from the address and gives one of the six periods, or 7. The picker is the shared segmented control, and choosing a period replaces `days` in the address.
-- **Figures:** the total is a grid of figure tiles, and the restaurants are one table with a row per restaurant and a column per figure plus whether it accepts orders. The column headers use the glossary's names. Pure formatting functions per figure type give "–" for `null` and use the language's number format, with the existing price formatting for sales.
+- **Figures:** the total is a grid of figure tiles, and the restaurants are one table with a row per restaurant and a column per figure on the dashboard plus whether it accepts orders. Since #74, one table of figure definitions says which figures the dashboard shows and which section each one belongs to on a detail page. The column headers use the glossary's names. Pure formatting functions per figure type give "–" for `null` and use the language's number format, with the existing price formatting for sales.
 - **Refresh:** a refresh button, as on the delivery agent's orders. No polling.
 - **Scale form:** one form component edits a scale and is used for each tier and for a restaurant's own scale. Amounts and rates are number inputs with steps of 0.01, in DKK and %. The form says that lower limits are DKK excluding VAT. Values are sent as JSON numbers.
 - **Validation:** pure validation functions for a scale and for the tier list check every rule in behaviours 32–40 and return each broken rule with the field it belongs to. The form shows a translated message at that field. The backend's `detail` is never shown, as the [frontend errors](../coding-standards.md#frontend-errors) rule requires, so the rules are checked in the form rather than taken from the backend's English text.
@@ -90,6 +123,19 @@ Copied from #16. The issue is the source: change the issue first, then this copy
 - **Pop-ups:** one modal confirm dialog in the commission feature asks before every save and removal, and lists the broken rules of a save. A pure function names a field from its path in the validation, and an own scale's field names start with the restaurant's name.
 - **Glossary:** _Period_ is added under Operations, and the backend's changelog is copied with a row for 1.2. Kanban4sem/MTOGO-Backend#103 copies the term to the backend.
 - **Minimum viable product:** replaced with the backend's version 2.0.
+- **ADRs:** none.
+
+### Detail pages (#74)
+
+- **Routes:** the shared paths get `/admin/mtogo` and the route `/admin/restaurants/:restaurantId`, with builder functions for these two pages and the dashboard that take the period and put it in `days`. Both routes are lazy children of the admin layout, so they keep the admin guard and the sidebar.
+- **Feature:** the detail pages live in the admin dashboard feature, because they share its period, formatting and service. One detail component renders both pages and takes whether it shows a restaurant or all of MTOGO. A restaurant view takes the restaurant from the route. #61, #63 and #67 add their sections to this component.
+- **Period:** reading and replacing `days` moves out of the dashboard hook into a hook that the dashboard and the detail pages share.
+- **Data:** a detail page calls the same `GET /v1/admin/dashboard?days=` as the dashboard. A pure function takes the response and the restaurant id from the route, compared as text, and gives the total, the matching restaurant, or nothing when no restaurant matches. Nothing means the not-found state from behaviour 64.
+- **Sections:** each section is a list of figure tiles with a heading and a lead sentence. The open statuses and the steps are ordered lists in lifecycle order. Each step's line takes its wording from the glossary's definition of that time.
+- **Sidebar:** the Dashboard link must be marked on `/admin`, `/admin/mtogo` and `/admin/restaurants/…`, but not on `/admin/commission-scales`, which is also below `/admin`. If the shared sub-navigation links can't express this, they get an opt-in way to mark a link for more paths, and the delivery agent's sidebar stays as it is.
+- **Not found:** the shared request state with a translated title and a link back to the dashboard.
+- **Glossary:** _Restaurant view_ is added, with a row for 1.3, and the code names the page after it. Kanban4sem/MTOGO-Backend#108 copies the term to the backend.
+- **API:** no change.
 - **ADRs:** none.
 
 ## Testing decisions
@@ -126,6 +172,27 @@ There is no frontend test framework yet (#52), but `npm test` runs `node:test` o
   - the admin's Dashboard link is in the navigation bar
   - both pages work in Danish and English
 
+### Tests for the detail pages (#74)
+
+- **Finding a detail page's figures:** EP over the total, a known restaurant id, an unknown id, a malformed id such as `abc`, and an empty restaurant list. Rule set `find-detail-figures`. Catches the wrong restaurant being shown, and a crash instead of the not-found state.
+- **Paths with the period:** the restaurant view, the details for all of MTOGO and the dashboard for each of the six periods. Rule set `admin-detail-path`. Catches a link that drops or changes the period.
+- **Localization:** the existing localization test checks the new messages in Danish and English.
+- **Lint and build:** `npm run lint`, `npm test` and `npm run build` pass.
+- **Manual checks against the running API** (behaviours 8 and 52–67):
+  - the dashboard's tiles and table show only open orders, orders per 24 hours, rejected orders, sales and average delivery time
+  - a restaurant's name opens its restaurant view with the same `days`
+  - "Show details" opens the details for all of MTOGO with the same `days`
+  - each section shows the right figures in the right order, with the status names, in Danish and English
+  - changing the period on a detail page sends the new `days`, and "Back to dashboard" returns with that period
+  - a reload and a shared link keep the page and the period
+  - a restaurant with no orders shows 0 and "–"
+  - a restaurant that doesn't accept orders shows so in its view
+  - an unknown id shows that the restaurant wasn't found, with a working link back
+  - a failed load shows the shared error state
+  - the sidebar marks Dashboard on both detail pages and not on the commission scales
+  - a detail page fits a phone-width screen
+  - a logged-out visitor who opens a restaurant view returns to it, period included, after logging in
+
 ## Out of scope
 
 - Orders per channel on the dashboard (#61).
@@ -137,10 +204,14 @@ There is no frontend test framework yet (#52), but `npm test` runs `node:test` o
 - Live updates, all-time figures and calendar-day periods.
 - A history of scale changes.
 - An admin endpoint that lists every restaurant.
+- An admin endpoint for one restaurant's figures. A detail page picks its figures from the whole dashboard (#74).
+- Orders per channel (#61), a restaurant's orders (#63), and its managers and deactivation (#67) in the restaurant view.
 
 ## Further notes
 
 The issue was kept as one, with the dashboard and the commission scales together, because of the time constraint.
+
+Issue #74 groups a detail page's figures into sections that follow an order's life, so the page reads from top to bottom instead of showing every figure at once. The glossary avoids "overview" and "key figure", so the slimmed page is still the dashboard, and its figures are the dashboard's figures.
 
 ## Implementation notes
 
@@ -183,8 +254,22 @@ The issue was kept as one, with the dashboard and the commission scales together
   - every pop-up in Danish and English
 - **Follow-up:** None.
 
+### Spec 2.0 - 2026-12-01 - #74
+
+- **Built:** The dashboard's tiles and table show only open orders, orders per 24 hours, rejected orders, sales and the average delivery time, plus whether each restaurant accepts orders. Each restaurant's name links to its restaurant view at `/admin/restaurants/<id>?days=<period>`, and "Show details" below the tiles links to the details for all of MTOGO at `/admin/mtogo?days=<period>`. One detail component shows both pages. It has the restaurant's name or "All of MTOGO" as its heading and browser-tab title, and the restaurant view shows whether the restaurant accepts orders. It shows the sections Orders and sales, Open orders and Delivery, each with a heading and a lead sentence. The open statuses and the steps are ordered lists, and each step has a line taken from the glossary. A detail page has the same period picker, period note and refresh button as the dashboard, plus a "Back to dashboard" link that keeps the period. An unknown restaurant shows that it wasn't found, with a link back. The sidebar marks Dashboard on both detail pages through a new opt-in `currentOn` on the shared sub-navigation links. The dashboard and the detail pages share one heading with the refresh button and one loading and error state. The glossary has the term Restaurant view, which Kanban4sem/MTOGO-Backend#108 copies.
+- **Deviations:**
+  - The figure tiles moved from a description list to a list, so that the open statuses and the steps can be ordered lists. The dashboard's tiles use the same component.
+  - On a detail page, the open orders per status are labelled with the status name alone, because the section heading already says Open orders. The message for "Open: <status>" is gone.
+  - The Delivery section's lead sentence says that each step is averaged over the orders that reached it, so the steps don't add up to the delivery time. This is how behaviour 57 is met.
+  - The restaurant view is headed and titled "Restaurant view" while it loads and when the restaurant isn't found.
+  - The restaurant names in the dashboard's table are underlined, so they read as links in a table of figures.
+  - `formatFigure.js` moved to the `FigureTiles` folder and `dashboardPeriod.js` to the `DashboardPeriod` folder, and their tests' imports followed them. The `days` parameter's name moved to the shared paths as `ADMIN_PERIOD_PARAMETER`, so that the path builders and the period hook share it.
+- **Tests:** the rule sets `admin-detail-path` and `find-detail-figures` in files named after them, and the localization test covers the new messages. `npm run lint`, `npm test` and `npm run build` pass. The developer ran the manual checks against the running API in [Tests for the detail pages](#tests-for-the-detail-pages-74) after review round 1, and they all passed.
+- **Follow-up:** None.
+
 ## Changelog
 
-| Version | Date       | Change        | Issue |
-| ------- | ---------- | ------------- | ----- |
-| 1.0     | 2026-11-30 | First version | #16   |
+| Version | Date       | Change                                                                            | Issue |
+| ------- | ---------- | --------------------------------------------------------------------------------- | ----- |
+| 1.0     | 2026-11-30 | First version                                                                     | #16   |
+| 2.0     | 2026-12-01 | The dashboard is slimmed, with a restaurant view and the details for all of MTOGO | #74   |
