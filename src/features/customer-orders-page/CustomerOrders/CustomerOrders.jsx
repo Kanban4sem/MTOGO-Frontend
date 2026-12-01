@@ -15,10 +15,11 @@ import { formatOrderDate } from '@/shared/utils/orderDate.js'
 import { formatPrice } from '@/shared/utils/formatPrice.js'
 import { useRequestErrorNotification } from '@/shared/hooks/useNotification.js'
 import { isOrderNotFound } from '@/shared/utils/orderErrors.js'
+import OrderPagination from '@/shared/components/OrderPagination/OrderPagination.jsx'
+import { useOrderPage } from '@/shared/hooks/useOrderPage.js'
 import {
 	useBackToOrdersPath,
 	useCustomerOrders,
-	useOrderPage,
 } from '@/features/customer-orders-page/CustomerOrders/CustomerOrders.hooks.js'
 import styles from '@/features/customer-orders-page/CustomerOrders/CustomerOrders.module.css'
 
@@ -28,31 +29,6 @@ function OrderStatus({ order }) {
 		<span className={styles.orderStatus}>
 			{getOrderStatusName(order, language)}
 		</span>
-	)
-}
-
-function OrderPagination({ pageNumber, pageCount, goToPage }) {
-	const t = useTranslations(messages)
-	return (
-		<nav className={styles.pagination} aria-label={t('orderPages')}>
-			<Button
-				label={t('previousPage')}
-				variant="secondary"
-				size="s"
-				disabled={pageNumber === 1}
-				onClick={() => goToPage(pageNumber - 1)}
-			/>
-			<span aria-live="polite">
-				{t('pageOf', { pageNumber, pageCount })}
-			</span>
-			<Button
-				label={t('nextPage')}
-				variant="secondary"
-				size="s"
-				disabled={pageNumber === pageCount}
-				onClick={() => goToPage(pageNumber + 1)}
-			/>
-		</nav>
 	)
 }
 
@@ -86,13 +62,11 @@ function OrderList({ orders }) {
 					</li>
 				))}
 			</ul>
-			{pageCount > 1 && (
-				<OrderPagination
-					pageNumber={pageNumber}
-					pageCount={pageCount}
-					goToPage={goToPage}
-				/>
-			)}
+			<OrderPagination
+				pageNumber={pageNumber}
+				pageCount={pageCount}
+				goToPage={goToPage}
+			/>
 		</>
 	)
 }

@@ -4,12 +4,17 @@ import messages from '@/features/restaurant-orders-page/messages.json'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
 import { useState } from 'react'
 import Button from '@/shared/components/Button/Button.jsx'
+import OrderPagination from '@/shared/components/OrderPagination/OrderPagination.jsx'
 import RequestState from '@/shared/components/RequestState/RequestState.jsx'
 import SubNavBar from '@/shared/components/SubNavBar/SubNavBar.jsx'
 import { ORDER_STATUS } from '@/shared/data/orderStatus.js'
 import { formatOrderDate } from '@/shared/utils/orderDate.js'
 import { formatPrice } from '@/shared/utils/formatPrice.js'
-import { useRestaurantOrders } from '@/features/restaurant-orders-page/RestaurantOrders/RestaurantOrders.hooks.js'
+import { useOrderPage } from '@/shared/hooks/useOrderPage.js'
+import {
+	useOrderStatusFilter,
+	useRestaurantOrders,
+} from '@/features/restaurant-orders-page/RestaurantOrders/RestaurantOrders.hooks.js'
 import styles from '@/features/restaurant-orders-page/RestaurantOrders/RestaurantOrders.module.css'
 
 const ALL_ORDERS = 'all'
@@ -104,10 +109,54 @@ function OrderCard({ order, isOpen, onOpen, pendingOrderId, onStatusChange }) {
 	)
 }
 
+// The first order on the page is open until the restaurant opens another one.
+function OrderList({
+	orders,
+	selectedOrderId,
+	onSelectOrder,
+	pendingOrderId,
+	onStatusChange,
+}) {
+	const t = useTranslations(messages)
+	const { pageOrders, pageNumber, pageCount, goToPage } = useOrderPage(orders)
+	if (orders.length === 0) {
+		return <RequestState title={t('noRestaurantOrders')} />
+	}
+
+	const openOrderId =
+		pageOrders.find((order) => order.id === selectedOrderId)?.id ??
+		pageOrders[0]?.id
+
+	return (
+		<>
+			<ul className={styles.orders} aria-label={t('restaurantOrders')}>
+				{pageOrders.map((order) => (
+					<li key={order.id}>
+						<OrderCard
+							order={order}
+							isOpen={order.id === openOrderId}
+							onOpen={() => {
+								if (order.id !== openOrderId)
+									onSelectOrder(order.id)
+							}}
+							pendingOrderId={pendingOrderId}
+							onStatusChange={onStatusChange}
+						/>
+					</li>
+				))}
+			</ul>
+			<OrderPagination
+				pageNumber={pageNumber}
+				pageCount={pageCount}
+				goToPage={goToPage}
+			/>
+		</>
+	)
+}
+
 export default function RestaurantOrders() {
 	const { language } = useLanguage()
 	const t = useTranslations(messages)
-	const [filter, setFilter] = useState(ALL_ORDERS)
 	const [selectedOrderId, setSelectedOrderId] = useState(null)
 	const {
 		orders = [],
@@ -123,24 +172,26 @@ export default function RestaurantOrders() {
 			getOrderStatusName(order, language),
 		]),
 	)
+	const statuses = Object.values(ORDER_STATUS).filter((status) =>
+		statusNames.has(status),
+	)
+	const { status, selectStatus } = useOrderStatusFilter(
+		statuses,
+		!isLoading && !error,
+	)
 	const filters = [
 		{ value: ALL_ORDERS, label: t('latest') },
-		...Object.values(ORDER_STATUS)
-			.filter((status) => statusNames.has(status))
-			.map((value) => ({ value, label: statusNames.get(value) })),
+		...statuses.map((value) => ({ value, label: statusNames.get(value) })),
 	]
-	const activeFilter = statusNames.has(filter) ? filter : ALL_ORDERS
+	const activeFilter = status ?? ALL_ORDERS
 	const visibleOrders =
-		activeFilter === ALL_ORDERS
+		status === null
 			? orders
-			: orders.filter((order) => order.status === activeFilter)
-	const openOrderId =
-		visibleOrders.find((order) => order.id === selectedOrderId)?.id ??
-		visibleOrders[0]?.id
+			: orders.filter((order) => order.status === status)
 
 	function selectFilter(nextFilter) {
-		if (nextFilter === filter) return
-		setFilter(nextFilter)
+		if (nextFilter === activeFilter) return
+		selectStatus(nextFilter === ALL_ORDERS ? null : nextFilter)
 		setSelectedOrderId(null)
 	}
 
@@ -166,28 +217,14 @@ export default function RestaurantOrders() {
 			/>
 			{isLoading ? (
 				<RequestState title={t('loadingOrders')} isLoading />
-			) : error ? null : visibleOrders.length === 0 ? (
-				<RequestState title={t('noRestaurantOrders')} />
-			) : (
-				<ul
-					className={styles.orders}
-					aria-label={t('restaurantOrders')}
-				>
-					{visibleOrders.map((order) => (
-						<li key={order.id}>
-							<OrderCard
-								order={order}
-								isOpen={order.id === openOrderId}
-								onOpen={() => {
-									if (order.id !== openOrderId)
-										setSelectedOrderId(order.id)
-								}}
-								pendingOrderId={pendingOrderId}
-								onStatusChange={changeStatus}
-							/>
-						</li>
-					))}
-				</ul>
+			) : error ? null : (
+				<OrderList
+					orders={visibleOrders}
+					selectedOrderId={selectedOrderId}
+					onSelectOrder={setSelectedOrderId}
+					pendingOrderId={pendingOrderId}
+					onStatusChange={changeStatus}
+				/>
 			)}
 		</section>
 	)

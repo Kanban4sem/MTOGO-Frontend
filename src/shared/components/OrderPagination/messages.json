@@ -1,0 +1,14 @@
+{
+	"da": {
+		"orderPages": "Ordresider",
+		"previousPage": "Forrige",
+		"nextPage": "Næste",
+		"pageOf": "Side {pageNumber} af {pageCount}"
+	},
+	"en": {
+		"orderPages": "Order pages",
+		"previousPage": "Previous",
+		"nextPage": "Next",
+		"pageOf": "Page {pageNumber} of {pageCount}"
+	}
+}

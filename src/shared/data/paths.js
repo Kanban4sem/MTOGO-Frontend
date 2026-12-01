@@ -17,14 +17,14 @@ export function getOrderConfirmationPath(orderId) {
 }
 
 export const CUSTOMER_ORDERS_PATH = `${PROFILE_PATH}/orders`
-// The order list and the orders opened from it keep the list's page in the address, so Back and the back link return to that page.
-export const CUSTOMER_ORDERS_PAGE_PARAMETER = 'page'
+// An order list and the orders opened from it keep the list's page in the address, so Back and the back link return to that page.
+export const ORDERS_PAGE_PARAMETER = 'page'
 
 // Page 1 is the list's default, so its address has no page.
 function withOrdersPage(path, pageNumber) {
 	if (pageNumber <= 1) return path
 	const query = new URLSearchParams({
-		[CUSTOMER_ORDERS_PAGE_PARAMETER]: String(pageNumber),
+		[ORDERS_PAGE_PARAMETER]: String(pageNumber),
 	})
 	return `${path}?${query}`
 }
