@@ -263,6 +263,7 @@ a {
 
 .homeFooter {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: 28px;
 	padding: 35px 0;
@@ -296,9 +297,13 @@ a {
 	font-size: 12px;
 }
 
+.homeFooter .homeFooterDisclaimer {
+	flex-basis: 100%;
+	font-size: 12px;
+}
+
 @media (max-width: 600px) {
 	.homeFooter {
-		flex-wrap: wrap;
 		gap: 14px 24px;
 	}
 

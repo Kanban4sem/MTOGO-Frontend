@@ -3,12 +3,12 @@ import { useTranslations } from '@/shared/i18n/useTranslations.js'
 import styles from '@/features/home-page/TrustedBy/TrustedBy.module.css'
 
 const companies = [
-	'Subway',
-	'Domino’s',
-	'KFC',
-	'Burger King',
-	'Pizza Hut',
-	'McDonald’s',
+	'Restaurant A',
+	'Restaurant B',
+	'Restaurant C',
+	'Restaurant D',
+	'Restaurant E',
+	'Restaurant F',
 ]
 
 export default function TrustedBy() {

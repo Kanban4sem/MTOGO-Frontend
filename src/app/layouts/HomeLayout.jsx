@@ -20,6 +20,9 @@ export default function HomeLayout({ children }) {
 					</Link>
 					<p>{t('footerTagline')}</p>
 					<span>{t('footerDescription')}</span>
+					<p className="homeFooterDisclaimer">
+						{t('footerDisclaimer')}
+					</p>
 				</footer>
 			</div>
 		</>

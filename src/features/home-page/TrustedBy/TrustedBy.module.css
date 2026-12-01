@@ -15,6 +15,7 @@
 }
 
 .heading > span:first-child {
+	text-transform: uppercase;
 	letter-spacing: 0.18em;
 	font-weight: 700;
 }

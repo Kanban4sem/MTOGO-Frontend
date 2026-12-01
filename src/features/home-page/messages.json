@@ -10,8 +10,8 @@
 		"featuredRestaurants": "Fremhævede restauranter",
 		"featuredDescription": "Din næste favorit venter lige rundt om hjørnet.",
 		"enjoyYourMeal": "Velbekomme.",
-		"trustedByLabel": "Trusted by – eksempellogoer",
-		"trustedBy": "TRUSTED BY"
+		"trustedByLabel": "Eksempelpartnere – pladsholdere, ikke rigtige restauranter",
+		"trustedBy": "Eksempelpartnere"
 	},
 	"en": {
 		"home": "Home",
@@ -24,7 +24,7 @@
 		"featuredRestaurants": "Featured restaurants",
 		"featuredDescription": "Your next favourite is just around the corner.",
 		"enjoyYourMeal": "Enjoy your meal.",
-		"trustedByLabel": "Trusted by – example logos",
-		"trustedBy": "TRUSTED BY"
+		"trustedByLabel": "Example partners – placeholders, not real restaurants",
+		"trustedBy": "Example partners"
 	}
 }
