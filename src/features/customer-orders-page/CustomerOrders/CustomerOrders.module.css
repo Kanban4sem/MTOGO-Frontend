@@ -120,3 +120,12 @@
 		grid-column: 1 / -1;
 	}
 }
+
+.pagination {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	margin-top: 1.25rem;
+	color: var(--mtogo-text-secondary);
+}

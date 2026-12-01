@@ -9,16 +9,17 @@ import OrderFeedback from '@/features/customer-orders-page/OrderFeedback/OrderFe
 import Button from '@/shared/components/Button/Button.jsx'
 import RequestState from '@/shared/components/RequestState/RequestState.jsx'
 import { ORDER_STATUS } from '@/shared/data/orderStatus.js'
-import {
-	CUSTOMER_ORDERS_PATH,
-	getCustomerOrderPath,
-} from '@/shared/data/paths.js'
+import { getCustomerOrderPath } from '@/shared/data/paths.js'
 import { formatDeliveryAddress } from '@/shared/utils/formatDeliveryAddress.js'
 import { formatOrderDate } from '@/shared/utils/orderDate.js'
 import { formatPrice } from '@/shared/utils/formatPrice.js'
 import { useRequestErrorNotification } from '@/shared/hooks/useNotification.js'
 import { isOrderNotFound } from '@/shared/utils/orderErrors.js'
-import { useCustomerOrders } from '@/features/customer-orders-page/CustomerOrders/CustomerOrders.hooks.js'
+import {
+	useBackToOrdersPath,
+	useCustomerOrders,
+	useOrderPage,
+} from '@/features/customer-orders-page/CustomerOrders/CustomerOrders.hooks.js'
 import styles from '@/features/customer-orders-page/CustomerOrders/CustomerOrders.module.css'
 
 function OrderStatus({ order }) {
@@ -30,34 +31,69 @@ function OrderStatus({ order }) {
 	)
 }
 
+function OrderPagination({ pageNumber, pageCount, goToPage }) {
+	const t = useTranslations(messages)
+	return (
+		<nav className={styles.pagination} aria-label={t('orderPages')}>
+			<Button
+				label={t('previousPage')}
+				variant="secondary"
+				size="s"
+				disabled={pageNumber === 1}
+				onClick={() => goToPage(pageNumber - 1)}
+			/>
+			<span aria-live="polite">
+				{t('pageOf', { pageNumber, pageCount })}
+			</span>
+			<Button
+				label={t('nextPage')}
+				variant="secondary"
+				size="s"
+				disabled={pageNumber === pageCount}
+				onClick={() => goToPage(pageNumber + 1)}
+			/>
+		</nav>
+	)
+}
+
 function OrderList({ orders }) {
 	const { language } = useLanguage()
 	const t = useTranslations(messages)
+	const { pageOrders, pageNumber, pageCount, goToPage } = useOrderPage(orders)
 	if (orders.length === 0) {
 		return <RequestState title={t('noOrders')} />
 	}
 
 	return (
-		<ul className={styles.orders}>
-			{orders.map((order) => (
-				<li key={order.id}>
-					<Link
-						to={getCustomerOrderPath(order.id)}
-						className={styles.orderLink}
-					>
-						<strong>
-							{t('orderNumberLabel')} {order.id}
-						</strong>
-						<OrderStatus order={order} />
-						<span>{formatPrice(order.total, language)}</span>
-						<span className={styles.deliveryAddress}>
-							{formatDeliveryAddress(order.deliveryAddress) ??
-								t('addressUnavailable')}
-						</span>
-					</Link>
-				</li>
-			))}
-		</ul>
+		<>
+			<ul className={styles.orders}>
+				{pageOrders.map((order) => (
+					<li key={order.id}>
+						<Link
+							to={getCustomerOrderPath(order.id, pageNumber)}
+							className={styles.orderLink}
+						>
+							<strong>
+								{t('orderNumberLabel')} {order.id}
+							</strong>
+							<OrderStatus order={order} />
+							<span>{formatPrice(order.total, language)}</span>
+							<span className={styles.deliveryAddress}>
+								{formatDeliveryAddress(order.deliveryAddress) ??
+									t('addressUnavailable')}
+							</span>
+						</Link>
+					</li>
+				))}
+			</ul>
+			{pageCount > 1 && (
+				<OrderPagination
+					pageNumber={pageNumber}
+					pageCount={pageCount}
+					goToPage={goToPage}
+				/>
+			)}
+		</>
 	)
 }
 
@@ -133,13 +169,14 @@ function OrderContent({ orderId }) {
 
 export default function CustomerOrders({ orderId }) {
 	const t = useTranslations(messages)
+	const backToOrdersPath = useBackToOrdersPath()
 	return (
 		<section
 			className={styles.page}
 			aria-labelledby="customer-orders-title"
 		>
 			{orderId !== undefined && (
-				<Link to={CUSTOMER_ORDERS_PATH}>{t('backToMyOrders')}</Link>
+				<Link to={backToOrdersPath}>{t('backToMyOrders')}</Link>
 			)}
 			<h1 id="customer-orders-title">
 				{orderId === undefined

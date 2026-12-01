@@ -17,6 +17,22 @@ export function getOrderConfirmationPath(orderId) {
 }
 
 export const CUSTOMER_ORDERS_PATH = `${PROFILE_PATH}/orders`
+// The order list and the orders opened from it keep the list's page in the address, so Back and the back link return to that page.
+export const CUSTOMER_ORDERS_PAGE_PARAMETER = 'page'
+
+// Page 1 is the list's default, so its address has no page.
+function withOrdersPage(path, pageNumber) {
+	if (pageNumber <= 1) return path
+	const query = new URLSearchParams({
+		[CUSTOMER_ORDERS_PAGE_PARAMETER]: String(pageNumber),
+	})
+	return `${path}?${query}`
+}
+
+export function getCustomerOrdersPath(pageNumber) {
+	return withOrdersPage(CUSTOMER_ORDERS_PATH, pageNumber)
+}
+
 export const CUSTOMER_SETTINGS_PATH = `${PROFILE_PATH}/settings`
 export const RESTAURANT_ORDERS_PATH = '/restaurant/orders'
 export const RESTAURANT_PROFILE_PATH = '/restaurant/profile'
@@ -54,8 +70,11 @@ export function getAdminRestaurantViewPath(restaurantId, days) {
 export const CUSTOMER_ORDER_ROUTE = `${CUSTOMER_ORDERS_PATH}/:orderId`
 export const ORDER_FEEDBACK_SECTION_ID = 'feedback'
 
-export function getCustomerOrderPath(orderId) {
-	return `${CUSTOMER_ORDERS_PATH}/${orderId}`
+export function getCustomerOrderPath(orderId, ordersPageNumber = 1) {
+	return withOrdersPage(
+		`${CUSTOMER_ORDERS_PATH}/${orderId}`,
+		ordersPageNumber,
+	)
 }
 
 export function getCustomerOrderFeedbackPath(orderId) {

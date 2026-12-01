@@ -29,7 +29,11 @@
 		"feedback": "Feedback",
 		"feedbackReceived": "Feedback modtaget.",
 		"loadingFeedback": "Henter feedbackstatus…",
-		"feedbackAvailabilityFailed": "Vi kunne ikke se, om du kan give feedback på ordren."
+		"feedbackAvailabilityFailed": "Vi kunne ikke se, om du kan give feedback på ordren.",
+		"orderPages": "Ordresider",
+		"previousPage": "Forrige",
+		"nextPage": "Næste",
+		"pageOf": "Side {pageNumber} af {pageCount}"
 	},
 	"en": {
 		"myOrders": "My orders",
@@ -61,6 +65,10 @@
 		"feedback": "Feedback",
 		"feedbackReceived": "Feedback received.",
 		"loadingFeedback": "Checking feedback status…",
-		"feedbackAvailabilityFailed": "We couldn't check whether you can give feedback on this order."
+		"feedbackAvailabilityFailed": "We couldn't check whether you can give feedback on this order.",
+		"orderPages": "Order pages",
+		"previousPage": "Previous",
+		"nextPage": "Next",
+		"pageOf": "Page {pageNumber} of {pageCount}"
 	}
 }
