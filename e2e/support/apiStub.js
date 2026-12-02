@@ -26,6 +26,7 @@ const EMPTY_RESPONSES = {
 	'GET /v1/admin/delivery-agent-applications': [],
 	'GET /v1/delivery-agent/orders': [],
 	'GET /v1/restaurant/orders': [],
+	'GET /v1/restaurant-management/restaurants/1/menus': [],
 	'GET /v1/restaurant/profile': {
 		id: 1,
 		name: 'Test Pizza',

@@ -41,6 +41,7 @@ export function getCustomerOrdersPath(pageNumber) {
 
 export const CUSTOMER_SETTINGS_PATH = `${PROFILE_PATH}/settings`
 export const RESTAURANT_ORDERS_PATH = '/restaurant/orders'
+export const RESTAURANT_MENU_MANAGEMENT_PATH = '/restaurant/menu'
 export const RESTAURANT_PROFILE_PATH = '/restaurant/profile'
 export const DASHBOARD_PATH = '/dashboard'
 export const DASHBOARD_ORDERS_PATH = `${DASHBOARD_PATH}/orders`

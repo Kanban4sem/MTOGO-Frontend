@@ -1,0 +1,33 @@
+.fields {
+	display: grid;
+	gap: 1rem;
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.itemFields {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+	gap: 1rem;
+}
+
+.description {
+	display: grid;
+	gap: 0.375rem;
+	font-weight: 600;
+}
+
+.description textarea {
+	min-inline-size: 0;
+	font-weight: 400;
+	resize: vertical;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.5rem;
+}

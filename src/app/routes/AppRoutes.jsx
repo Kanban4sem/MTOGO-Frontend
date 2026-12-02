@@ -30,6 +30,7 @@ import {
 	LOGIN_PATH,
 	PROFILE_PATH,
 	RESTAURANTS_PATH,
+	RESTAURANT_MENU_MANAGEMENT_PATH,
 	RESTAURANT_MENU_ROUTE,
 	RESTAURANT_ORDERS_PATH,
 	RESTAURANT_PROFILE_PATH,
@@ -48,6 +49,9 @@ const loadRestaurantsPage = loadPage(
 )
 const loadRestaurantMenuPage = loadPage(
 	() => import('@/app/pages/RestaurantMenuPage.jsx'),
+)
+const loadRestaurantMenuManagementPage = loadPage(
+	() => import('@/app/pages/RestaurantMenuManagementPage.jsx'),
 )
 const loadCheckoutPage = loadPage(() => import('@/app/pages/CheckoutPage.jsx'))
 const loadOrderConfirmationPage = loadPage(
@@ -140,6 +144,10 @@ const router = createBrowserRouter(
 				<Route
 					path={RESTAURANT_PROFILE_PATH}
 					lazy={loadRestaurantProfilePage}
+				/>
+				<Route
+					path={RESTAURANT_MENU_MANAGEMENT_PATH}
+					lazy={loadRestaurantMenuManagementPage}
 				/>
 			</Route>
 			<Route element={<HomeLayout />}>

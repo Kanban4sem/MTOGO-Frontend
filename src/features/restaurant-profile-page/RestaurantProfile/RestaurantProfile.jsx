@@ -2,6 +2,7 @@ import { useState } from 'react'
 import messages from '@/features/restaurant-profile-page/messages.json'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
 import Button from '@/shared/components/Button/Button.jsx'
+import Checkbox from '@/shared/components/Checkbox/Checkbox.jsx'
 import Input from '@/shared/components/Input/Input.jsx'
 import RequestState from '@/shared/components/RequestState/RequestState.jsx'
 import ConfirmDialog from '@/shared/components/ConfirmDialog/ConfirmDialog.jsx'
@@ -100,17 +101,14 @@ export default function RestaurantProfile() {
 				aria-labelledby="restaurant-availability-title"
 			>
 				<h2 id="restaurant-availability-title">{t('availability')}</h2>
-				<label className={styles.setting}>
-					<input
-						type="checkbox"
-						checked={restaurant.acceptsOrders}
-						disabled={pending}
-						onChange={(event) =>
-							void saveOrderAcceptance(event.target.checked)
-						}
-					/>
-					<span>{t('acceptsOrders')}</span>
-				</label>
+				<Checkbox
+					label={t('acceptsOrders')}
+					checked={restaurant.acceptsOrders}
+					disabled={pending}
+					onChange={(event) =>
+						void saveOrderAcceptance(event.target.checked)
+					}
+				/>
 				<p>
 					{t(
 						isAdminDeactivated

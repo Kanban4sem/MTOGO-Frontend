@@ -158,6 +158,87 @@ test('route-access: visitors can find the delivery agent application in the main
 	await expect(page.getByText(loginMessages.da.loginToApply)).toBeVisible()
 })
 
+for (const width of [768, 1600]) {
+	test(`route-access: the restaurant menu tab fills the dashboard column at ${width}px`, async ({
+		page,
+		apiStub,
+	}) => {
+		await page.setViewportSize({ width, height: 900 })
+		await apiStub.signInAs('RESTAURANT')
+		await page.goto('/restaurant/profile')
+		const settings = page.getByRole('form', {
+			name: 'Restaurantoplysninger',
+		})
+		await expect(settings).toBeVisible()
+		const settingsPanel = await settings.boundingBox()
+		const menuLink = page.getByRole('link', { name: 'Menu' })
+		await menuLink.click()
+		await expect(page).toHaveURL(/\/restaurant\/menu$/)
+		await expect(menuLink).toHaveAttribute('aria-current', 'page')
+		await expect(
+			page.getByRole('form', { name: 'Opret menu' }),
+		).toBeVisible()
+		const menuPanel = await page
+			.getByRole('form', { name: 'Opret menu' })
+			.locator('..')
+			.boundingBox()
+		expect(menuPanel.x).toBeCloseTo(settingsPanel.x)
+		expect(menuPanel.width).toBeCloseTo(settingsPanel.width)
+	})
+}
+
+test('route-access: menu forms show a white checkmark when availability is checked', async ({
+	page,
+	apiStub,
+}) => {
+	await apiStub.signInAs('RESTAURANT')
+	await page.route(
+		'**/v1/restaurant-management/restaurants/1/menus',
+		(route) =>
+			route.fulfill({
+				json: [
+					{
+						id: 1,
+						name: 'MTOGO Bakery',
+						active: true,
+						items: [
+							{
+								id: 1,
+								name: 'Croissant',
+								price: 25,
+								imageUrl: '/croissant.jpg',
+								available: true,
+							},
+						],
+					},
+				],
+			}),
+	)
+	await page.goto('/restaurant/menu')
+	for (const name of [
+		'Tilføj til menu',
+		'Redigér Croissant',
+		'Redigér menu',
+	]) {
+		await page.getByRole('button', { name, exact: true }).click()
+		const form = page.getByRole('form', { name })
+		const checkbox = form.getByRole('checkbox')
+		await expect(checkbox).toBeChecked()
+		const checkmark = await checkbox.evaluate((input) => {
+			const mark = getComputedStyle(input, '::before')
+			return {
+				color: mark.borderRightColor,
+				style: mark.borderRightStyle,
+			}
+		})
+		expect(checkmark).toEqual({
+			color: 'rgb(255, 255, 255)',
+			style: 'solid',
+		})
+		await form.getByRole('button', { name: 'Annullér' }).click()
+	}
+})
+
 test('route-access: the delivery agent application has a white panel and a locked CV field', async ({
 	page,
 	apiStub,

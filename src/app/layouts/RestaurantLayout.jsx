@@ -5,6 +5,7 @@ import DashboardLayout from '@/app/layouts/DashboardLayout.jsx'
 import ProtectedRoute from '@/app/routes/ProtectedRoute.jsx'
 import HomeLayout from '@/app/layouts/HomeLayout.jsx'
 import {
+	RESTAURANT_MENU_MANAGEMENT_PATH,
 	RESTAURANT_ORDERS_PATH,
 	RESTAURANT_PROFILE_PATH,
 } from '@/shared/data/paths.js'
@@ -14,7 +15,7 @@ export default function RestaurantLayout() {
 	const t = useTranslations(messages)
 	const links = [
 		{ label: t('orders'), to: RESTAURANT_ORDERS_PATH },
-		{ label: t('menus') },
+		{ label: t('menu'), to: RESTAURANT_MENU_MANAGEMENT_PATH },
 		{ label: t('settings'), to: RESTAURANT_PROFILE_PATH },
 	]
 	const administration = {

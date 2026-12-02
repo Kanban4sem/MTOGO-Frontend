@@ -18,7 +18,7 @@
 		"commissionScales": "Kommission",
 		"restaurant": "Restaurant",
 		"settings": "Indstillinger",
-		"menus": "Menuer",
+		"menu": "Menu",
 		"staff": "Medarbejdere",
 		"administration": "Administration"
 	},
@@ -41,7 +41,7 @@
 		"commissionScales": "Commission",
 		"restaurant": "Restaurant",
 		"settings": "Settings",
-		"menus": "Menus",
+		"menu": "Menu",
 		"staff": "Staff",
 		"administration": "Administration"
 	}

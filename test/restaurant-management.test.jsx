@@ -31,6 +31,10 @@ test('restaurant-management: the old dashboard address opens Orders', async () =
 			'page',
 		)
 		expect(screen.queryByRole('link', { name: 'Dashboard' })).toBeNull()
+		expect(screen.getByRole('link', { name: 'Menu' })).toHaveAttribute(
+			'href',
+			'/restaurant/menu',
+		)
 		expect(
 			screen.getByRole('link', { name: 'Indstillinger' }),
 		).toBeVisible()

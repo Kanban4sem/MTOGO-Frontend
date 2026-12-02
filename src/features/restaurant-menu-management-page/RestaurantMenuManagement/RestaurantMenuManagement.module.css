@@ -1,0 +1,66 @@
+.page {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+	min-inline-size: 0;
+}
+
+.page h1,
+.page h2,
+.details h3,
+.page p {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.card {
+	display: grid;
+	gap: 1rem;
+	padding: clamp(1rem, 3vw, 1.5rem);
+	border: 1px solid var(--mtogo-border);
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-surface);
+}
+
+.row,
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.row {
+	align-items: center;
+	justify-content: space-between;
+}
+
+.details {
+	display: grid;
+	gap: 0.25rem;
+	min-inline-size: 0;
+}
+
+.details p {
+	color: var(--mtogo-text-secondary);
+	white-space: pre-line;
+}
+
+.items {
+	display: grid;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.items li {
+	padding-block: 0.875rem;
+	border-top: 1px solid var(--mtogo-border);
+}
+
+.items li:last-child {
+	padding-block-end: 0;
+}
+
+.error {
+	font-weight: 600;
+}

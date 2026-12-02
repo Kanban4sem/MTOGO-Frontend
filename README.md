@@ -8,7 +8,7 @@ This repository holds the frontend: the MTOGO website that customers, restaurant
 
 - **Customers** browse restaurants and their menus, fill a basket and pay at checkout, with a saved or new delivery address. Under **Din profil** they follow their orders and manage their name, phone number and delivery addresses.
 - **Notifications:** the bell in the navigation bar shows customers each change to an order's status, and keeps the messages after they are read.
-- **Restaurants** see their account details and a list of their orders, newest first. They accept or reject new orders and mark them as ready.
+- **Restaurants** see their account details and a list of their orders, newest first. They accept or reject new orders and mark them as ready. Under **Menu** they can set up their menu, add and edit items, and change item availability.
 - **Delivery agents** take orders that are ready for pickup from their dashboard, mark them as picked up and delivered, and see their active and completed deliveries.
 - **Admins** follow operations on the admin dashboard, with figures for all of MTOGO and for each restaurant over a period they pick. They also edit the sales tiers and give restaurants their own commission scales.
 - **Feature flags:** the backend decides which features are switched on, and the website shows only those.
