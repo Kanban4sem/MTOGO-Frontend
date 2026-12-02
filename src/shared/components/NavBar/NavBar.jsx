@@ -13,6 +13,7 @@ import {
 	CUSTOMER_ORDERS_PATH,
 	CUSTOMER_SETTINGS_PATH,
 	DASHBOARD_PATH,
+	DELIVERY_AGENT_APPLICATION_PATH,
 	LOGIN_PATH,
 	PROFILE_PATH,
 	RESTAURANTS_PATH,
@@ -84,6 +85,13 @@ function NavBar() {
 							{t('restaurants')}
 						</NavLink>
 					</li>
+					{!isLoading && (!isAuthenticated || isCustomer) && (
+						<li>
+							<NavLink to={DELIVERY_AGENT_APPLICATION_PATH}>
+								{t('becomeDeliveryAgent')}
+							</NavLink>
+						</li>
+					)}
 				</ul>
 				<div className={styles.actions}>
 					{showBasket && (

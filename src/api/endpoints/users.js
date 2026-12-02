@@ -19,6 +19,15 @@ export function loginUser(credentials) {
 	})
 }
 
+export function selectLoginRole(selection) {
+	return client('/users/login/role', {
+		method: 'POST',
+		authenticated: false,
+		maintenanceFeature: MAINTENANCE_FEATURES.AUTHENTICATION,
+		body: JSON.stringify(selection),
+	})
+}
+
 export function getCurrentUser(signal) {
 	return client('/users/me', { signal })
 }

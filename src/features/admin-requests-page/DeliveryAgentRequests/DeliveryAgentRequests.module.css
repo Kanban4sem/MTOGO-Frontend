@@ -1,0 +1,81 @@
+.requests {
+	display: grid;
+	gap: 0.75rem;
+	margin-top: 1rem;
+}
+
+.card {
+	border: 1px solid var(--mtogo-border);
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-surface);
+	overflow-wrap: anywhere;
+}
+
+.summary {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 1rem;
+	list-style: none;
+	cursor: pointer;
+}
+
+.summary::-webkit-details-marker {
+	display: none;
+}
+
+.applicationTitle {
+	display: grid;
+	gap: 0.15rem;
+}
+
+.applicationTitle > span {
+	color: var(--mtogo-text-secondary);
+}
+
+.chevron {
+	width: 0.55rem;
+	height: 0.55rem;
+	border-inline-end: 2px solid currentColor;
+	border-block-end: 2px solid currentColor;
+	transform: rotate(45deg);
+}
+
+.card[open] .chevron {
+	transform: rotate(225deg);
+}
+
+.details {
+	padding: 0 1rem 1rem;
+}
+
+.details dt {
+	font-weight: 600;
+}
+
+.details dd {
+	margin: 0 0 0.75rem;
+}
+
+.reason {
+	white-space: pre-wrap;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.rejectionForm label {
+	display: grid;
+	gap: 0.5rem;
+	max-width: 40rem;
+	margin-bottom: 0.75rem;
+}
+
+.rejectionForm textarea {
+	resize: vertical;
+	font: inherit;
+}

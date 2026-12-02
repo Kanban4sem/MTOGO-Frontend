@@ -16,12 +16,14 @@ import {
 	ADMIN_PATH,
 	ADMIN_REQUESTS_PATH,
 	ADMIN_RESTAURANT_VIEW_ROUTE,
+	APPLICATION_NOTIFICATION_ROUTE,
 	CHECKOUT_PATH,
 	CUSTOMER_ORDERS_PATH,
 	CUSTOMER_ORDER_ROUTE,
 	CUSTOMER_SETTINGS_PATH,
 	DASHBOARD_ORDERS_PATH,
 	DASHBOARD_PATH,
+	DELIVERY_AGENT_APPLICATION_PATH,
 	ORDER_CONFIRMATION_ROUTE,
 	LOGIN_PATH,
 	PROFILE_PATH,
@@ -80,6 +82,12 @@ const loadAdminRequestsPage = loadPage(
 	() => import('@/app/pages/AdminRequestsPage.jsx'),
 )
 const loadNotFoundPage = loadPage(() => import('@/app/pages/NotFoundPage.jsx'))
+const loadDeliveryAgentApplicationPage = loadPage(
+	() => import('@/app/pages/DeliveryAgentApplicationPage.jsx'),
+)
+const loadApplicationNotificationPage = loadPage(
+	() => import('@/app/pages/ApplicationNotificationPage.jsx'),
+)
 
 async function loadAvailableDeliveryOrders() {
 	const { default: DeliveryOrdersPage } =
@@ -120,6 +128,14 @@ const router = createBrowserRouter(
 			</Route>
 			<Route element={<HomeLayout />}>
 				<Route path="/" lazy={loadHomePage} />
+				<Route
+					path={DELIVERY_AGENT_APPLICATION_PATH}
+					lazy={loadDeliveryAgentApplicationPage}
+				/>
+				<Route
+					path={APPLICATION_NOTIFICATION_ROUTE}
+					lazy={loadApplicationNotificationPage}
+				/>
 				<Route path={RESTAURANTS_PATH} lazy={loadRestaurantsPage} />
 				<Route path={PROFILE_PATH} lazy={loadProfilePage} />
 				<Route

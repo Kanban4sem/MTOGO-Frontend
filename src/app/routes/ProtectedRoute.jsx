@@ -11,6 +11,7 @@ import { useAuth } from '@/shared/hooks/useAuth.js'
 export default function ProtectedRoute({
 	requiredRole,
 	deniedLayout: DeniedLayout = Fragment,
+	deniedElement,
 	children,
 }) {
 	const t = useTranslations(messages)
@@ -24,9 +25,11 @@ export default function ProtectedRoute({
 	if (isAuthenticated) {
 		if (requiredRole && user.role !== requiredRole) {
 			return (
-				<DeniedLayout>
-					<RequestState title={t('accessDenied')} />
-				</DeniedLayout>
+				deniedElement ?? (
+					<DeniedLayout>
+						<RequestState title={t('accessDenied')} />
+					</DeniedLayout>
+				)
 			)
 		}
 		return children

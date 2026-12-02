@@ -4,6 +4,12 @@ export const PROFILE_PATH = '/profile'
 export const CHECKOUT_PATH = '/checkout'
 
 export const RESTAURANTS_PATH = '/restaurants'
+export const DELIVERY_AGENT_APPLICATION_PATH = '/become-a-delivery-agent'
+export const APPLICATION_NOTIFICATION_ROUTE = '/notifications/:notificationId'
+
+export function getApplicationNotificationPath(notificationId) {
+	return `/notifications/${encodeURIComponent(notificationId)}`
+}
 export const RESTAURANT_MENU_ROUTE = '/restaurant/:restaurantId/menu'
 
 export function getRestaurantMenuPath(restaurantId) {

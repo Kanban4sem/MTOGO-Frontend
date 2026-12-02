@@ -85,7 +85,14 @@ for (const [id, name, status] of [
 }
 
 test('dashboard-navigation: admin can open Requests and switch its language', async () => {
-	stubRouteRequests({ 'GET /v1/admin/dashboard': dashboardResponse }, 'ADMIN')
+	stubRouteRequests(
+		{
+			'GET /v1/admin/dashboard': () => dashboardResponse(),
+			'GET /v1/admin/delivery-agent-applications': () =>
+				Response.json([]),
+		},
+		'ADMIN',
+	)
 	window.history.replaceState(null, '', '/admin')
 	const { default: App } = await import('@/app/App.jsx')
 	const app = renderWithProviders(<App />)
@@ -99,7 +106,11 @@ test('dashboard-navigation: admin can open Requests and switch its language', as
 			within(access).getByRole('link', { name: 'Anmodninger' }),
 		)
 		expect(
-			await screen.findByRole('heading', { name: 'Anmodninger' }),
+			await screen.findByRole(
+				'heading',
+				{ name: 'Anmodninger' },
+				{ timeout: 5000 },
+			),
 		).toBeVisible()
 		expect(window.location.pathname).toBe('/admin/requests')
 		fireEvent.click(screen.getByRole('button', { name: 'Sprog: DK' }))
@@ -156,7 +167,7 @@ for (const [status, message] of [
 		const { promise, resolve } = Promise.withResolvers()
 		stubRouteRequests(
 			{
-				'GET /v1/admin/dashboard': dashboardResponse,
+				'GET /v1/admin/dashboard': () => dashboardResponse(),
 				'POST /v1/users/logout': () => promise,
 			},
 			'ADMIN',

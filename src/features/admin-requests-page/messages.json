@@ -1,0 +1,32 @@
+{
+	"da": {
+		"categories": "Typer af anmodninger",
+		"deliveryAgents": "Leveringsbud",
+		"restaurants": "Restauranter",
+		"noRestaurantApplications": "Der er ingen restaurantanmodninger at vise.",
+		"noApplications": "Der er ingen ansøgninger fra leveringsbud.",
+		"loading": "Henter ansøgninger…",
+		"email": "E-mail",
+		"approve": "Godkend",
+		"reject": "Afvis",
+		"confirmRejection": "Bekræft afvisning",
+		"emptyReason": "Skriv en begrundelse for afvisningen.",
+		"cancel": "Annuller",
+		"decisionChanged": "Ansøgningen er ændret. Listen er opdateret."
+	},
+	"en": {
+		"categories": "Application categories",
+		"deliveryAgents": "Delivery agents",
+		"restaurants": "Restaurants",
+		"noRestaurantApplications": "There are no restaurant applications to show.",
+		"noApplications": "There are no delivery agent applications.",
+		"loading": "Loading applications…",
+		"email": "Email",
+		"approve": "Approve",
+		"reject": "Reject",
+		"confirmRejection": "Confirm rejection",
+		"emptyReason": "Enter a reason for rejection.",
+		"cancel": "Cancel",
+		"decisionChanged": "The application changed. The list has been refreshed."
+	}
+}

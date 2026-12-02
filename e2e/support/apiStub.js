@@ -23,10 +23,13 @@ const EMPTY_RESPONSES = {
 	'GET /v1/maintenance': [],
 	'GET /v1/restaurants': [],
 	'GET /v1/admin/dashboard': { total: {}, restaurants: [] },
+	'GET /v1/admin/delivery-agent-applications': [],
 	'GET /v1/delivery-agent/orders': [],
 	'GET /v1/restaurant/orders': [],
 	'GET /v1/customer/orders': [],
 	'GET /v1/customer/orders/notifications': [],
+	'GET /v1/customer/delivery-agent-applications/notifications': [],
+	'GET /v1/customer/delivery-agent-applications/latest': null,
 	'GET /v1/users/me/delivery-addresses': [],
 	[`GET /v1/customer/orders/${ORDER_ID}`]: PLACED_ORDER,
 }

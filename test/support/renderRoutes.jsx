@@ -14,6 +14,8 @@ export function stubRouteRequests(responses = {}, signedInRole) {
 	const requests = {
 		'GET /v1/maintenance': () => Response.json([]),
 		'GET /v1/customer/orders/notifications': () => Response.json([]),
+		'GET /v1/customer/delivery-agent-applications/notifications': () =>
+			Response.json([]),
 		...responses,
 	}
 	if (signedInRole) {
@@ -27,7 +29,7 @@ export function stubRouteRequests(responses = {}, signedInRole) {
 		const request = `${options?.method ?? 'GET'} ${pathname}`
 		if (!Object.hasOwn(requests, request))
 			throw new Error(`Unexpected request: ${request}`)
-		return Promise.resolve(requests[request]())
+		return Promise.resolve(requests[request](options))
 	})
 }
 

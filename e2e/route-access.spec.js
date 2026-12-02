@@ -1,4 +1,5 @@
 import guardMessages from '@/app/routes/ProtectedRoute.messages.json' with { type: 'json' }
+import applicationMessages from '@/features/delivery-agent-application-page/messages.json' with { type: 'json' }
 import loginMessages from '@/features/login-page/messages.json' with { type: 'json' }
 import { rowValue } from '../test/support/tables.js'
 import { expect, ORDER_ID, test } from './support/apiStub.js'
@@ -13,6 +14,16 @@ const AREAS = {
 		path: '/admin?days=30',
 		marker: (page) =>
 			page.getByRole('complementary').getByText('Admin', { exact: true }),
+	},
+	'Admin applications': {
+		path: '/admin/requests',
+		marker: (page) => page.getByRole('heading', { name: 'Anmodninger' }),
+	},
+	'Delivery agent application': {
+		path: '/become-a-delivery-agent',
+		loginWarning: loginMessages.da.loginToApply,
+		marker: (page) =>
+			page.getByRole('heading', { name: applicationMessages.da.title }),
 	},
 	'Delivery agent': {
 		path: '/dashboard',
@@ -69,6 +80,32 @@ const ROUTE_ACCESS = [
 	['Admin pages', 'logged out', 'ADMIN', 'login, then the area'],
 	['Admin pages', 'signed in', 'CUSTOMER', 'denied'],
 	['Admin pages', 'signed in', 'ADMIN', 'the area'],
+	['Admin applications', 'signed in', 'ADMIN', 'the area'],
+	['Admin applications', 'signed in', 'CUSTOMER', 'denied'],
+	[
+		'Delivery agent application',
+		'logged out',
+		'CUSTOMER',
+		'login, then the area',
+	],
+	[
+		'Delivery agent application',
+		'signed in',
+		'RESTAURANT',
+		'home with a notification',
+	],
+	[
+		'Delivery agent application',
+		'signed in',
+		'ADMIN',
+		'home with a notification',
+	],
+	[
+		'Delivery agent application',
+		'logged out',
+		'ADMIN',
+		'login, then home with a notification',
+	],
 	['Delivery agent', 'logged out', 'DELIVERY_AGENT', 'login, then the area'],
 	['Delivery agent', 'signed in', 'RESTAURANT', 'denied'],
 	['Delivery agent', 'signed in', 'DELIVERY_AGENT', 'the area'],
@@ -110,6 +147,61 @@ function addressOf(page) {
 	return `${pathname}${search}`
 }
 
+test('route-access: visitors can find the delivery agent application in the main navigation', async ({
+	page,
+	apiStub,
+}) => {
+	apiStub.acceptLoginAs('CUSTOMER')
+	await page.goto('/')
+	await page.getByRole('link', { name: 'Bliv leveringsbud' }).click()
+	await expect(page).toHaveURL(/\/login$/)
+	await expect(page.getByText(loginMessages.da.loginToApply)).toBeVisible()
+})
+
+test('route-access: the delivery agent application has a white panel and a locked CV field', async ({
+	page,
+	apiStub,
+}) => {
+	await apiStub.signInAs('CUSTOMER')
+	await page.goto('/become-a-delivery-agent')
+
+	const panel = page.getByRole('region', {
+		name: applicationMessages.da.title,
+	})
+	await expect(panel).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+	await expect(panel).toHaveCSS('border-top', '1px solid rgb(231, 229, 223)')
+	await expect(panel).toHaveCSS('border-top-left-radius', '4px')
+
+	const cv = panel.getByLabel('CV (mocking)')
+	await expect(cv).toHaveValue('cv.png')
+	await expect(cv).toBeDisabled()
+
+	const title = panel.getByLabel('Titel')
+	await title.click()
+	await expect(title).toBeFocused()
+	await expect(title).toHaveCSS('outline-style', 'none')
+})
+
+test('route-access: the delivery agent application retry button has space below the error', async ({
+	page,
+	apiStub,
+}) => {
+	await apiStub.signInAs('CUSTOMER')
+	apiStub.refuse('GET /v1/customer/delivery-agent-applications/latest', 503)
+	await page.goto('/become-a-delivery-agent')
+
+	const error = page.getByRole('status').filter({
+		has: page.getByRole('heading', {
+			name: 'Der opstod en serverfejl. Prøv igen senere.',
+		}),
+	})
+	const retry = page.getByRole('button', { name: 'Prøv igen' })
+	await expect(retry).toBeVisible()
+	const errorBox = await error.boundingBox()
+	const retryBox = await retry.boundingBox()
+	expect(retryBox.y - errorBox.y - errorBox.height).toBeGreaterThanOrEqual(12)
+})
+
 const ARRIVALS = {
 	'logged out': (apiStub, role) => apiStub.acceptLoginAs(role),
 	'signed in': (apiStub, role) => apiStub.signInAs(role),
@@ -120,18 +212,32 @@ const ARRIVALS = {
 	},
 }
 
+async function submitLogin(page, loginWarning) {
+	await expect(page).toHaveURL(/\/login$/)
+	if (loginWarning) await expect(page.getByText(loginWarning)).toBeVisible()
+	await page.getByLabel('Email').fill('test@mtogo.dk')
+	await page.getByLabel('Password').fill('password')
+	await page.getByRole('button', { name: 'Log ind' }).click()
+}
+
+async function expectApplicationDeniedOnHome(page) {
+	await expect.poll(() => addressOf(page)).toBe('/')
+	await expect(
+		page.getByText(applicationMessages.da.roleCannotApply),
+	).toBeVisible()
+}
+
 // What the visitor sees, checked after they open the area's address.
 const OUTCOMES = {
 	'login, then the area': async (page, { path, marker, loginWarning }) => {
-		await expect(page).toHaveURL(/\/login$/)
-		if (loginWarning)
-			await expect(page.getByText(loginWarning)).toBeVisible()
-		await page.getByLabel('Email').fill('test@mtogo.dk')
-		await page.getByLabel('Password').fill('password')
-		await page.getByRole('button', { name: 'Log ind' }).click()
-
+		await submitLogin(page, loginWarning)
 		await expect.poll(() => addressOf(page)).toBe(path)
 		await expect(marker(page)).toBeVisible()
+	},
+	'home with a notification': expectApplicationDeniedOnHome,
+	'login, then home with a notification': async (page, { loginWarning }) => {
+		await submitLogin(page, loginWarning)
+		await expectApplicationDeniedOnHome(page)
 	},
 	'login, session expired': async (page) => {
 		await expect(page).toHaveURL(/\/login$/)

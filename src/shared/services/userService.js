@@ -3,6 +3,7 @@ import {
 	loginUser,
 	logoutUser,
 	registerUser,
+	selectLoginRole,
 	updateCurrentUser,
 } from '@/api/endpoints/users.js'
 import {
@@ -22,10 +23,16 @@ export function updateCustomerProfile(profile, signal) {
 	return updateCurrentUser(profile, signal)
 }
 
-export async function login(credentials) {
-	const session = await loginUser(credentials)
-	localStorage.setItem(ACCESS_TOKEN_KEY, session.accessToken)
-	return session.user
+export function login(credentials) {
+	return loginUser(credentials)
+}
+
+export function loginAsRole(selection) {
+	return selectLoginRole(selection)
+}
+
+export function saveAccessToken(accessToken) {
+	localStorage.setItem(ACCESS_TOKEN_KEY, accessToken)
 }
 
 export async function logout() {

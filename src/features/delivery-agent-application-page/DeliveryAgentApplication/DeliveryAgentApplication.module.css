@@ -1,0 +1,39 @@
+.application {
+	max-width: 44rem;
+	margin-inline: auto;
+	padding: clamp(1rem, 3vw, 2rem);
+	border: 1px solid var(--color-border);
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-surface);
+}
+
+.retry {
+	margin-block-start: 1rem;
+}
+
+.form {
+	display: grid;
+	justify-items: start;
+	gap: 1rem;
+}
+
+.form :is(input, textarea):focus-visible {
+	outline: none;
+}
+
+@media (forced-colors: active) {
+	.form :is(input, textarea):focus-visible {
+		outline: 2px solid Highlight;
+	}
+}
+
+.description {
+	display: grid;
+	width: 100%;
+	gap: 0.5rem;
+}
+
+.description textarea {
+	resize: vertical;
+	font: inherit;
+}

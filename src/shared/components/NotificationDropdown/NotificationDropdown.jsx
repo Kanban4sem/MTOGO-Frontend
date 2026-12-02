@@ -4,22 +4,67 @@ import { getOrderStatusName } from '@/shared/data/orderStatus.js'
 import { useLanguage } from '@/shared/i18n/useLanguage.js'
 import messages from '@/shared/components/NotificationDropdown/messages.json'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Dropdown from '@/shared/components/Dropdown/Dropdown.jsx'
-import { useOrderNotifications } from '@/shared/components/NotificationDropdown/NotificationDropdown.hooks.js'
+import {
+	useNotificationFeed,
+	useUnreadNotificationBorder,
+} from '@/shared/components/NotificationDropdown/NotificationDropdown.hooks.js'
 import styles from '@/shared/components/NotificationDropdown/NotificationDropdown.module.css'
 import { useNotificationMessage } from '@/shared/hooks/useNotification.js'
 import { ORDER_STATUS } from '@/shared/data/orderStatus.js'
-import { getCustomerOrderFeedbackPath } from '@/shared/data/paths.js'
+import {
+	getApplicationNotificationPath,
+	getCustomerOrderFeedbackPath,
+} from '@/shared/data/paths.js'
+import {
+	markOrderNotificationAsRead,
+	readOrderNotifications,
+} from '@/shared/services/orderNotificationService.js'
+import {
+	markApplicationNotificationAsRead,
+	readApplicationNotifications,
+} from '@/shared/services/applicationNotificationService.js'
 
 export default function NotificationDropdown({ enabled }) {
 	const { language } = useLanguage()
 	const t = useTranslations(messages)
 	const [isOpen, setIsOpen] = useState(false)
-	const { notifications, isLoading, loadError, readError } =
-		useOrderNotifications(enabled, isOpen)
+	const orders = useNotificationFeed(
+		enabled,
+		isOpen,
+		readOrderNotifications,
+		markOrderNotificationAsRead,
+	)
+	const applications = useNotificationFeed(
+		enabled,
+		isOpen,
+		readApplicationNotifications,
+		markApplicationNotificationAsRead,
+	)
+	const notifications = useMemo(
+		() =>
+			[
+				...orders.notifications.map((notification) => ({
+					...notification,
+					kind: 'order',
+				})),
+				...applications.notifications.map((notification) => ({
+					...notification,
+					kind: 'application',
+				})),
+			].sort(
+				(first, second) =>
+					Date.parse(second.changedAt) - Date.parse(first.changedAt),
+			),
+		[orders.notifications, applications.notifications],
+	)
+	const isLoading = orders.isLoading || applications.isLoading
+	const loadError = orders.loadError ?? applications.loadError
+	const readError = orders.readError ?? applications.readError
 	const unreadCount = notifications.filter(({ read }) => !read).length
+	const borderRef = useUnreadNotificationBorder(notifications, isOpen)
 	useNotificationMessage(isOpen && loadError, (language) =>
 		withErrorReference(
 			translate(messages, language, 'notificationsFailed'),
@@ -47,6 +92,13 @@ export default function NotificationDropdown({ enabled }) {
 		<Dropdown
 			label={
 				<>
+					{!isOpen && unreadCount > 0 && (
+						<span
+							ref={borderRef}
+							className={styles.unreadBorder}
+							aria-hidden="true"
+						/>
+					)}
 					<svg
 						aria-hidden="true"
 						width="16"
@@ -82,28 +134,46 @@ export default function NotificationDropdown({ enabled }) {
 			{!isLoading && !loadError && notifications.length === 0 && (
 				<li className={styles.empty}>{t('noNotifications')}</li>
 			)}
-			{notifications.map(({ id, orderId, status, statusName }) => (
-				<li className={styles.notification} key={id}>
-					<span>
-						{t('notificationOrderStatus', {
-							orderId,
-							statusName: getOrderStatusName(
-								{ status, statusName },
-								language,
-							),
-						})}
-					</span>
-					{status === ORDER_STATUS.DELIVERED && (
+			{notifications.map(({ id, kind, orderId, status, statusName }) =>
+				kind === 'application' ? (
+					<li className={styles.notification} key={`${kind}-${id}`}>
+						<span>
+							{t(
+								status === 'APPROVED'
+									? 'applicationApproved'
+									: 'applicationRejected',
+							)}
+						</span>
 						<Link
 							className={styles.feedback}
-							to={getCustomerOrderFeedbackPath(orderId)}
-							aria-label={t('feedbackForOrder', { orderId })}
+							to={getApplicationNotificationPath(id)}
 						>
-							{t('feedback')}
+							{t('readMore')}
 						</Link>
-					)}
-				</li>
-			))}
+					</li>
+				) : (
+					<li className={styles.notification} key={`${kind}-${id}`}>
+						<span>
+							{t('notificationOrderStatus', {
+								orderId,
+								statusName: getOrderStatusName(
+									{ status, statusName },
+									language,
+								),
+							})}
+						</span>
+						{status === ORDER_STATUS.DELIVERED && (
+							<Link
+								className={styles.feedback}
+								to={getCustomerOrderFeedbackPath(orderId)}
+								aria-label={t('feedbackForOrder', { orderId })}
+							>
+								{t('feedback')}
+							</Link>
+						)}
+					</li>
+				),
+			)}
 		</Dropdown>
 	)
 }

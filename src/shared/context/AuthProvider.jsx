@@ -3,7 +3,9 @@ import { flushSync } from 'react-dom'
 import {
 	getSignedInUser,
 	login as startSession,
+	loginAsRole as completeSession,
 	logout as endSession,
+	saveAccessToken,
 	updateCustomerProfile,
 } from '@/shared/services/userService.js'
 import {
@@ -78,16 +80,28 @@ export function AuthProvider({ children }) {
 		}
 	}, [])
 
-	async function login(credentials) {
-		sessionVersion.current += 1
+	async function signIn(request) {
+		const version = ++sessionVersion.current
 		try {
-			const currentUser = await startSession(credentials)
-			setIsSessionExpired(false)
-			setUser(currentUser)
-			return currentUser
+			const session = await request()
+			if (version !== sessionVersion.current) return null
+			if (session.accessToken && session.user) {
+				saveAccessToken(session.accessToken)
+				setIsSessionExpired(false)
+				setUser(session.user)
+			}
+			return session
 		} finally {
-			setIsLoading(false)
+			if (version === sessionVersion.current) setIsLoading(false)
 		}
+	}
+
+	function login(credentials) {
+		return signIn(() => startSession(credentials))
+	}
+
+	function loginAsRole(selection) {
+		return signIn(() => completeSession(selection))
 	}
 
 	async function logout(onSignedOut) {
@@ -129,6 +143,7 @@ export function AuthProvider({ children }) {
 				isLoggingOut,
 				isSessionExpired,
 				login,
+				loginAsRole,
 				logout,
 				updateProfile,
 			}}

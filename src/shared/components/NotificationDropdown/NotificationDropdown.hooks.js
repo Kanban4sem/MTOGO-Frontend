@@ -1,12 +1,52 @@
 import { useEffect, useRef, useState } from 'react'
-import {
-	markOrderNotificationAsRead,
-	readOrderNotifications,
-} from '@/shared/services/orderNotificationService.js'
 
 const POLL_INTERVAL_MS = 30_000
 
-export function useOrderNotifications(enabled, isOpen) {
+export function useUnreadNotificationBorder(notifications, isOpen) {
+	const borderRef = useRef(null)
+	const previousUnread = useRef(new Set())
+
+	useEffect(() => {
+		const unread = notifications
+			.filter(({ read }) => !read)
+			.map(({ kind, id }) => `${kind}-${id}`)
+		const hasNewUnread = unread.some(
+			(id) => !previousUnread.current.has(id),
+		)
+		previousUnread.current = new Set(unread)
+
+		const border = borderRef.current
+		if (
+			!hasNewUnread ||
+			isOpen ||
+			typeof border?.animate !== 'function' ||
+			window.matchMedia('(prefers-reduced-motion: reduce)').matches
+		) {
+			return
+		}
+
+		border.getAnimations().forEach((animation) => animation.cancel())
+		border.animate(
+			[
+				{ opacity: 1 },
+				{ opacity: 0 },
+				{ opacity: 1 },
+				{ opacity: 0 },
+				{ opacity: 1 },
+			],
+			{ duration: 1800 },
+		)
+	}, [notifications, isOpen])
+
+	return borderRef
+}
+
+export function useNotificationFeed(
+	enabled,
+	isOpen,
+	loadNotifications,
+	markRead,
+) {
 	const [request, setRequest] = useState({
 		notifications: [],
 		isLoading: enabled,
@@ -26,7 +66,7 @@ export function useOrderNotifications(enabled, isOpen) {
 
 		async function poll() {
 			try {
-				const latest = await readOrderNotifications(signal)
+				const latest = await loadNotifications(signal)
 				if (signal.aborted) return
 				setRequest((current) => {
 					// A poll started before a successful PUT may still report the old read state.
@@ -64,7 +104,7 @@ export function useOrderNotifications(enabled, isOpen) {
 			window.clearTimeout(nextPoll)
 			session.current = null
 		}
-	}, [enabled])
+	}, [enabled, loadNotifications])
 
 	useEffect(() => {
 		if (!isOpen || !session.current) return
@@ -78,7 +118,7 @@ export function useOrderNotifications(enabled, isOpen) {
 
 		async function markAsRead() {
 			const results = await Promise.allSettled(
-				unreadIds.map((id) => markOrderNotificationAsRead(id, signal)),
+				unreadIds.map((id) => markRead(id, signal)),
 			)
 			if (signal.aborted) return
 
@@ -102,7 +142,7 @@ export function useOrderNotifications(enabled, isOpen) {
 		}
 
 		void markAsRead()
-	}, [isOpen, notifications])
+	}, [isOpen, markRead, notifications])
 
 	return { ...request, readError }
 }

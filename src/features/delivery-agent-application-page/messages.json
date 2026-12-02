@@ -1,0 +1,26 @@
+{
+	"da": {
+		"title": "Send ansøgning",
+		"roleCannotApply": "Du kan ikke ansøge om at blive leveringsbud med din nuværende rolle.",
+		"intro": "Send en ansøgning med din kundekonto, så vi kan kontakte dig om at blive leveringsbud.",
+		"submit": "Send ansøgning",
+		"sending": "Sender ansøgning…",
+		"loading": "Henter din ansøgning…",
+		"received": "Vi har modtaget din ansøgning.",
+		"approved": "Din ansøgning er godkendt. Log ind igen for at vælge rollen som leveringsbud.",
+		"rejected": "Din seneste ansøgning blev afvist. Du kan se begrundelsen under notifikationer og søge igen.",
+		"conflict": "Du har allerede en åben eller godkendt ansøgning."
+	},
+	"en": {
+		"title": "Send application",
+		"roleCannotApply": "You can’t apply to become a delivery agent with your current role.",
+		"intro": "Apply with your customer account so we can contact you about becoming a delivery agent.",
+		"submit": "Send application",
+		"sending": "Sending application…",
+		"loading": "Loading your application…",
+		"received": "We received your application.",
+		"approved": "Your application was approved. Log in again to select the delivery agent role.",
+		"rejected": "Your latest application was rejected. You can read the reason in your notifications and apply again.",
+		"conflict": "You already have a pending or approved application."
+	}
+}

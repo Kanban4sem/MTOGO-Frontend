@@ -1,4 +1,5 @@
 .button {
+	position: relative;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -22,6 +23,14 @@
 	border-color: var(--mtogo-color-hover);
 	background: var(--mtogo-color-hover);
 	color: var(--mtogo-surface);
+}
+
+.unreadBorder {
+	position: absolute;
+	inset: -1px;
+	pointer-events: none;
+	border: 2px solid var(--mtogo-color-hover);
+	border-radius: inherit;
 }
 
 .count {

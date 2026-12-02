@@ -1,0 +1,24 @@
+{
+	"da": {
+		"PENDING": "Afventer behandling",
+		"APPROVED": "Godkendt",
+		"REJECTED": "Afvist",
+		"phoneNumber": "Telefonnummer",
+		"applicationTitle": "Titel",
+		"description": "Beskrivelse",
+		"cv": "CV (mocking)",
+		"rejectionReason": "Begrundelse for afvisning",
+		"retry": "Prøv igen"
+	},
+	"en": {
+		"PENDING": "Pending review",
+		"APPROVED": "Approved",
+		"REJECTED": "Rejected",
+		"phoneNumber": "Phone number",
+		"applicationTitle": "Title",
+		"description": "Description",
+		"cv": "CV (mocking)",
+		"rejectionReason": "Reason for rejection",
+		"retry": "Try again"
+	}
+}

@@ -2,20 +2,32 @@
 	"da": {
 		"login": "Log ind",
 		"loginToOrder": "Log venligst ind for at bestille.",
+		"loginToApply": "Log ind for at blive leveringsbud.",
 		"email": "Email",
 		"password": "Password",
 		"sessionExpired": "Din session er udløbet. Log ind igen.",
 		"loggingIn": "Logger ind…",
+		"chooseRole": "Vælg rolle",
+		"customerRole": "Kunde",
+		"deliveryAgentRole": "Leveringsbud",
+		"backToLogin": "Tilbage til login",
+		"roleSelectionExpired": "Rollevalget er udløbet. Log ind igen.",
 		"noAccount": "Har du ikke en konto?",
 		"createAnAccount": "Opret en konto"
 	},
 	"en": {
 		"login": "Log in",
 		"loginToOrder": "Please log in to place an order.",
+		"loginToApply": "Log in to become a delivery agent.",
 		"email": "Email",
 		"password": "Password",
 		"sessionExpired": "Your session has expired. Log in again.",
 		"loggingIn": "Logging in…",
+		"chooseRole": "Choose a role",
+		"customerRole": "Customer",
+		"deliveryAgentRole": "Delivery agent",
+		"backToLogin": "Back to login",
+		"roleSelectionExpired": "Role selection expired. Log in again.",
 		"noAccount": "Don’t have an account?",
 		"createAnAccount": "Create an account"
 	}

@@ -1,0 +1,16 @@
+{
+	"da": {
+		"title": "Din ansøgning som leveringsbud er afvist",
+		"approvedTitle": "Din ansøgning som leveringsbud er godkendt",
+		"approvedInstructions": "Log ind igen for at vælge rollen som leveringsbud.",
+		"loading": "Henter notifikation…",
+		"applyAgain": "Gå til ansøgning"
+	},
+	"en": {
+		"title": "Your delivery agent application was rejected",
+		"approvedTitle": "Your delivery agent application was approved",
+		"approvedInstructions": "Log in again to select the delivery agent role.",
+		"loading": "Loading notification…",
+		"applyAgain": "Go to application"
+	}
+}
