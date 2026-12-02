@@ -4,9 +4,11 @@ import { useTranslations } from '@/shared/i18n/useTranslations.js'
 import HomeLayout from '@/app/layouts/HomeLayout.jsx'
 import DeliveryAgentLayout from '@/app/layouts/DeliveryAgentLayout.jsx'
 import AdminLayout from '@/app/layouts/AdminLayout.jsx'
+import RestaurantLayout from '@/app/layouts/RestaurantLayout.jsx'
 import {
 	createBrowserRouter,
 	createRoutesFromElements,
+	Navigate,
 	Route,
 	RouterProvider,
 } from 'react-router-dom'
@@ -60,11 +62,11 @@ const loadCustomerSettingsPage = loadPage(
 const loadDeliveryOrdersPage = loadPage(
 	() => import('@/app/pages/DeliveryOrdersPage.jsx'),
 )
-const loadRestaurantOrdersPage = loadPage(
-	() => import('@/app/pages/RestaurantOrdersPage.jsx'),
-)
 const loadRestaurantProfilePage = loadPage(
 	() => import('@/app/pages/RestaurantProfilePage.jsx'),
+)
+const loadRestaurantOrdersPage = loadPage(
+	() => import('@/app/pages/RestaurantOrdersPage.jsx'),
 )
 const loadAdminDashboardPage = loadPage(
 	() => import('@/app/pages/AdminDashboardPage.jsx'),
@@ -126,6 +128,20 @@ const router = createBrowserRouter(
 					lazy={loadAdminCommissionPage}
 				/>
 			</Route>
+			<Route path="/restaurant" element={<RestaurantLayout />}>
+				<Route
+					path="dashboard"
+					element={<Navigate to={RESTAURANT_ORDERS_PATH} replace />}
+				/>
+				<Route
+					path={RESTAURANT_ORDERS_PATH}
+					lazy={loadRestaurantOrdersPage}
+				/>
+				<Route
+					path={RESTAURANT_PROFILE_PATH}
+					lazy={loadRestaurantProfilePage}
+				/>
+			</Route>
 			<Route element={<HomeLayout />}>
 				<Route path="/" lazy={loadHomePage} />
 				<Route
@@ -141,14 +157,6 @@ const router = createBrowserRouter(
 				<Route
 					path={CUSTOMER_SETTINGS_PATH}
 					lazy={loadCustomerSettingsPage}
-				/>
-				<Route
-					path={RESTAURANT_ORDERS_PATH}
-					lazy={loadRestaurantOrdersPage}
-				/>
-				<Route
-					path={RESTAURANT_PROFILE_PATH}
-					lazy={loadRestaurantProfilePage}
 				/>
 				<Route
 					path={CUSTOMER_ORDERS_PATH}

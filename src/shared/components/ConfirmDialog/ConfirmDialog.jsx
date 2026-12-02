@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef } from 'react'
 import Button from '@/shared/components/Button/Button.jsx'
-import styles from '@/features/admin-commission-page/ConfirmDialog/ConfirmDialog.module.css'
+import styles from '@/shared/components/ConfirmDialog/ConfirmDialog.module.css'
 
-// A modal pop-up that asks before a change to the commission scales. Without onConfirm it only
+// A modal pop-up that asks before a change. Without onConfirm it only
 // informs, and its one button closes it.
 export default function ConfirmDialog({
 	isOpen,
@@ -10,6 +10,7 @@ export default function ConfirmDialog({
 	children,
 	cancelLabel,
 	confirmLabel,
+	confirmVariant,
 	onConfirm,
 	onCancel,
 }) {
@@ -43,7 +44,11 @@ export default function ConfirmDialog({
 					onClick={onCancel}
 				/>
 				{onConfirm && (
-					<Button label={confirmLabel} onClick={onConfirm} />
+					<Button
+						variant={confirmVariant}
+						label={confirmLabel}
+						onClick={onConfirm}
+					/>
 				)}
 			</div>
 		</dialog>

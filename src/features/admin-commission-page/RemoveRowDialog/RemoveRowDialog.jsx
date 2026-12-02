@@ -1,6 +1,6 @@
 import messages from '@/features/admin-commission-page/messages.json'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
-import ConfirmDialog from '@/features/admin-commission-page/ConfirmDialog/ConfirmDialog.jsx'
+import ConfirmDialog from '@/shared/components/ConfirmDialog/ConfirmDialog.jsx'
 
 // Asks before a tier or a bracket is removed from the form. removal is a usePendingRemoval whose
 // target is the row's index, and titleKey names the row with its number.

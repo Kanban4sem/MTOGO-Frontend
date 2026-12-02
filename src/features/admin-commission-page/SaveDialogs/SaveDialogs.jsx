@@ -1,6 +1,6 @@
 import messages from '@/features/admin-commission-page/messages.json'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
-import ConfirmDialog from '@/features/admin-commission-page/ConfirmDialog/ConfirmDialog.jsx'
+import ConfirmDialog from '@/shared/components/ConfirmDialog/ConfirmDialog.jsx'
 import { fieldNameParts } from '@/features/admin-commission-page/CommissionScales/fieldNameParts.js'
 
 // The pop-ups of a commission form's save: every broken rule with its field, or the question

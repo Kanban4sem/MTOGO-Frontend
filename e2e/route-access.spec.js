@@ -40,7 +40,7 @@ const AREAS = {
 	"Restaurant's profile": {
 		path: '/restaurant/profile',
 		marker: (page) =>
-			page.getByRole('heading', { level: 1, name: 'Virksomhedsprofil' }),
+			page.getByRole('heading', { level: 1, name: 'Indstillinger' }),
 	},
 	"Customer's orders": {
 		path: '/profile/orders',

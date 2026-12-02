@@ -1,6 +1,6 @@
 # Coding Standards
 
-**Version:** 10.0 · **Date:** 2026-12-01
+**Version:** 11.0 · **Date:** 2026-12-02
 
 ## Overview
 
@@ -74,6 +74,7 @@ src/
 - **Components render, services fetch.** Components never call `fetch`. They use a service, `<feature>Service.js`, which uses `client.js`. A service used by one page lives in that page's `services/`, and one used by more than one page lives in `shared/services/`.
 - **Features do not import from each other.** Anything used by more than one feature moves to `shared/`.
 - **Layout and route-level page styles** for `src/app/layouts/` and `src/app/pages/` belong in `src/shared/styles/globals.css`. Use class names that identify the layout or page. Keep component-specific styles in co-located CSS modules under `src/features/` and `src/shared/components/`.
+- **Dashboard width:** Use `DashboardLayout` for role dashboards and let its content column set the width and padding. Page wrappers and their main panels fill that column. When editing a dashboard tab, compare the rendered panel edges with another tab at the same viewport width, including on wide screens. If the measured width disagrees with the source CSS, check the stylesheet Vite actually served and restart the dev server if it serves an older copy.
 - Use absolute imports with the `@/` prefix.
 - The OpenAPI specification is the contract between the repositories (see [API documentation](#api-documentation)).
 
@@ -167,3 +168,4 @@ return isEnabled("reviewsEnabled") && <ReviewForm />;
 | 8.0     | 2026-11-26 | Danish message per error status instead of `detail`; the `errorId` on every 5xx  | #51      |
 | 9.0     | 2026-11-27 | Provide inline Danish messages for maintenance responses                         | #69      |
 | 10.0    | 2026-12-01 | Frontend tests with Vitest and Playwright instead of manual checks               | #52      |
+| 11.0    | 2026-12-02 | Dashboard tabs fill the shared content column                                    | #66      |

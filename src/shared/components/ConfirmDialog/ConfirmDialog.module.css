@@ -21,7 +21,10 @@
 }
 
 .actions {
-	composes: actions from "../FormFooter/FormFooter.module.css";
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.625rem;
 }
 
 .dialog ul {

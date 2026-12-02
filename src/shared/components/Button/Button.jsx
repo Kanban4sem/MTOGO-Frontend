@@ -9,7 +9,7 @@ function Button({
 	...options
 }) {
 	const sizeClass = styles[size] ?? styles.m
-	const variantClass = variant === 'secondary' ? styles.secondary : null
+	const variantClass = styles[variant]
 
 	return (
 		<button

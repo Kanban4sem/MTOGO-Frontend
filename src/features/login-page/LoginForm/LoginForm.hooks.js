@@ -63,7 +63,9 @@ function getReturnAddress(returnTo, role, roleWasSelected) {
 	const permittedRoutes =
 		role === USER_ROLES.DELIVERY_AGENT
 			? [PROFILE_PATH, `${DASHBOARD_PATH}/*`]
-			: [PROFILE_PATH, ...CUSTOMER_RETURN_ROUTES]
+			: role === USER_ROLES.RESTAURANT
+				? [PROFILE_PATH, '/restaurant/*']
+				: [PROFILE_PATH, ...CUSTOMER_RETURN_ROUTES]
 	return permittedRoutes.some((route) => matchPath(route, pathname))
 		? destination
 		: landing

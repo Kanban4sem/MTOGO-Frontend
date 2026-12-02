@@ -9,7 +9,7 @@ export default function RestaurantProfilePage() {
 	const t = useTranslations(messages)
 	return (
 		<>
-			<Helmet title={t('businessProfile')} />
+			<Helmet title={t('settings')} />
 			<ProtectedRoute requiredRole={USER_ROLES.RESTAURANT}>
 				<RestaurantProfile />
 			</ProtectedRoute>

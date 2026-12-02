@@ -13,7 +13,8 @@
 }
 
 .options button,
-.links a {
+.links a,
+.links span {
 	min-height: 2.75rem;
 	padding: 0.5rem 0.85rem;
 	border-color: transparent;
@@ -36,11 +37,16 @@
 	flex-direction: column;
 }
 
-.links a {
+.links a,
+.links span {
 	display: flex;
 	align-items: center;
 	border-radius: var(--mtogo-border-radius);
 	text-decoration: none;
+}
+
+.links span[aria-disabled="true"] {
+	color: var(--mtogo-text-secondary);
 }
 
 .links a:hover {

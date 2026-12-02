@@ -46,7 +46,6 @@
 		Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
 		"Segoe UI", sans-serif;
 	--mtogo-content-width: 75rem;
-	--mtogo-dashboard-content-width: 97.5rem;
 
 	--mtogo-title-size: 1.5rem;
 	--mtogo-text-size: 0.9rem;
@@ -378,8 +377,7 @@ a {
 }
 
 .dashboardContent {
-	width: 100%;
-	max-width: var(--mtogo-dashboard-content-width);
+	min-inline-size: 0;
 	padding: clamp(1rem, 4vw, 3rem);
 	scrollbar-width: none;
 }

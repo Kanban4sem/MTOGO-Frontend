@@ -18,7 +18,6 @@ import {
 	PROFILE_PATH,
 	RESTAURANTS_PATH,
 	RESTAURANT_ORDERS_PATH,
-	RESTAURANT_PROFILE_PATH,
 } from '@/shared/data/paths.js'
 import { USER_ROLES } from '@/shared/data/userRoles.js'
 import { useBasket } from '@/shared/hooks/useBasket.js'
@@ -51,10 +50,7 @@ function NavBar() {
 		},
 		[USER_ROLES.RESTAURANT]: {
 			label: t('restaurant'),
-			links: [
-				{ label: t('orders'), to: RESTAURANT_ORDERS_PATH },
-				{ label: t('businessProfile'), to: RESTAURANT_PROFILE_PATH },
-			],
+			links: [{ label: t('orders'), to: RESTAURANT_ORDERS_PATH }],
 		},
 		[USER_ROLES.DELIVERY_AGENT]: {
 			label: t('yourProfile'),

@@ -54,6 +54,17 @@
 	background: var(--mtogo-muted);
 }
 
+.danger {
+	border-color: var(--mtogo-error-text);
+	background: var(--mtogo-error-text);
+}
+
+.danger:hover:not(:disabled),
+.danger:active:not(:disabled) {
+	border-color: color-mix(in srgb, var(--mtogo-error-text), black 20%);
+	background: color-mix(in srgb, var(--mtogo-error-text), black 20%);
+}
+
 .button:disabled {
 	opacity: 0.5;
 	cursor: not-allowed;

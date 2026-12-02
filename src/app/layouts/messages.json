@@ -15,7 +15,12 @@
 		"admin": "Admin",
 		"accessManagement": "Adgangsstyring",
 		"requests": "Anmodninger",
-		"commissionScales": "Kommission"
+		"commissionScales": "Kommission",
+		"restaurant": "Restaurant",
+		"settings": "Indstillinger",
+		"menus": "Menuer",
+		"staff": "Medarbejdere",
+		"administration": "Administration"
 	},
 	"en": {
 		"backHome": "Back to the homepage",
@@ -33,6 +38,11 @@
 		"admin": "Admin",
 		"accessManagement": "Access management",
 		"requests": "Requests",
-		"commissionScales": "Commission"
+		"commissionScales": "Commission",
+		"restaurant": "Restaurant",
+		"settings": "Settings",
+		"menus": "Menus",
+		"staff": "Staff",
+		"administration": "Administration"
 	}
 }

@@ -7,7 +7,7 @@ import { useNotification } from '@/shared/hooks/useNotification.js'
 import FormFooter from '@/features/admin-commission-page/FormFooter/FormFooter.jsx'
 import ScaleFields from '@/features/admin-commission-page/ScaleFields/ScaleFields.jsx'
 import { useFieldError } from '@/features/admin-commission-page/ScaleFields/ScaleFields.hooks.js'
-import ConfirmDialog from '@/features/admin-commission-page/ConfirmDialog/ConfirmDialog.jsx'
+import ConfirmDialog from '@/shared/components/ConfirmDialog/ConfirmDialog.jsx'
 import SaveDialogs from '@/features/admin-commission-page/SaveDialogs/SaveDialogs.jsx'
 import {
 	useNewRestaurantScaleForm,

@@ -12,17 +12,25 @@ export function SubNavLinks({ label, links }) {
 
 	return (
 		<nav className={styles.links} aria-label={label}>
-			{links.map(({ to, label, currentOn = [] }) => (
-				<Link
-					key={to}
-					to={to}
-					aria-current={
-						isCurrent(to, currentOn, pathname) ? 'page' : undefined
-					}
-				>
-					{label}
-				</Link>
-			))}
+			{links.map(({ to, label, currentOn = [] }) =>
+				to ? (
+					<Link
+						key={to}
+						to={to}
+						aria-current={
+							isCurrent(to, currentOn, pathname)
+								? 'page'
+								: undefined
+						}
+					>
+						{label}
+					</Link>
+				) : (
+					<span key={label} aria-disabled="true">
+						{label}
+					</span>
+				),
+			)}
 		</nav>
 	)
 }
