@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
-import { importSource } from './support/sourceImports.js'
-
-const { getAdminDashboardPath, getAdminMtogoPath, getAdminRestaurantViewPath } =
-	await importSource('shared/data/paths.js')
+import { test } from 'vitest'
+import {
+	getAdminDashboardPath,
+	getAdminMtogoPath,
+	getAdminRestaurantViewPath,
+} from '@/shared/data/paths.js'
 
 const PATHS = {
 	dashboard: getAdminDashboardPath,

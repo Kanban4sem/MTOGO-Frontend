@@ -27,7 +27,7 @@ Work through the spec's testing decisions one rule set at a time. Each rule set 
 
 Run the test class you are working on after each change and the full build once at the end, with the commands in `AGENTS.md`.
 
-**Frontend.** There is no test framework yet. Follow the frontend structure in the coding standards, run `npm run lint` from the repository root after each change, and list the manual checks from the spec for the developer to run against the API.
+**Frontend.** Follow the frontend structure in the coding standards and test as described in [Frontend tests](../../../docs/coding-standards.md#frontend-tests): the rule set's table of rows in its test file is the failing test of the slice, at the lowest level that shows the behaviour. Run the test file you are working on after each change, and `gh insitu run trunk-worthy` once at the end. List the spec's manual checks, for what neither level can show, for the developer to run against the API.
 
 **Throughout:**
 
@@ -35,7 +35,7 @@ Run the test class you are working on after each change and the full build once 
 - Work outside the spec becomes a proposed follow-up issue. Create it with `gh issue create` once the developer approves.
 - At green checkpoints you may save with `gh tt wrapup -m "<message>"`.
 
-The build is done when every acceptance criterion and behaviour maps to a passing test (or, in the frontend, a listed manual check), and the full suite passes.
+The build is done when every acceptance criterion and behaviour maps to a passing test (or a manual check the spec lists), and the full suite passes.
 
 ## 3. Write the implementation note
 

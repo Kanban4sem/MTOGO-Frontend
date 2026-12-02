@@ -1,6 +1,6 @@
 # Agent Instructions
 
-**Version:** 5.0 · **Date:** 2026-11-16
+**Version:** 5.1 · **Date:** 2026-12-01
 
 MTOGO is a food delivery platform built with Kanban and trunk-based development using TakT. This repository holds the frontend (React). The backend (Spring Boot) lives in `MTOGO-Backend`.
 
@@ -20,6 +20,7 @@ Run everything inside the dev container, from the repository root.
 
 - Lint: `npm run lint`
 - Build: `npm run build`
+- Unit and component tests: `npm test`. End-to-end tests: `npm run test:e2e`. [Build and test](docs/build-and-test.md#tests) shows how to run one file or one browser.
 - Fix formatting, Markdown and spelling: `gh insitu run fix-all`. Run it after editing files, since your edits bypass format-on-save.
 - The checks the pre-commit hook runs: `gh insitu run trunk-worthy`
 
@@ -69,3 +70,4 @@ How to change this document is described in [CONTRIBUTING](CONTRIBUTING.md#chang
 | 2.2     | 2026-11-12 | Issues get a work label, repository label and Type                    | #23      |
 | 4.0     | 2026-11-16 | Commands, documents read by section, rules link to one place          | #26      |
 | 5.0     | 2026-11-16 | Light workflow with `/mtogo-quick`                                    | #29      |
+| 5.1     | 2026-12-01 | Test commands                                                         | #52      |

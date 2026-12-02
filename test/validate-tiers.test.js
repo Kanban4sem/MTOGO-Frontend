@@ -1,11 +1,7 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
-import { importSource } from './support/sourceImports.js'
+import { test } from 'vitest'
 import { describeErrors } from './support/validationResult.js'
-
-const { validateTiers } = await importSource(
-	'features/admin-commission-page/CommissionScales/validateCommissionScale.js',
-)
+import { validateTiers } from '@/features/admin-commission-page/CommissionScales/validateCommissionScale.js'
 
 const SCALE = {
 	serviceFee: '5.00',

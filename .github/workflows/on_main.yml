@@ -7,6 +7,46 @@ on:
       - main
 
 jobs:
+  # Beside the deployment, never in its way: a slow or failed analysis doesn't hold back stage.
+  # One analysis at a time, so main's analyses arrive in commit order
+  analyse:
+    name: Analyse in SonarQube Cloud
+    runs-on: ubuntu-latest
+    concurrency:
+      group: sonar-main
+      cancel-in-progress: false
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Require the SONAR_TOKEN secret
+        uses: ./.github/actions/require-sonar-token
+        with:
+          token: ${{ secrets.SONAR_TOKEN }}
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      # No lifecycle scripts: the tests need none, and a dependency's install script never runs here
+      - name: Run the unit tests with coverage
+        run: |
+          npm ci --ignore-scripts
+          npm test
+
+      - name: Analyse in SonarQube Cloud
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
   # No concurrency group, so a waiting deployment that GitHub cancels never costs a commit its image
   build:
     name: Build and push the image

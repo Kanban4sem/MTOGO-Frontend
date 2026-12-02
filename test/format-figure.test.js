@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
-import { importSource } from './support/sourceImports.js'
-
-const { formatCount, formatMinutes, formatOrdersPer24Hours, formatSales } =
-	await importSource(
-		'features/admin-dashboard-page/FigureTiles/formatFigure.js',
-	)
+import { test } from 'vitest'
+import {
+	formatCount,
+	formatMinutes,
+	formatOrdersPer24Hours,
+	formatSales,
+} from '@/features/admin-dashboard-page/FigureTiles/formatFigure.js'
 
 const FORMATTERS = {
 	count: formatCount,

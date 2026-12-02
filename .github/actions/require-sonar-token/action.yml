@@ -1,0 +1,21 @@
+name: Require SONAR_TOKEN
+description: Fails the job with a pointer to the Code quality setup when the SONAR_TOKEN secret is missing
+
+inputs:
+  token:
+    description: The SONAR_TOKEN secret. Composite actions can't read secrets themselves.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Verify SONAR_TOKEN secret
+      shell: bash
+      env:
+        SONAR_TOKEN: ${{ inputs.token }}
+      run: |
+        if [ -z "${SONAR_TOKEN}" ]; then
+          echo "ERROR: secrets.SONAR_TOKEN is not configured. See Code quality in docs/build-and-test.md."
+          exit 1
+        fi
+        echo "SONAR_TOKEN is configured."

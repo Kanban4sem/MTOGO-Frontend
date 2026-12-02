@@ -22,13 +22,32 @@ jobs:
       statuses: write # required to set commit statuses for gh insitu
 
     steps:
+      # The full history lets SonarQube Cloud compare the delivery with main
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      # Before trunk-worthy, so a missing secret fails in seconds rather than after the tests
+      - name: Require the SONAR_TOKEN secret
+        uses: ./.github/actions/require-sonar-token
+        with:
+          token: ${{ secrets.SONAR_TOKEN }}
 
       - name: Set up and verify runner environment
         uses: ./.github/actions/prep-runner
         with:
           verify: gh insitu run trunk-worthy
+
+      # Reuses the coverage trunk-worthy wrote. A failed quality gate fails the job, so merge-to-trunk doesn't run.
+      - name: Analyse in SonarQube Cloud and wait for the quality gate
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.qualitygate.wait=true
+            -Dsonar.newCode.referenceBranch=main
 
   merge-to-trunk:
     name: Merge to trunk

@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
-import { importSource } from './support/sourceImports.js'
-
-const { findDetailFigures } = await importSource(
-	'features/admin-dashboard-page/DashboardDetail/findDetailFigures.js',
-)
+import { test } from 'vitest'
+import { findDetailFigures } from '@/features/admin-dashboard-page/DashboardDetail/findDetailFigures.js'
 
 const TOTAL = { openOrders: 3 }
 const PIZZA = { id: 1, name: 'Pizza' }

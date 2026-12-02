@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
-import { importSource } from './support/sourceImports.js'
-
-const {
+import { test } from 'vitest'
+import {
 	addBracket,
 	changeBracket,
 	errorsByField,
@@ -10,9 +8,7 @@ const {
 	removeTier,
 	toScaleDraft,
 	toTierDrafts,
-} = await importSource(
-	'features/admin-commission-page/CommissionScales/commissionDrafts.js',
-)
+} from '@/features/admin-commission-page/CommissionScales/commissionDrafts.js'
 
 // A draft with its brackets written as "lowerLimit/ratePercent".
 function draft(...brackets) {

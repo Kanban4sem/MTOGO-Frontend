@@ -26,4 +26,15 @@ export default defineConfig({
 			'/v1': `http://${backendHost}:8080`,
 		},
 	},
+	test: {
+		environment: 'jsdom',
+		include: ['test/**/*.test.{js,jsx}'],
+		setupFiles: ['test/support/setup.js'],
+		coverage: {
+			provider: 'v8',
+			include: ['src/**'],
+			reporter: ['lcov', 'text-summary'],
+			reportsDirectory: 'coverage',
+		},
+	},
 })

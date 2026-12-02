@@ -28,7 +28,7 @@ The design tree must cover these branches as well as the issue's own decisions:
 - **Acceptance criteria.** The Definition of Done checks the issue's criteria, so they must be testable. If the grilling changes them, write out the new criteria and, once the developer approves, update the issue body with `gh issue edit <issue> --body-file <file>`.
 - **One repository.** If the work also needs changes in the other code repository, propose a linked issue there for that part.
 - **One session.** If the plan is too large to implement in one session, propose splitting the issue on the board.
-- **Seams and rule sets.** Where tests go and which rule sets they cover, as described in [Testing](../../../docs/coding-standards.md#testing). In the frontend, the manual checks.
+- **Seams and rule sets.** Where tests go and which rule sets they cover, as described in [Testing](../../../docs/coding-standards.md#testing), and the manual checks for what no test can show.
 - **API contract.** Any change to paths, DTOs or status codes, and the frontend issue it implies.
 - **Follow-up.** Work the grilling defers becomes a proposed issue, never a `TODO`.
 

@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
-import { importSource } from './support/sourceImports.js'
-
-const { fieldNameParts } = await importSource(
-	'features/admin-commission-page/CommissionScales/fieldNameParts.js',
-)
+import { test } from 'vitest'
+import { fieldNameParts } from '@/features/admin-commission-page/CommissionScales/fieldNameParts.js'
 
 function joinParts(parts) {
 	return parts

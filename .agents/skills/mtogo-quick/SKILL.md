@@ -28,13 +28,13 @@ State the plan in a few lines: what changes and where, the rule set and test lev
 
 ## 4. Build
 
-- **A change to behaviour** follows the build rules in [mtogo-implement](../mtogo-implement/SKILL.md#2-build), with the issue's acceptance criteria in place of the spec. A bug fix starts with a failing test or CSV row that reproduces the bug.
+- **A change to behaviour** follows the build rules in [mtogo-implement](../mtogo-implement/SKILL.md#2-build), with the issue's acceptance criteria in place of the spec. A bug fix starts with a failing test, CSV row or table row that reproduces the bug.
 - **A change to documentation, configuration or tooling only** needs no tests. Run the checks that cover the files you change.
 - If the change alters behaviour an existing spec describes, update that spec, bump its version as described in [SPEC-FORMAT.md](../mtogo-spec/SPEC-FORMAT.md#versioning) and update its implementation note.
 - Without a spec, the issue is the record. Propose a short comment on the issue for any decision the code doesn't show, and post it once the developer approves.
 - Work outside the issue becomes a proposed follow-up issue.
 
-The build is done when every acceptance criterion is met, each change to behaviour is covered by a passing test (or, in the frontend, a listed manual check), and the documentation is updated.
+The build is done when every acceptance criterion is met, each change to behaviour is covered by a passing test (or a manual check for what no test can show), and the documentation is updated.
 
 ## 5. Save
 

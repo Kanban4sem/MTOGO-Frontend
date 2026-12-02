@@ -1,5 +1,7 @@
 // Configuration for markdownlint-cli2
 {
+	// Build and test output is listed once, in .gitignore.
+	"gitignore": true,
 	"globs": [
 		"**/*.md",
 		"!**/node_modules/**",

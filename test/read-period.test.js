@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
-import { importSource } from './support/sourceImports.js'
-
-const { readPeriod } = await importSource(
-	'features/admin-dashboard-page/DashboardPeriod/dashboardPeriod.js',
-)
+import { test } from 'vitest'
+import { readPeriod } from '@/features/admin-dashboard-page/DashboardPeriod/dashboardPeriod.js'
 
 // The days value in the address, and the period the dashboard shows.
 const READ_PERIOD = [

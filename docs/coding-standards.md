@@ -1,6 +1,6 @@
 # Coding Standards
 
-**Version:** 9.0 · **Date:** 2026-11-27
+**Version:** 10.0 · **Date:** 2026-12-01
 
 ## Overview
 
@@ -104,7 +104,19 @@ Every change to behaviour ships with tests. A change to documentation or configu
 
 ### Frontend tests
 
-There is no test framework yet. Until one is chosen, a change to behaviour is covered by `npm run lint` passing and manual checks against the running API. When the issue has a spec, the checks are listed in it.
+The frameworks are chosen in [ADR-001](adr/001-test-frameworks.md). Test a behaviour at the lowest level that shows it:
+
+| Level              | Framework                               | Lives in | Tests                                                    |
+| ------------------ | --------------------------------------- | -------- | -------------------------------------------------------- |
+| Unit and component | Vitest, React Testing Library and jsdom | `test/`  | Pure modules, components, hooks and `client.js`          |
+| End to end         | Playwright in Chromium and Firefox      | `e2e/`   | What depends on the real routes and the production build |
+
+- **Rule sets as tables:** the cases of a rule set are an inline table of rows in a test file named after the rule set (`test/<rule-set>.test.js`, `.test.jsx` when it renders, or `e2e/<rule-set>.spec.js`). Each row is one test, and its name starts with the rule set. The cases are designed with EP, BVA and decision tables from the acceptance criteria, as in the backend's coding standards.
+- **Detroit school:** test through what the user or the caller sees, with our own modules real. Stub only `fetch` and the browser's API calls: `vi.stubGlobal('fetch', ...)` in Vitest, and the stub in `e2e/support/` in Playwright, which fails the test on a `/v1` request it doesn't answer. Never mock our own modules.
+- **Independent tests:** `test/support/setup.js` clears rendered components, `localStorage` and stubbed globals after each test. Each test sets up the session and responses it needs.
+- **Queries:** find elements by role, label or text, the way the user finds them, not by class name or test ID.
+- **Coverage** comes from Vitest and is reported to SonarQube Cloud. End-to-end tests are not measured. Coverage shows what is untested. It is not a goal in itself.
+- A manual check is only for what neither level can show, such as a check against the running backend. When the issue has a spec, the checks are listed in it.
 
 ## API documentation
 
@@ -154,3 +166,4 @@ return isEnabled("reviewsEnabled") && <ReviewForm />;
 | 7.0     | 2026-11-25 | Restore `FeatureFlagRoute` to hide a route; example flag no longer `authEnabled` | #22      |
 | 8.0     | 2026-11-26 | Danish message per error status instead of `detail`; the `errorId` on every 5xx  | #51      |
 | 9.0     | 2026-11-27 | Provide inline Danish messages for maintenance responses                         | #69      |
+| 10.0    | 2026-12-01 | Frontend tests with Vitest and Playwright instead of manual checks               | #52      |

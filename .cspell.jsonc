@@ -3,6 +3,8 @@
 	"$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
 	"import": ["./node_modules/@cspell/dict-da-dk/cspell-ext.json"],
 	"language": "en-US, en-GB, da-DK",
+	// Build and test output is listed once, in .gitignore.
+	"useGitignore": true,
 	"ignorePaths": [
 		"**/node_modules/**",
 		"**/dist/**",
@@ -10,7 +12,6 @@
 		"**/.idea/**",
 		"**/.git/**",
 		"**/.github/**",
-		"**/coverage/**",
 		"**/logs/**",
 		"**/tmp/**",
 		".cspell.jsonc",

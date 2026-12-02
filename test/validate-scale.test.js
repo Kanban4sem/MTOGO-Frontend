@@ -1,14 +1,8 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
-import { importSource } from './support/sourceImports.js'
+import { test } from 'vitest'
 import { describeErrors } from './support/validationResult.js'
-
-const { validateScale } = await importSource(
-	'features/admin-commission-page/CommissionScales/validateCommissionScale.js',
-)
-const { UNREADABLE_AMOUNT } = await importSource(
-	'features/admin-commission-page/CommissionScales/commissionDrafts.js',
-)
+import { validateScale } from '@/features/admin-commission-page/CommissionScales/validateCommissionScale.js'
+import { UNREADABLE_AMOUNT } from '@/features/admin-commission-page/CommissionScales/commissionDrafts.js'
 
 // The case's default scale, as the form holds it.
 const VALID_BRACKETS = [

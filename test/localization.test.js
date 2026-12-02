@@ -1,26 +1,31 @@
+// Reads the message catalogs from disk, which needs Node's URL rather than jsdom's.
+// @vitest-environment node
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
-import { test } from 'node:test'
-import './support/sourceImports.js'
+import { test } from 'vitest'
+import {
+	DEFAULT_LANGUAGE,
+	isSupportedLanguage,
+	readLanguage,
+	saveLanguage,
+} from '@/shared/i18n/language.js'
+import { translate } from '@/shared/i18n/translate.js'
+import { getOrderStatusName, ORDER_STATUS } from '@/shared/data/orderStatus.js'
+import { getCountryName } from '@/shared/data/countries.js'
+import { formatPrice } from '@/shared/utils/formatPrice.js'
+import { formatOrderDate } from '@/shared/utils/orderDate.js'
+import { getRequestErrorMessage } from '@/shared/utils/requestErrors.js'
+import { getAuthErrorMessage } from '@/shared/utils/authErrors.js'
+import {
+	formatAddressErrors,
+	validateDeliveryAddress,
+} from '@/shared/utils/validateDeliveryAddress.js'
+import {
+	formatItemCount,
+	getBasketLimitsMessage,
+} from '@/shared/utils/basketMessages.js'
 
 const sourceRoot = new URL('../src/', import.meta.url)
-
-const { DEFAULT_LANGUAGE, isSupportedLanguage, readLanguage, saveLanguage } =
-	await import('../src/shared/i18n/language.js')
-const { translate } = await import('../src/shared/i18n/translate.js')
-const { getOrderStatusName, ORDER_STATUS } =
-	await import('../src/shared/data/orderStatus.js')
-const { getCountryName } = await import('../src/shared/data/countries.js')
-const { formatPrice } = await import('../src/shared/utils/formatPrice.js')
-const { formatOrderDate } = await import('../src/shared/utils/orderDate.js')
-const { getRequestErrorMessage } =
-	await import('../src/shared/utils/requestErrors.js')
-const { getAuthErrorMessage } =
-	await import('../src/shared/utils/authErrors.js')
-const { formatAddressErrors, validateDeliveryAddress } =
-	await import('../src/shared/utils/validateDeliveryAddress.js')
-const { formatItemCount, getBasketLimitsMessage } =
-	await import('../src/shared/utils/basketMessages.js')
 
 test('language choice defaults to Danish and survives a fresh read', () => {
 	const values = new Map()
