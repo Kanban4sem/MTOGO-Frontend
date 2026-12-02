@@ -43,6 +43,11 @@
 	box-shadow: var(--mtogo-dropdown-shadow);
 }
 
+.opensUpward .links {
+	inset-block: auto 100%;
+	inset-inline: 0 auto;
+}
+
 .links a,
 .action {
 	display: block;

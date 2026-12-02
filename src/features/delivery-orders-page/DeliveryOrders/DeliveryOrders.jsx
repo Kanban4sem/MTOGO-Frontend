@@ -4,6 +4,7 @@ import messages from '@/features/delivery-orders-page/messages.json'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
 import Button from '@/shared/components/Button/Button.jsx'
 import RequestState from '@/shared/components/RequestState/RequestState.jsx'
+import StatusBadge from '@/shared/components/StatusBadge/StatusBadge.jsx'
 import SubNavBar from '@/shared/components/SubNavBar/SubNavBar.jsx'
 import { ORDER_STATUS } from '@/shared/data/orderStatus.js'
 import { formatDeliveryAddress } from '@/shared/utils/formatDeliveryAddress.js'
@@ -46,9 +47,7 @@ function OrderCard({ order, pendingOrderId, onChange }) {
 						</span>
 					)}
 				</span>
-				<span className={styles.status}>
-					{getOrderStatusName(order, language)}
-				</span>
+				<StatusBadge>{getOrderStatusName(order, language)}</StatusBadge>
 				<span className={styles.chevron} aria-hidden="true" />
 			</summary>
 			<div

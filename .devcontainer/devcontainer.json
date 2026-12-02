@@ -14,7 +14,7 @@
 		"source=mtogo-codex,target=/home/vscode/.codex,type=volume"
 	],
 	"forwardPorts": [5173],
-	"onCreateCommand": "npm ci",
+	"onCreateCommand": "npm ci && npm run test:e2e:install",
 	"waitFor": "onCreateCommand",
 	"postCreateCommand": "gh ext install devx-cafe/gh-insitu && gh insitu run post-create install-agents",
 	"customizations": {

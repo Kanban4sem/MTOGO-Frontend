@@ -3,6 +3,7 @@ import messages from '@/features/admin-dashboard-page/messages.json'
 import { useLanguage } from '@/shared/i18n/useLanguage.js'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
 import RequestState from '@/shared/components/RequestState/RequestState.jsx'
+import StatusBadge from '@/shared/components/StatusBadge/StatusBadge.jsx'
 import {
 	getAdminMtogoPath,
 	getAdminRestaurantViewPath,
@@ -55,7 +56,6 @@ function RestaurantFigures({ restaurants, days }) {
 						<thead>
 							<tr>
 								<th scope="col">{t('restaurant')}</th>
-								<th scope="col">{t('acceptsOrders')}</th>
 								{DASHBOARD_DEFINITIONS.map((definition) => (
 									<th key={definition.key} scope="col">
 										{getFigureLabel(
@@ -65,33 +65,13 @@ function RestaurantFigures({ restaurants, days }) {
 										)}
 									</th>
 								))}
+								<th scope="col">{t('acceptsOrders')}</th>
 							</tr>
 						</thead>
 						<tbody>
 							{restaurants.map((restaurant) => (
 								<tr key={restaurant.id}>
-									<th scope="row">
-										<Link
-											to={getAdminRestaurantViewPath(
-												restaurant.id,
-												days,
-											)}
-										>
-											{restaurant.name}
-										</Link>
-									</th>
-									<td>
-										<span
-											className={styles.acceptance}
-											data-accepts={
-												restaurant.acceptsOrders
-											}
-										>
-											{restaurant.acceptsOrders
-												? t('yes')
-												: t('no')}
-										</span>
-									</td>
+									<th scope="row">{restaurant.name}</th>
 									{DASHBOARD_DEFINITIONS.map((definition) => (
 										<td key={definition.key}>
 											{definition.format(
@@ -100,6 +80,23 @@ function RestaurantFigures({ restaurants, days }) {
 											)}
 										</td>
 									))}
+									<td>
+										<StatusBadge>
+											{t(
+												restaurant.acceptsOrders
+													? 'yes'
+													: 'no',
+											)}
+										</StatusBadge>
+										<Link
+											className={styles.restaurantLink}
+											aria-label={restaurant.name}
+											to={getAdminRestaurantViewPath(
+												restaurant.id,
+												days,
+											)}
+										/>
+									</td>
 								</tr>
 							))}
 						</tbody>

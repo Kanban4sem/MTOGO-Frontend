@@ -1,6 +1,6 @@
 {
 	"da": {
-		"commissionScales": "Kommissionsskalaer",
+		"commissionScales": "Kommission",
 		"loadingScales": "Henter kommissionsskalaer…",
 		"scalesFailed": "Vi kunne ikke hente kommissionsskalaerne",
 		"retry": "Prøv igen",
@@ -79,7 +79,7 @@
 		"removeRowText": "Det fjernes fra formularen. Intet ændres, før du gemmer."
 	},
 	"en": {
-		"commissionScales": "Commission scales",
+		"commissionScales": "Commission",
 		"loadingScales": "Loading commission scales…",
 		"scalesFailed": "We couldn't load the commission scales",
 		"retry": "Try again",

@@ -21,7 +21,7 @@ npm run test:e2e     # Playwright end-to-end tests in Chromium and Firefox
 - `npm test` writes `coverage/lcov.info` for SonarQube Cloud and prints a summary. `npx vitest` runs the tests in watch mode while you work, and `npx vitest run test/route-guard.test.jsx` runs one file.
 - `npm run test:e2e` builds the app and serves it with `vite preview` on port 4173, so the tests run the bundle that is deployed. The API is stubbed in the browser, so no backend is needed. Add `--project=chromium` for one browser, or `--ui` to watch the tests run.
 - A failed end-to-end test keeps its trace in `test-results/`. Open it with `npx playwright show-trace <path>`, or open the report with `npx playwright show-report`.
-- The dev container installs Chromium and Firefox in `post-create`. If they are missing, run `npm run test:e2e:install`.
+- The dev container installs Chromium, Firefox and their system packages in `onCreateCommand` before the editor attaches. If they are missing in an existing container, run `npm run test:e2e:install`.
 
 ## Quality checks
 

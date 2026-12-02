@@ -38,6 +38,7 @@ jobs:
         uses: ./.github/actions/prep-runner
         with:
           verify: gh insitu run trunk-worthy
+          install-test-browsers: "true"
 
       # Reuses the coverage trunk-worthy wrote. A failed quality gate fails the job, so merge-to-trunk doesn't run.
       - name: Analyse in SonarQube Cloud and wait for the quality gate

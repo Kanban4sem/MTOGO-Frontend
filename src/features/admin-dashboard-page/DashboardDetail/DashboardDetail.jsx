@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async'
 import messages from '@/features/admin-dashboard-page/messages.json'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
 import RequestState from '@/shared/components/RequestState/RequestState.jsx'
+import StatusBadge from '@/shared/components/StatusBadge/StatusBadge.jsx'
 import { getAdminDashboardPath } from '@/shared/data/paths.js'
 import DashboardHeading from '@/features/admin-dashboard-page/DashboardHeading/DashboardHeading.jsx'
 import DashboardPeriod from '@/features/admin-dashboard-page/DashboardPeriod/DashboardPeriod.jsx'
@@ -65,8 +66,9 @@ function DetailFigures({ figures, days }) {
 function AcceptsOrders({ acceptsOrders }) {
 	const t = useTranslations(messages)
 	return (
-		<p className={styles.acceptance} data-accepts={acceptsOrders}>
-			{acceptsOrders ? t('acceptsOrdersNow') : t('doesNotAcceptOrders')}
+		<p className={styles.acceptance}>
+			{t('acceptsOrders')}{' '}
+			<StatusBadge>{t(acceptsOrders ? 'yes' : 'no')}</StatusBadge>
 		</p>
 	)
 }

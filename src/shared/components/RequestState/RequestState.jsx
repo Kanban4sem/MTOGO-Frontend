@@ -5,7 +5,7 @@ export default function RequestState({
 	children,
 	isLoading = false,
 	headingLevel: Heading = 'h2',
-	symbol = '↗',
+	symbol = ':(',
 }) {
 	return (
 		<div

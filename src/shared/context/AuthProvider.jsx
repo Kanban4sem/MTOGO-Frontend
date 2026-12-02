@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import {
 	getSignedInUser,
 	login as startSession,
@@ -13,6 +14,7 @@ import { AuthContext } from '@/shared/context/AuthContext.jsx'
 
 export function AuthProvider({ children }) {
 	const [user, setUser] = useState(null)
+	const [isLoggingOut, setIsLoggingOut] = useState(false)
 	const [isSessionExpired, setIsSessionExpired] = useState(false)
 	const [isLoading, setIsLoading] = useState(() =>
 		Boolean(localStorage.getItem(ACCESS_TOKEN_KEY)),
@@ -88,14 +90,24 @@ export function AuthProvider({ children }) {
 		}
 	}
 
-	async function logout() {
+	async function logout(onSignedOut) {
+		setIsLoggingOut(true)
 		sessionVersion.current += 1
 		try {
 			await endSession()
 		} finally {
-			setIsSessionExpired(false)
-			setUser(null)
-			setIsLoading(false)
+			// Commit the signed-out state before showing the homepage.
+			flushSync(() => {
+				setIsSessionExpired(false)
+				setUser(null)
+				setIsLoading(false)
+			})
+			try {
+				// Keep the route guard waiting until navigation away from the protected page has settled.
+				await onSignedOut?.()
+			} finally {
+				setIsLoggingOut(false)
+			}
 		}
 	}
 
@@ -114,6 +126,7 @@ export function AuthProvider({ children }) {
 				user,
 				isAuthenticated: user !== null,
 				isLoading,
+				isLoggingOut,
 				isSessionExpired,
 				login,
 				logout,

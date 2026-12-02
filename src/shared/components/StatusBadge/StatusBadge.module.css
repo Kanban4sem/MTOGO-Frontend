@@ -1,0 +1,6 @@
+.badge {
+	padding: 0.25rem 0.6rem;
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-badge-color);
+	font-weight: 600;
+}

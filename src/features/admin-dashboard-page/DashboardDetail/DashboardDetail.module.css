@@ -28,13 +28,5 @@
 .acceptance {
 	justify-self: start;
 	margin: 0;
-	padding: 0.125rem 0.5rem;
-	border-radius: var(--mtogo-border-radius);
-	background: var(--mtogo-success-surface);
 	font-weight: 600;
-}
-
-.acceptance[data-accepts="false"] {
-	background: var(--mtogo-error-surface);
-	color: var(--mtogo-error-text);
 }

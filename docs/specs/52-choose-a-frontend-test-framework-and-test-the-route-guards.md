@@ -102,7 +102,7 @@ Steps an agent cannot do. Do 1–4 before `gh tt deliver`, since the first analy
 2. **Check the project settings.** Under Administration → Quality Gate, the gate is "Sonar way". Under Administration → New Code, it stays at the default "Previous version".
 3. **Create a token.** In SonarQube Cloud, My Account → Access tokens, generate a token for an account with permission to analyse `MTOGO-Frontend`, with no expiry or one longer than the course. Copy it.
 4. **Add the secret.** A repository admin adds it in GitHub under Settings → Secrets and variables → Actions → New repository secret, named `SONAR_TOKEN`. From the dev container, run `gh secret set SONAR_TOKEN --repo Kanban4sem/MTOGO-Frontend` and paste the token when asked, so it stays out of the shell history.
-5. **Install the browsers.** After the implementation is pulled, rebuild the dev container, or run `gh insitu run post-create`, which installs Chromium and Firefox with their system packages.
+5. **Install the browsers.** After the implementation is pulled, rebuild the dev container, or run `npm run test:e2e:install` in the existing container to install Chromium and Firefox with their system packages.
 6. **Check the first delivery.** After `gh tt deliver`, open the ready flow run in GitHub Actions and check that the SonarQube Cloud step waited for and passed the gate. After the merge, check that the `main` analysis in SonarQube Cloud shows a coverage figure.
 
 ## Out of scope

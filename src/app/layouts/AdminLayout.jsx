@@ -8,6 +8,7 @@ import {
 	ADMIN_COMMISSION_SCALES_PATH,
 	ADMIN_MTOGO_PATH,
 	ADMIN_PATH,
+	ADMIN_REQUESTS_PATH,
 	ADMIN_RESTAURANT_VIEW_ROUTE,
 } from '@/shared/data/paths.js'
 import { USER_ROLES } from '@/shared/data/userRoles.js'
@@ -22,12 +23,20 @@ export default function AdminLayout() {
 		},
 		{ label: t('commissionScales'), to: ADMIN_COMMISSION_SCALES_PATH },
 	]
+	const requestsSection = {
+		label: t('accessManagement'),
+		links: [{ label: t('requests'), to: ADMIN_REQUESTS_PATH }],
+	}
 	return (
 		<ProtectedRoute
 			requiredRole={USER_ROLES.ADMIN}
 			deniedLayout={HomeLayout}
 		>
-			<DashboardLayout label={t('admin')} links={links}>
+			<DashboardLayout
+				label={t('admin')}
+				links={links}
+				section={requestsSection}
+			>
 				<Outlet />
 			</DashboardLayout>
 		</ProtectedRoute>

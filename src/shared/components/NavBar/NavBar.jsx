@@ -39,8 +39,6 @@ function NavBar() {
 		isLoggingOut,
 		logout,
 	} = useNavBar()
-	// The links of each role: entries next to Restaurants, and the account menu. A role without an
-	// account menu gets a plain link to the profile. RESTAURANT is the restaurant manager's role.
 	const roleNavigation = {
 		[USER_ROLES.CUSTOMER]: {
 			label: t('yourProfile'),
@@ -62,7 +60,6 @@ function NavBar() {
 			links: [{ label: t('dashboard'), to: DASHBOARD_PATH }],
 		},
 		[USER_ROLES.ADMIN]: {
-			entries: [{ label: t('dashboard'), to: ADMIN_PATH }],
 			label: t('yourProfile'),
 			links: [{ label: t('dashboard'), to: ADMIN_PATH }],
 		},
@@ -87,11 +84,6 @@ function NavBar() {
 							{t('restaurants')}
 						</NavLink>
 					</li>
-					{navigation?.entries?.map(({ label, to }) => (
-						<li key={to}>
-							<NavLink to={to}>{label}</NavLink>
-						</li>
-					))}
 				</ul>
 				<div className={styles.actions}>
 					{showBasket && (

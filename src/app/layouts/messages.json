@@ -5,13 +5,17 @@
 		"logout": "Log ud",
 		"dashboard": "Dashboard",
 		"orders": "Ordrer",
+		"sharedNavigation": "Fælles navigation",
+		"personalNavigation": "Mit område",
 		"deliveryAgent": "Leveringsbud",
 		"skipToContent": "Gå til indhold",
 		"footerTagline": "God mad. Gode øjeblikke.",
 		"footerDescription": "Et godt måltid er kun et kig væk.",
 		"footerDisclaimer": "MTOGO er et skoleprojekt. Det er ikke en rigtig tjeneste, og de viste restauranter er fiktive.",
 		"admin": "Admin",
-		"commissionScales": "Kommissionsskalaer"
+		"accessManagement": "Adgangsstyring",
+		"requests": "Anmodninger",
+		"commissionScales": "Kommission"
 	},
 	"en": {
 		"backHome": "Back to the homepage",
@@ -19,12 +23,16 @@
 		"logout": "Log out",
 		"dashboard": "Dashboard",
 		"orders": "Orders",
+		"sharedNavigation": "Shared navigation",
+		"personalNavigation": "My area",
 		"deliveryAgent": "Delivery agent",
 		"skipToContent": "Skip to content",
 		"footerTagline": "Good food. Good moments.",
 		"footerDescription": "A good meal is just a look away.",
 		"footerDisclaimer": "MTOGO is a school project. It is not a real service, and the restaurants shown are fictitious.",
 		"admin": "Admin",
-		"commissionScales": "Commission scales"
+		"accessManagement": "Access management",
+		"requests": "Requests",
+		"commissionScales": "Commission"
 	}
 }

@@ -13,6 +13,7 @@ export default function Dropdown({
 	buttonClassName,
 	listClassName,
 	openOnHover = true,
+	opensUpward = false,
 	onOpenChange,
 }) {
 	const listId = useId()
@@ -81,7 +82,12 @@ export default function Dropdown({
 	return (
 		<div
 			ref={dropdown}
-			className={[styles.dropdown, isWhite && styles.white, className]
+			className={[
+				styles.dropdown,
+				isWhite && styles.white,
+				opensUpward && styles.opensUpward,
+				className,
+			]
 				.filter(Boolean)
 				.join(' ')}
 			onPointerEnter={openOnHover ? openFromHover : undefined}

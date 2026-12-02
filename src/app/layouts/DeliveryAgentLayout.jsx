@@ -9,16 +9,21 @@ import { USER_ROLES } from '@/shared/data/userRoles.js'
 
 export default function DeliveryAgentLayout() {
 	const t = useTranslations(messages)
-	const links = [
-		{ label: t('dashboard'), to: DASHBOARD_PATH },
-		{ label: t('orders'), to: DASHBOARD_ORDERS_PATH },
-	]
+	const links = [{ label: t('dashboard'), to: DASHBOARD_PATH }]
+	const personalSection = {
+		label: t('personalNavigation'),
+		links: [{ label: t('orders'), to: DASHBOARD_ORDERS_PATH }],
+	}
 	return (
 		<ProtectedRoute
 			requiredRole={USER_ROLES.DELIVERY_AGENT}
 			deniedLayout={HomeLayout}
 		>
-			<DashboardLayout label={t('deliveryAgent')} links={links}>
+			<DashboardLayout
+				label={t('deliveryAgent')}
+				links={links}
+				section={personalSection}
+			>
 				<Outlet />
 			</DashboardLayout>
 		</ProtectedRoute>

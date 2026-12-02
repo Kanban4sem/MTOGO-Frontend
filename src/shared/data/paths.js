@@ -41,6 +41,7 @@ export const DASHBOARD_ORDERS_PATH = `${DASHBOARD_PATH}/orders`
 // The admin's pages. /dashboard is the delivery agent's.
 export const ADMIN_PATH = '/admin'
 export const ADMIN_COMMISSION_SCALES_PATH = `${ADMIN_PATH}/commission-scales`
+export const ADMIN_REQUESTS_PATH = `${ADMIN_PATH}/requests`
 export const ADMIN_MTOGO_PATH = `${ADMIN_PATH}/mtogo`
 export const ADMIN_RESTAURANT_VIEW_ROUTE = `${ADMIN_PATH}/restaurants/:restaurantId`
 // The dashboard and its detail pages keep the period in the address, so a link between them keeps it.

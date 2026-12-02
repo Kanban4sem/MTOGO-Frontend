@@ -14,6 +14,7 @@ import {
 	ADMIN_COMMISSION_SCALES_PATH,
 	ADMIN_MTOGO_PATH,
 	ADMIN_PATH,
+	ADMIN_REQUESTS_PATH,
 	ADMIN_RESTAURANT_VIEW_ROUTE,
 	CHECKOUT_PATH,
 	CUSTOMER_ORDERS_PATH,
@@ -75,6 +76,9 @@ const loadAdminRestaurantViewPage = loadPage(
 const loadAdminCommissionPage = loadPage(
 	() => import('@/app/pages/AdminCommissionPage.jsx'),
 )
+const loadAdminRequestsPage = loadPage(
+	() => import('@/app/pages/AdminRequestsPage.jsx'),
+)
 const loadNotFoundPage = loadPage(() => import('@/app/pages/NotFoundPage.jsx'))
 
 async function loadAvailableDeliveryOrders() {
@@ -100,6 +104,10 @@ const router = createBrowserRouter(
 			</Route>
 			<Route path={ADMIN_PATH} element={<AdminLayout />}>
 				<Route index lazy={loadAdminDashboardPage} />
+				<Route
+					path={ADMIN_REQUESTS_PATH}
+					lazy={loadAdminRequestsPage}
+				/>
 				<Route path={ADMIN_MTOGO_PATH} lazy={loadAdminMtogoPage} />
 				<Route
 					path={ADMIN_RESTAURANT_VIEW_ROUTE}

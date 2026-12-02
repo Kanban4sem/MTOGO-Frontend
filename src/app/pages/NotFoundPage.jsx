@@ -9,11 +9,7 @@ export default function NotFoundPage() {
 	return (
 		<div className="notFoundPage">
 			<Helmet title={t('pageNotFoundTitle')} />
-			<RequestState
-				title={t('pageNotFound')}
-				headingLevel="h1"
-				symbol=":("
-			>
+			<RequestState title={t('pageNotFound')} headingLevel="h1">
 				<span>{t('error404')}</span>
 				<Link className="notFoundPageHomeLink" to="/">
 					{t('backHome')}

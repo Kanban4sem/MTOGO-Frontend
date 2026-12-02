@@ -5,6 +5,9 @@ inputs:
   verify:
     description: Script to run to verify the environment is set up correctly. If not provided, no verification will be done.
     required: false
+  install-test-browsers:
+    description: Install Chromium and Firefox with their system dependencies before running Playwright.
+    default: "false"
 
 runs:
   using: composite
@@ -31,6 +34,11 @@ runs:
       shell: bash
       run: |
         gh insitu run prep-runner
+
+    - name: Install Playwright browsers
+      if: ${{ inputs.install-test-browsers == 'true' }}
+      shell: bash
+      run: npm run test:e2e:install
 
     - name: Verify environment
       if: ${{ inputs.verify }}

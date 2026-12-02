@@ -57,6 +57,7 @@ const AREAS = {
 	},
 	Checkout: {
 		path: '/checkout',
+		loginWarning: loginMessages.da.loginToOrder,
 		marker: (page) =>
 			page.getByRole('heading', { name: 'Din kurv er tom' }),
 	},
@@ -121,8 +122,10 @@ const ARRIVALS = {
 
 // What the visitor sees, checked after they open the area's address.
 const OUTCOMES = {
-	'login, then the area': async (page, { path, marker }) => {
+	'login, then the area': async (page, { path, marker, loginWarning }) => {
 		await expect(page).toHaveURL(/\/login$/)
+		if (loginWarning)
+			await expect(page.getByText(loginWarning)).toBeVisible()
 		await page.getByLabel('Email').fill('test@mtogo.dk')
 		await page.getByLabel('Password').fill('password')
 		await page.getByRole('button', { name: 'Log ind' }).click()

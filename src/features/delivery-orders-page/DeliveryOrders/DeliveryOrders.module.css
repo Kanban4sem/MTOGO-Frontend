@@ -57,13 +57,6 @@
 	color: var(--mtogo-text-secondary);
 }
 
-.status {
-	padding: 0.25rem 0.6rem;
-	border-radius: var(--mtogo-border-radius);
-	background: var(--mtogo-badge-color);
-	font-weight: 600;
-}
-
 .chevron {
 	width: 0.55rem;
 	height: 0.55rem;

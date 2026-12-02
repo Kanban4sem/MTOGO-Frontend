@@ -1,7 +1,7 @@
 {
 	"da": {
 		"dashboard": "Dashboard",
-		"orders": "Ordrer",
+		"orders": "Dine ordrer",
 		"ordersFailed": "Vi kunne ikke hente ordrerne. {message}",
 		"orderStatus": "Ordre nr. {id} · {statusName}",
 		"orderTaken": "{status} · Overtaget. Se den under Ordrer.",
@@ -27,7 +27,7 @@
 	},
 	"en": {
 		"dashboard": "Dashboard",
-		"orders": "Orders",
+		"orders": "Your orders",
 		"ordersFailed": "We couldn't load the orders. {message}",
 		"orderStatus": "Order no. {id} · {statusName}",
 		"orderTaken": "{status} · Claimed. Find it under Orders.",

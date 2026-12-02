@@ -14,10 +14,11 @@ export default function ProtectedRoute({
 	children,
 }) {
 	const t = useTranslations(messages)
-	const { user, isAuthenticated, isLoading, isSessionExpired } = useAuth()
+	const { user, isAuthenticated, isLoading, isLoggingOut, isSessionExpired } =
+		useAuth()
 	const { pathname, search } = useLocation()
 
-	if (isLoading) {
+	if (isLoading || (isLoggingOut && !isAuthenticated)) {
 		return <RequestState title={t('checkingLogin')} isLoading />
 	}
 	if (isAuthenticated) {
@@ -30,7 +31,6 @@ export default function ProtectedRoute({
 		}
 		return children
 	}
-
 	return (
 		<Navigate
 			to={LOGIN_PATH}

@@ -2,6 +2,7 @@ import { translate } from '@/shared/i18n/translate.js'
 import messages from '@/features/login-page/messages.json'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
 import { Link } from 'react-router-dom'
+import { CHECKOUT_PATH } from '@/shared/data/paths.js'
 import FormFields from '@/shared/components/FormFields/FormFields.jsx'
 import Button from '@/shared/components/Button/Button.jsx'
 import { useNotificationMessage } from '@/shared/hooks/useNotification.js'
@@ -18,9 +19,16 @@ function LoginForm() {
 		sessionExpired,
 		initialEmail,
 	} = useLogin()
+	const fromCheckout =
+		typeof returnTo === 'string' && returnTo.split('?')[0] === CHECKOUT_PATH
+	const warning = sessionExpired
+		? 'sessionExpired'
+		: fromCheckout
+			? 'loginToOrder'
+			: null
 	useNotificationMessage(
-		sessionExpired,
-		(language) => translate(messages, language, 'sessionExpired'),
+		warning,
+		(language) => translate(messages, language, warning),
 		'warning',
 	)
 

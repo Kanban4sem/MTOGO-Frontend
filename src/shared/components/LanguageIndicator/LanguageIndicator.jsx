@@ -4,7 +4,7 @@ import { useLanguage } from '@/shared/i18n/useLanguage.js'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
 import messages from '@/shared/components/LanguageIndicator/messages.json'
 
-function LanguageIndicator() {
+function LanguageIndicator({ opensUpward }) {
 	const { language, selectLanguage } = useLanguage()
 	const t = useTranslations(messages)
 	const { badge } = LANGUAGES.find(({ code }) => code === language)
@@ -15,6 +15,7 @@ function LanguageIndicator() {
 			label={badge}
 			ariaLabel={`${t('language')}: ${badge}`}
 			openOnHover={false}
+			opensUpward={opensUpward}
 			actions={LANGUAGES.map(({ code, label }) => ({
 				id: code,
 				label,

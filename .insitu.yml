@@ -56,15 +56,8 @@ inventory:
       npm install -g prettier markdownlint-cli2 cspell
 
   - id: install-project-dependencies
-    name: Install project dependencies and the end-to-end test browsers
-    command: |
-      npm ci
-      npm run test:e2e:install
-
-  # The dev container already ran npm ci in onCreateCommand, so it only needs the browsers.
-  - id: install-playwright-browsers
-    name: Install Chromium and Firefox for the end-to-end tests
-    command: npm run test:e2e:install
+    name: Install project dependencies
+    command: npm ci
 
   # Separate from install-npm-tools, which the GitHub runner also runs.
   # Set MTOGO_SKIP_CLAUDE=1 or MTOGO_SKIP_CODEX=1 on your own machine to skip
@@ -123,7 +116,6 @@ waves:
       - repo-gitconfig
       - claude-skills-symlink
       - agent-config-owner
-      - install-playwright-browsers
 
   # After post-create and one at a time: concurrent global npm installs can
   # collide with install-npm-tools and with each other.
