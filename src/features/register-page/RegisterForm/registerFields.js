@@ -1,4 +1,10 @@
-export function getRegisterSteps(t, language) {
+import { DENMARK, getCountryName } from '@/shared/data/countries.js'
+
+// The number of steps getRegisterSteps returns. The form needs it before the steps, which show its field errors.
+export const REGISTER_STEP_COUNT = 2
+
+// errors holds the message to show at the postal code and country fields, if any.
+export function getRegisterSteps(t, language, errors = {}) {
 	return [
 		{
 			name: 'account',
@@ -85,9 +91,11 @@ export function getRegisterSteps(t, language) {
 							fields: [
 								{
 									name: 'postalCode',
-									maxLength: 20,
 									label: t('postalCode'),
+									inputMode: 'numeric',
 									autoComplete: 'postal-code',
+									error: errors.postalCode,
+									showError: true,
 								},
 								{
 									name: 'city',
@@ -97,11 +105,14 @@ export function getRegisterSteps(t, language) {
 								},
 							],
 						},
+						// Disabled, so the form never sends it: the country is added only with a postal area.
 						{
 							name: 'country',
-							maxLength: 100,
 							label: t('country'),
-							autoComplete: 'country-name',
+							value: getCountryName(DENMARK, language),
+							disabled: true,
+							error: errors.country,
+							showError: true,
 						},
 					],
 				},

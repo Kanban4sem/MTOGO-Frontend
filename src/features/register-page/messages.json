@@ -15,7 +15,7 @@
 		"city": "By",
 		"country": "Land",
 		"passwordsMustMatch": "De to adgangskoder skal være ens.",
-		"completeAddress": "Udfyld både postnummer, by og land, eller lad hele adressen være tom.",
+		"completeAddress": "Udfyld både postnummer og by, eller lad dem begge være tomme.",
 		"accountCreated": "Din konto er oprettet. Du kan nu logge ind.",
 		"step": "Trin",
 		"stepOf": "af",
@@ -23,7 +23,9 @@
 		"creatingAccount": "Opretter konto…",
 		"continue": "Gå videre",
 		"alreadyHaveAccount": "Har du allerede en konto?",
-		"login": "Log ind"
+		"login": "Log ind",
+		"postalCodeNotFound": "Postnummeret findes ikke.",
+		"onlyDenmark": "Kun adresser i Danmark."
 	},
 	"en": {
 		"createAccount": "Create account",
@@ -41,7 +43,7 @@
 		"city": "City",
 		"country": "Country",
 		"passwordsMustMatch": "The two passwords must match.",
-		"completeAddress": "Enter the postal code, city and country, or leave the whole address blank.",
+		"completeAddress": "Enter both the postal code and city, or leave both blank.",
 		"accountCreated": "Your account has been created. You can now log in.",
 		"step": "Step",
 		"stepOf": "of",
@@ -49,6 +51,8 @@
 		"creatingAccount": "Creating your account…",
 		"continue": "Continue",
 		"alreadyHaveAccount": "Already have an account?",
-		"login": "Log in"
+		"login": "Log in",
+		"postalCodeNotFound": "This postal code doesn't exist.",
+		"onlyDenmark": "Only addresses in Denmark."
 	}
 }

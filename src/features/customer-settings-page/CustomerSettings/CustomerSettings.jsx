@@ -5,6 +5,7 @@ import messages from '@/features/customer-settings-page/messages.json'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
 import { useCallback, useEffect, useRef } from 'react'
 import { useBeforeUnload, useBlocker } from 'react-router-dom'
+import AddressSuggestions from '@/shared/components/AddressSuggestions/AddressSuggestions.jsx'
 import Button from '@/shared/components/Button/Button.jsx'
 import FormFields from '@/shared/components/FormFields/FormFields.jsx'
 import RequestState from '@/shared/components/RequestState/RequestState.jsx'
@@ -43,6 +44,7 @@ const ADDRESS_FIELDS = [
 		name: 'street',
 		labelKey: 'street',
 		autoComplete: 'street-address',
+		component: AddressSuggestions,
 	},
 	{
 		name: 'postalCode',
@@ -90,7 +92,14 @@ function LeaveSettingsDialog({ blocker, isSaving }) {
 	)
 }
 
-function AddressEditor({ row, index, errors, onEdit, onToggleRemoval }) {
+function AddressEditor({
+	row,
+	index,
+	errors,
+	onEdit,
+	onFill,
+	onToggleRemoval,
+}) {
 	const { language } = useLanguage()
 	const t = useTranslations(messages)
 	return (
@@ -116,7 +125,12 @@ function AddressEditor({ row, index, errors, onEdit, onToggleRemoval }) {
 									errors?.[field.name],
 									language,
 								),
+								showError: true,
 								onChange: (event) => onEdit(row.key, event),
+								...(field.name === 'street' && {
+									onPick: (address) =>
+										onFill(row.key, address),
+								}),
 							}),
 						)}
 					/>
@@ -146,6 +160,7 @@ function CustomerSettingsForm({ user, initialAddresses }) {
 		addressErrors,
 		addAddress,
 		editAddress,
+		fillAddress,
 		toggleRemoval,
 		hasChanges,
 		isSaving,
@@ -233,6 +248,7 @@ function CustomerSettingsForm({ user, initialAddresses }) {
 							index={index}
 							errors={addressErrors[row.key]}
 							onEdit={editAddress}
+							onFill={fillAddress}
 							onToggleRemoval={toggleRemoval}
 						/>
 					))}

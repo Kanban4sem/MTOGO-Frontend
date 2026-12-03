@@ -2,15 +2,21 @@
 	"da": {
 		"missingStreet": "Skriv vej og husnummer.",
 		"streetTooLong": "Vej og husnummer må højst være {maxLength} tegn.",
+		"missingHouseNumber": "Skriv et husnummer fra 1 til 999 efter vejnavnet.",
 		"invalidPostalCode": "Postnummeret skal være præcis 4 cifre.",
 		"missingCity": "Skriv byen.",
-		"cityTooLong": "Byen må højst være {maxLength} tegn."
+		"cityTooLong": "Byen må højst være {maxLength} tegn.",
+		"addressNotFound": "Vi kan ikke finde adressen. Kontrollér vej og husnummer.",
+		"postalCodeMismatch": "Postnummeret passer ikke til adressen."
 	},
 	"en": {
 		"missingStreet": "Enter a street and house number.",
 		"streetTooLong": "The street and house number must be at most {maxLength} characters.",
+		"missingHouseNumber": "Enter a house number from 1 to 999 after the street name.",
 		"invalidPostalCode": "The postal code must be exactly 4 digits.",
 		"missingCity": "Enter a city.",
-		"cityTooLong": "The city must be at most {maxLength} characters."
+		"cityTooLong": "The city must be at most {maxLength} characters.",
+		"addressNotFound": "We can't find this address. Check the street and house number.",
+		"postalCodeMismatch": "The postal code doesn't match the address."
 	}
 }

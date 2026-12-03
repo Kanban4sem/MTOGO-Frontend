@@ -6,6 +6,14 @@ Stage (`https://stage.mtogo.saldic.dev`) and prod (`https://mtogo.saldic.dev`) r
 
 Every commit that reaches `main` is deployed to stage by the **Deploy to stage** workflow. It builds the app, builds the image, pushes it to GHCR as `ghcr.io/kanban4sem/mtogo-frontend:<commit SHA>` and deploys it. Nothing has to be done by hand. Every commit gets its image, but only one stage deployment runs at a time. When several commits land while one is deploying, GitHub skips the ones in between and deploys the newest.
 
+### Address register key
+
+The stage build reads the DanskAdresseAPI pub key from the repository variable `ADDRESS_REGISTER_PUB_KEY` (**Settings** → **Secrets and variables** → **Actions** → **Variables**) and passes it to `npm run build` as `VITE_ADDRESS_REGISTER_PUB_KEY`. Vite writes it into the JavaScript bundle, so it is not secret: the domains registered on the key, `localhost` and the stage domain, are what protect it. It is a variable rather than a secret for that reason, and it is set for the whole repository because the build job doesn't run in the `stage` environment.
+
+- Prod runs the image stage built, so prod's bundle carries the same key. The address register refuses it from prod's domain, and prod shows the address fields without suggestions until [#81](https://github.com/Kanban4sem/MTOGO-Frontend/issues/81).
+- A changed key reaches stage with the next commit on `main`. Re-running an earlier run deploys the image already built, with the old key.
+- Without the variable, the build has no key and the address fields work without suggestions.
+
 ## Prod
 
 Prod is deployed only when someone releases a version:

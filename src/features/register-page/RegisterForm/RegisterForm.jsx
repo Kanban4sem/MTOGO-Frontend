@@ -5,14 +5,16 @@ import { Link } from 'react-router-dom'
 import { LOGIN_PATH } from '@/shared/data/paths.js'
 import FormFields from '@/shared/components/FormFields/FormFields.jsx'
 import Button from '@/shared/components/Button/Button.jsx'
-import { getRegisterSteps } from '@/features/register-page/RegisterForm/registerFields.js'
+import {
+	getRegisterSteps,
+	REGISTER_STEP_COUNT,
+} from '@/features/register-page/RegisterForm/registerFields.js'
 import { useRegister } from '@/features/register-page/RegisterForm/RegisterForm.hooks.js'
 import styles from '@/features/register-page/RegisterForm/RegisterForm.module.css'
 
 function RegisterForm() {
 	const t = useTranslations(messages)
 	const { language } = useLanguage()
-	const steps = getRegisterSteps(t, language)
 	const {
 		stepIndex,
 		headingRef,
@@ -20,8 +22,13 @@ function RegisterForm() {
 		submitRegistration,
 		goBack,
 		isSubmitting,
+		fieldErrors,
 		returnTo,
-	} = useRegister(steps.length)
+	} = useRegister(REGISTER_STEP_COUNT)
+	const steps = getRegisterSteps(t, language, {
+		postalCode: fieldErrors.postalCode?.(language),
+		country: fieldErrors.country?.(language),
+	})
 
 	return (
 		<section className={styles.register} aria-labelledby="register-title">

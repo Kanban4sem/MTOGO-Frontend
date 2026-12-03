@@ -1,6 +1,6 @@
 # Coding Standards
 
-**Version:** 11.1 · **Date:** 2026-12-02
+**Version:** 12.0 · **Date:** 2026-12-03
 
 ## Overview
 
@@ -62,7 +62,7 @@ The code follows [Presentation Domain Data Layering](https://martinfowler.com/bl
 
 ```text
 src/
-├── api/                           client.js: the only place that talks HTTP, /endpoints for SoC
+├── api/                           client.js: talks HTTP to the API, /endpoints for SoC, addressRegisterClient.js
 ├── app/                           App, layouts, routes, app-wide pages
 ├── features/
 │   └── <name>-page/               One folder per page, kebab-case with a -page suffix
@@ -71,7 +71,7 @@ src/
 └── shared/                        Components, hooks, context, data, services, styles and utils used by more than one feature
 ```
 
-- **Components render, services fetch.** Components never call `fetch`. They use a service, `<feature>Service.js`, which uses `client.js`. A service used by one page lives in that page's `services/`, and one used by more than one page lives in `shared/services/`.
+- **Components render, services fetch.** Components never call `fetch`. They use a service, `<feature>Service.js`, which uses `client.js`. `client.js` is the only place that talks HTTP to the API. The one other module that talks HTTP is `addressRegisterClient.js`, which calls the address register directly with its own key and never the MTOGO access token, as [ADR-012](https://github.com/Kanban4sem/MTOGO-Backend/blob/main/docs/adr/012-address-register.md) decides. A service used by one page lives in that page's `services/`, and one used by more than one page lives in `shared/services/`.
 - **Features do not import from each other.** Anything used by more than one feature moves to `shared/`.
 - **Layout and route-level page styles** for `src/app/layouts/` and `src/app/pages/` belong in `src/shared/styles/globals.css`. Use class names that identify the layout or page. Keep component-specific styles in co-located CSS modules under `src/features/` and `src/shared/components/`.
 - **Dashboard width:** Use `DashboardLayout` for role dashboards and let its content column set the width and padding. Page wrappers and their main panels fill that column. When editing a dashboard tab, compare the rendered panel edges with another tab at the same viewport width, including on wide screens. If the measured width disagrees with the source CSS, check the stylesheet Vite actually served and restart the dev server if it serves an older copy.
@@ -94,7 +94,7 @@ The backend returns errors as [`ProblemDetail`](https://docs.spring.io/spring-fr
 
 ### Frontend errors
 
-- `src/api/client.js` is the only place that reads error responses. It throws an `Error` with `message` (the Danish message for the status), `status` and `data`. On a `5xx`, `message` ends with the `errorId` as "Fejlreference" when the server gives one.
+- `src/api/client.js` is the only place that reads the API's error responses. It throws an `Error` with `message` (the Danish message for the status), `status` and `data`. On a `5xx`, `message` ends with the `errorId` as "Fejlreference" when the server gives one.
 - The `detail` of a `ProblemDetail` stays in `data` for debugging. For maintenance responses defined by [ADR-010](https://github.com/Kanban4sem/MTOGO-Backend/blob/main/docs/adr/010-maintenance-mode.md), the client identifies the paused feature and the affected view shows the Danish pause message inline.
 - Branch on `status`, never on the text of `message`. A view may replace `message` with a Danish one that fits its situation. On a `5xx` it still shows the `errorId`, through `withErrorReference` in `src/shared/utils/errorReference.js`.
 - `401` and `403` are handled in one place, not in each component. A view may still replace the `403` message with a more specific one.
@@ -171,3 +171,4 @@ return isEnabled("reviewsEnabled") && <ReviewForm />;
 | 10.0    | 2026-12-01 | Frontend tests with Vitest and Playwright instead of manual checks               | #52      |
 | 11.0    | 2026-12-02 | Dashboard tabs fill the shared content column                                    | #66      |
 | 11.1    | 2026-12-02 | Shared checkboxes use a white checkmark                                          | #64      |
+| 12.0    | 2026-12-03 | The address register client is the one other module that talks HTTP              | #80      |

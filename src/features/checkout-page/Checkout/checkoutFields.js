@@ -1,4 +1,5 @@
-import { getCountryName } from '@/shared/data/countries.js'
+import AddressSuggestions from '@/shared/components/AddressSuggestions/AddressSuggestions.jsx'
+import { DENMARK, getCountryName } from '@/shared/data/countries.js'
 import { PAYMENT_TOKENS } from '@/features/checkout-page/services/orderService.js'
 
 // No maxLength, so a longer address can be typed and gets a message instead of being cut off silently.
@@ -8,6 +9,7 @@ export function getDeliveryAddressFields(t, language) {
 			name: 'street',
 			label: t('street'),
 			autoComplete: 'street-address',
+			component: AddressSuggestions,
 		},
 		{
 			name: 'postalArea',
@@ -28,7 +30,7 @@ export function getDeliveryAddressFields(t, language) {
 		{
 			name: 'country',
 			label: t('country'),
-			value: getCountryName('Denmark', language),
+			value: getCountryName(DENMARK, language),
 			disabled: true,
 		},
 	]

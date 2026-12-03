@@ -13,6 +13,7 @@ import {
 import { getSignedInUser } from '@/shared/services/userService.js'
 import {
 	formatAddressErrors,
+	getDeliveryAddressRefusal,
 	validateDeliveryAddress,
 } from '@/shared/utils/validateDeliveryAddress.js'
 
@@ -36,6 +37,12 @@ function hasAddressChanges(row) {
 			return value && value !== row.saved[name]
 		})
 	)
+}
+
+function addressLabel(row, index, language) {
+	return row.saved
+		? translate(messages, language, 'addressNumber', { number: index + 1 })
+		: translate(messages, language, 'newAddress')
 }
 
 function savedRow(address) {
@@ -106,6 +113,16 @@ export function useCustomerSettings(initialUser, initialAddresses) {
 		)
 	}
 
+	function fillAddress(key, address) {
+		setAddresses((previous) =>
+			previous.map((row) =>
+				row.key === key
+					? { ...row, draft: { ...row.draft, ...address } }
+					: row,
+			),
+		)
+	}
+
 	function toggleRemoval(address) {
 		if (address.saved) {
 			setAddresses((previous) =>
@@ -142,15 +159,14 @@ export function useCustomerSettings(initialUser, initialAddresses) {
 		}
 		const firstInvalidIndex = addresses.findIndex((row) => errors[row.key])
 		if (firstInvalidIndex !== -1) {
-			const { key, saved } = addresses[firstInvalidIndex]
-			notify((language) => {
-				const label = saved
-					? translate(messages, language, 'addressNumber', {
-							number: firstInvalidIndex + 1,
-						})
-					: translate(messages, language, 'newAddress')
-				return label + '. ' + formatAddressErrors(errors[key], language)
-			}, 'warning')
+			const row = addresses[firstInvalidIndex]
+			notify(
+				(language) =>
+					addressLabel(row, firstInvalidIndex, language) +
+					'. ' +
+					formatAddressErrors(errors[row.key], language),
+				'warning',
+			)
 			return
 		}
 
@@ -159,6 +175,7 @@ export function useCustomerSettings(initialUser, initialAddresses) {
 		saveRequest.current = controller
 		setIsSaving(true)
 		let hasSaved = false
+		let storingRow = null
 		try {
 			if (contactChanged) {
 				const updatedUser = await updateProfile(contact, signal)
@@ -176,12 +193,14 @@ export function useCustomerSettings(initialUser, initialAddresses) {
 						previous.filter((address) => address.key !== row.key),
 					)
 				} else {
+					storingRow = row
 					const address = await storeDeliveryAddress(
 						addressFields(row),
 						row.saved?.id,
 						signal,
 					)
 					if (signal.aborted) return
+					storingRow = null
 					setAddresses((previous) =>
 						previous.map((entry) =>
 							entry.key === row.key ? savedRow(address) : entry,
@@ -196,13 +215,30 @@ export function useCustomerSettings(initialUser, initialAddresses) {
 			)
 		} catch (error) {
 			if (signal.aborted) return
-			if (error.status !== 401) {
-				notify((language) => {
-					const savedNotice = hasSaved
-						? translate(messages, language, 'settingsPartlySaved')
-						: ''
-					return savedNotice + getRequestErrorMessage(error, language)
-				}, 'error')
+			const savedNotice = (language) =>
+				hasSaved
+					? translate(messages, language, 'settingsPartlySaved')
+					: ''
+			const refusal = storingRow ? getDeliveryAddressRefusal(error) : {}
+			if (Object.keys(refusal).length) {
+				const row = storingRow
+				const index = addresses.findIndex(({ key }) => key === row.key)
+				setAddressErrors({ [row.key]: refusal })
+				notify(
+					(language) =>
+						savedNotice(language) +
+						addressLabel(row, index, language) +
+						'. ' +
+						formatAddressErrors(refusal, language),
+					'warning',
+				)
+			} else if (error.status !== 401) {
+				notify(
+					(language) =>
+						savedNotice(language) +
+						getRequestErrorMessage(error, language),
+					'error',
+				)
 			}
 		} finally {
 			saveRequest.current = null
@@ -220,6 +256,7 @@ export function useCustomerSettings(initialUser, initialAddresses) {
 		addressErrors,
 		addAddress,
 		editAddress,
+		fillAddress,
 		toggleRemoval,
 		hasChanges,
 		isSaving,

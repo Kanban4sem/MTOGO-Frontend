@@ -12,14 +12,19 @@ export default defineConfig({
 		baseURL: `http://localhost:${PORT}`,
 		locale: 'da-DK',
 		trace: 'retain-on-failure',
+		// VS Code forwards an X display into the dev container. Headless Chromium connects to it, renders no
+		// frames and never sees an element as stable, so every click times out. The browser gets no display.
+		launchOptions: { env: { ...process.env, DISPLAY: '' } },
 	},
 	projects: [
 		{ name: 'chromium', use: { ...devices['Desktop Chrome'] } },
 		{ name: 'firefox', use: { ...devices['Desktop Firefox'] } },
 	],
-	// The production build, so the tests run the bundle that is deployed.
+	// The production build, so the tests run the bundle that is deployed. The empty key wins over a developer's
+	// .env.local, so the build never calls the address register.
 	webServer: {
 		command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
+		env: { VITE_ADDRESS_REGISTER_PUB_KEY: '' },
 		url: `http://localhost:${PORT}`,
 		reuseExistingServer: false,
 	},

@@ -1,6 +1,6 @@
 # Glossary
 
-**Version:** 1.3 · **Date:** 2026-12-01
+**Version:** 2.0 · **Date:** 2026-12-03
 
 The domain language of MTOGO. Code, issues, specs and documentation call each concept by the name recorded here, as described in [CONTRIBUTING](../CONTRIBUTING.md#language). Terms are added while an issue is grilled.
 
@@ -47,8 +47,12 @@ The sum of unit price times quantity over an order's lines, in DKK.
 _Avoid_: Amount, sum, price
 
 **Delivery address**:
-The street, postal code, city and country an order is delivered to.
+The street, house number, postal code, city and country an order is delivered to. A newly entered delivery address is checked against the address register.
 _Avoid_: Shipping address, location
+
+**Address register**:
+Denmark's official register of addresses (DAR), which tells whether a street, house number and postal code make up a real address.
+_Avoid_: DAWA, address API, address database
 
 **Order status**:
 The point an order has reached in its lifecycle: Placed, Accepted, Rejected, Ready, PickedUp or Delivered.
@@ -189,9 +193,10 @@ _Avoid_: Bonus budget
 
 ## Changelog
 
-| Version | Date       | Change               | Issue |
-| ------- | ---------- | -------------------- | ----- |
-| 1.0     | 2026-11-27 | Add maintenance mode | #99   |
-| 1.1     | 2026-11-27 | Add delivery bonuses | #25   |
-| 1.2     | 2026-11-30 | Add period           | #16   |
-| 1.3     | 2026-12-01 | Add restaurant view  | #74   |
+| Version | Date       | Change                                                                                                       | Issue |
+| ------- | ---------- | ------------------------------------------------------------------------------------------------------------ | ----- |
+| 1.0     | 2026-11-27 | Add maintenance mode                                                                                         | #99   |
+| 1.1     | 2026-11-27 | Add delivery bonuses                                                                                         | #25   |
+| 1.2     | 2026-11-30 | Add period                                                                                                   | #16   |
+| 1.3     | 2026-12-01 | Add restaurant view                                                                                          | #74   |
+| 2.0     | 2026-12-03 | Delivery address includes the house number and is checked against the address register. Add address register | #80   |

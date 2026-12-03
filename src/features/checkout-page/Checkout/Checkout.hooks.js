@@ -2,7 +2,7 @@ import { useLanguage } from '@/shared/i18n/useLanguage.js'
 import { translate } from '@/shared/i18n/translate.js'
 import messages from '@/features/checkout-page/messages.json'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getRequestMessage } from '@/shared/utils/requestErrors.js'
 import { getOrderConfirmationPath } from '@/shared/data/paths.js'
@@ -20,6 +20,7 @@ import { withErrorReference } from '@/shared/utils/errorReference.js'
 import {
 	formatAddressError,
 	formatAddressErrors,
+	getDeliveryAddressRefusal,
 	validateDeliveryAddress,
 } from '@/shared/utils/validateDeliveryAddress.js'
 import {
@@ -61,29 +62,26 @@ function getCheckoutErrorMessage(error, language) {
 	}
 }
 
-function withFieldState(fields, fieldErrors, addressDefaults, language) {
-	return fields.map((field) =>
-		field.fields
-			? {
-					...field,
-					fields: withFieldState(
-						field.fields,
-						fieldErrors,
-						addressDefaults,
-						language,
-					),
-				}
-			: {
-					...field,
-					error: formatAddressError(
-						fieldErrors[field.name],
-						language,
-					),
-					...(field.value === undefined && {
-						defaultValue: addressDefaults?.[field.name],
-					}),
-				},
-	)
+// The address fields are controlled, so picking a suggested address can fill all three.
+function withFieldState(fields, fieldState) {
+	return fields.map((field) => {
+		if (field.fields)
+			return {
+				...field,
+				fields: withFieldState(field.fields, fieldState),
+			}
+		if (field.value !== undefined) return field
+		const { errors, values, language, editAddress, fillAddress } =
+			fieldState
+		return {
+			...field,
+			value: values[field.name],
+			onChange: editAddress,
+			...(field.name === 'street' && { onPick: fillAddress }),
+			error: formatAddressError(errors[field.name], language),
+			showError: true,
+		}
+	})
 }
 
 async function loadAddresses(signal) {
@@ -107,6 +105,7 @@ export function useCheckout() {
 	const isOrderingPaused = pauses[MAINTENANCE_FEATURES.ORDERING] === true
 	const { basket, emptyBasket } = useBasket()
 	const [fieldErrors, setFieldErrors] = useState({})
+	const [addressDraft, setAddressDraft] = useState({})
 	const {
 		data: addressRequest,
 		isLoading: isAddressLoading,
@@ -118,6 +117,12 @@ export function useCheckout() {
 	const [isSubmitting, setIsSubmitting] = useState(false)
 	// State only updates on the next render, so a second submit in the same tick needs the ref to be stopped.
 	const isSubmittingRef = useRef(false)
+	// The fieldset is disabled while the order is sent, so a refused field can only take focus after the next render.
+	const refusedFieldRef = useRef(null)
+	useEffect(() => {
+		refusedFieldRef.current?.focus()
+		refusedFieldRef.current = null
+	})
 	const savedAddresses = addressRequest?.savedAddresses ?? []
 	const defaultAddress = savedAddresses.find((address) => address.isDefault)
 	const selectedAddress =
@@ -137,15 +142,30 @@ export function useCheckout() {
 	const profileAddress = addressRequest?.profile?.address
 	const addressDefaults =
 		addressError || !profileAddress?.street ? profileAddress : null
+	const addressValues = Object.fromEntries(
+		['street', 'postalCode', 'city'].map((name) => [
+			name,
+			addressDraft[name] ?? addressDefaults?.[name] ?? '',
+		]),
+	)
+
+	function editAddress(event) {
+		const { name, value } = event.target
+		setAddressDraft((previous) => ({ ...previous, [name]: value }))
+	}
+
+	function fillAddress(address) {
+		setAddressDraft((previous) => ({ ...previous, ...address }))
+	}
 
 	async function submitOrder(event) {
 		event.preventDefault()
 		if (isSubmittingRef.current || isAddressLoading || isOrderingPaused)
 			return
 		setShowMenuLink(false)
+		const form = event.currentTarget
 		let addressSelection = { deliveryAddressId: selectedAddress?.id }
 		if (!selectedAddress) {
-			const form = event.currentTarget
 			const formData = new FormData(form)
 			const deliveryAddress = {
 				street: formData.get('street').trim(),
@@ -188,7 +208,21 @@ export function useCheckout() {
 			isSubmittingRef.current = false
 			setIsSubmitting(false)
 			if (recordPause(error)) return
-			if (error.status === 404 && selectedAddress) {
+			const refusal = selectedAddress
+				? {}
+				: getDeliveryAddressRefusal(error)
+			const refusedField = Object.keys(refusal)[0]
+			if (refusedField) {
+				setFieldErrors(refusal)
+				refusedFieldRef.current = form.elements.namedItem(refusedField)
+				notify(
+					(language) =>
+						formatAddressErrors(refusal, language) +
+						' ' +
+						translate(messages, language, 'basketKept'),
+					'warning',
+				)
+			} else if (error.status === 404 && selectedAddress) {
 				updateAddresses((previous) => ({
 					...previous,
 					savedAddresses: previous.savedAddresses.filter(
@@ -225,9 +259,13 @@ export function useCheckout() {
 		isAddressLoading,
 		deliveryAddressFields: withFieldState(
 			getDeliveryAddressFields(t, language),
-			fieldErrors,
-			addressDefaults,
-			language,
+			{
+				errors: fieldErrors,
+				values: addressValues,
+				language,
+				editAddress,
+				fillAddress,
+			},
 		),
 		paymentToken,
 		setPaymentToken,

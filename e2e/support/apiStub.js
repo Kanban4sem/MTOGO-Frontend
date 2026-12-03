@@ -42,7 +42,8 @@ const EMPTY_RESPONSES = {
 }
 
 // Stubs the whole API in the browser. An unknown /v1 request fails the test with its method and
-// path, so every answer the tests depend on is listed here.
+// path, so every answer the tests depend on is listed here. The Playwright build has no address register key,
+// so any request to the address register also fails the test.
 export const test = base.extend({
 	apiStub: async ({ page }, use) => {
 		let signedInRole = null
@@ -73,6 +74,11 @@ export const test = base.extend({
 				return route.fulfill({ json: EMPTY_RESPONSES[key] })
 			}
 			unknownRequests.push(key)
+			return route.abort()
+		})
+		await page.route('https://api.danskadresseapi.dk/**', (route) => {
+			const request = route.request()
+			unknownRequests.push(`${request.method()} ${request.url()}`)
 			return route.abort()
 		})
 

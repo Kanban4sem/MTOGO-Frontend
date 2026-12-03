@@ -1,6 +1,6 @@
 # Place and pay for an order
 
-**Version:** 9.1 · **Date:** 2026-11-30 · **Issue:** #8 · **Feature flag:** none; `orderingEnabled` from #8 was removed in #34 and `authEnabled` in #22
+**Version:** 10.0 · **Date:** 2026-12-03 · **Issue:** #8 · **Feature flag:** none; `orderingEnabled` from #8 was removed in #34 and `authEnabled` in #22
 
 ## Acceptance criteria
 
@@ -30,7 +30,7 @@ Copied from #8. The issue is the source: change the issue first, then this copy.
 14. A customer with an empty basket sees that the basket is empty, with a link to the restaurants.
 15. A customer sees the basket's menu items, can change quantities and remove items, and sees the basket total before paying, labelled as a preview.
 16. Checkout shows the customer's name and lists all saved delivery addresses. A complete default is selected automatically when present. The customer can choose any saved address or enter another one. A profile with only a postal code and city fills those fields for manual entry. The country is fixed to Denmark.
-17. An entered delivery address is refused before sending when the street or city is blank or longer than 100 characters, or the postal code is not exactly four digits. Each field shows its own message. An entered address applies to the current order. The customer can also choose to save it as the default, which takes effect after successful payment.
+17. An entered delivery address is refused before sending when the street or city is blank or longer than 100 characters, the street has no house number, or the postal code is not exactly four digits. Each field shows its own message. The house number, the address suggestions and the backend's refusals of an address are described in [spec 80](80-validate-addresses-against-the-danish-address-register.md). An entered address applies to the current order. The customer can also choose to save it as the default, which takes effect after successful payment.
 18. A customer chooses between paying by card (simulated), the default, and simulating a declined payment. Under card payment, card number, expiry date and CVC fields are shown but disabled, with the note that the payment is simulated and no money is taken.
 19. "Betal og bestil", followed by the basket total, places the order. While the request runs, the button reads "Afgiver ordren…" and is disabled, so the order is not placed twice.
 
@@ -78,7 +78,7 @@ There is no frontend test framework yet, so `npm run lint` passes and these manu
 - **Order access:** as a customer, open `/orders/999999`, `/orders/abc`, `/profile/orders/999999`, `/profile/orders/abc` and another customer's order number, and check that each shows "Ordren blev ikke fundet". As a restaurant manager and as a delivery agent, open `/orders/<id>`, `/profile/orders` and `/profile/orders/<id>`, and check that each shows "Du har ikke adgang til denne side". Logged out, the same addresses go to login and back (21, 30, 33).
 - **Logout:** log out from the confirmation, the order detail, the customer's settings, the restaurant's orders and the dashboard. Check that each lands on the homepage with no login page in between (25). Record the checks for #48 on #48.
 - **Declined payment:** the simulated decline gives the declined message and keeps the basket (22).
-- **Address validation:** with manual entry, try blank street and city, 101 characters, and postal codes `123`, `12345` and `12a4`. Check that each invalid field shows its message. Try 100 characters and `1234` and confirm that the form submits. A `400` from the API shows the Danish message from spec 51 (16–17, 24).
+- **Address validation:** with manual entry, try blank street and city, 101 characters, a street without a house number, and postal codes `123`, `12345` and `12a4`. Check that each invalid field shows its message. Try a street of 100 characters that ends in a house number, a city of 100 characters and `1234`, and confirm that the form submits. A `400` from the API shows the Danish message from spec 51 (16–17, 24), except a refused address, which spec 80 covers with its own tests and checks.
 - **Address selection:** open checkout as a seeded customer with only a postal code and city. Check that checkout fills those fields and requires a street. Save multiple addresses and check that a complete default is preselected, a second saved address is selectable, and each saved selection sends its `deliveryAddressId` without an entered address or `useDefaultAddress`. Check that manual entry with the save box unchecked leaves the default intact (16–17).
 - **Saving an address:** select a new address and check the save box. Simulate a declined payment and verify that the basket, the form and the existing profile address are retained. Then pay successfully, check that the request sent `saveAsDefault: true`, and reopen checkout in the same session to verify that the new default is selected (16–17, 20, 22).
 - **Address display:** verify that an available order card shows its street, postal code and city without opening the card. Check that the assigned agent still sees them after taking it and that a second agent no longer sees the taken order. Change the customer's default and check that the prior order still uses its original address (29).
@@ -175,3 +175,4 @@ The grilling added **Basket** and **Basket total** to the glossary. The ordering
 | 8.0     | 2026-11-26 | Show Danish messages per status instead of the backend's text                    | #51   |
 | 9.0     | 2026-11-27 | Update the views while authentication or ordering is paused                      | #69   |
 | 9.1     | 2026-11-30 | Call the restaurant role restaurant manager, as the glossary does                | #60   |
+| 10.0    | 2026-12-03 | An entered street needs a house number, as spec 80 describes                     | #80   |

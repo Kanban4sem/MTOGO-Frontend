@@ -85,9 +85,12 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
-      # The ready flow already checked this commit before it reached main
+      # The ready flow already checked this commit before it reached main.
+      # The address register pub key goes into the bundle, so it is a variable, not a secret (docs/deployment.md)
       - name: Build the app
         if: steps.existing.outputs.found == 'false'
+        env:
+          VITE_ADDRESS_REGISTER_PUB_KEY: ${{ vars.ADDRESS_REGISTER_PUB_KEY }}
         run: |
           npm ci
           npm run build
