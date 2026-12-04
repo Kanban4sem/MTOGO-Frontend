@@ -14,7 +14,31 @@ export function useAdminDashboard() {
 		isLoading,
 		error,
 		reload,
+		updateData,
 	} = useRequest(loadDashboard)
 
-	return { days, selectPeriod, dashboard, isLoading, error, reload }
+	function markRestaurantDeactivated(restaurantId) {
+		updateData((current) => ({
+			...current,
+			restaurants: current.restaurants.map((restaurant) =>
+				restaurant.id === restaurantId
+					? {
+							...restaurant,
+							activation: 'DEACTIVATED_BY_ADMIN',
+							acceptsOrders: false,
+						}
+					: restaurant,
+			),
+		}))
+	}
+
+	return {
+		days,
+		selectPeriod,
+		dashboard,
+		isLoading,
+		error,
+		reload,
+		markRestaurantDeactivated,
+	}
 }

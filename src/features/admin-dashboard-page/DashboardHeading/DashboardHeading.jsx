@@ -16,7 +16,6 @@ export default function DashboardHeading({
 			<h1 id={titleId}>{title}</h1>
 			<Button
 				label={t('refreshFigures')}
-				variant="secondary"
 				disabled={isLoading}
 				onClick={onRefresh}
 			/>

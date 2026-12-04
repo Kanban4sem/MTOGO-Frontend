@@ -5,12 +5,14 @@ import HomeLayout from '@/app/layouts/HomeLayout.jsx'
 import DeliveryAgentLayout from '@/app/layouts/DeliveryAgentLayout.jsx'
 import AdminLayout from '@/app/layouts/AdminLayout.jsx'
 import RestaurantLayout from '@/app/layouts/RestaurantLayout.jsx'
+import SupportLayout from '@/app/layouts/SupportLayout.jsx'
 import {
 	createBrowserRouter,
 	createRoutesFromElements,
 	Navigate,
 	Route,
 	RouterProvider,
+	useLocation,
 } from 'react-router-dom'
 import {
 	ADMIN_COMMISSION_SCALES_PATH,
@@ -31,10 +33,13 @@ import {
 	LOGIN_PATH,
 	PROFILE_PATH,
 	RESTAURANTS_PATH,
+	RESTAURANT_DASHBOARD_PATH,
 	RESTAURANT_MENU_MANAGEMENT_PATH,
 	RESTAURANT_MENU_ROUTE,
 	RESTAURANT_ORDERS_PATH,
 	RESTAURANT_PROFILE_PATH,
+	SUPPORT_CONVERSATION_ROUTE,
+	SUPPORT_PATH,
 } from '@/shared/data/paths.js'
 
 function loadPage(importPage) {
@@ -98,6 +103,10 @@ const loadDeliveryAgentApplicationPage = loadPage(
 const loadApplicationNotificationPage = loadPage(
 	() => import('@/app/pages/ApplicationNotificationPage.jsx'),
 )
+const loadSupportPage = loadPage(() => import('@/app/pages/SupportPage.jsx'))
+const loadSupportConversationPage = loadPage(
+	() => import('@/app/pages/SupportConversationPage.jsx'),
+)
 
 async function loadAvailableDeliveryOrders() {
 	const { default: DeliveryOrdersPage } =
@@ -110,9 +119,26 @@ function AppLoading() {
 	return <RequestState title={t('loadingPage')} isLoading />
 }
 
+function RestaurantDashboardRedirect() {
+	const { search, hash } = useLocation()
+	return (
+		<Navigate
+			to={{ pathname: RESTAURANT_DASHBOARD_PATH, search, hash }}
+			replace
+		/>
+	)
+}
+
 const router = createBrowserRouter(
 	createRoutesFromElements(
 		<Route HydrateFallback={AppLoading}>
+			<Route element={<SupportLayout />}>
+				<Route path={SUPPORT_PATH} lazy={loadSupportPage} />
+				<Route
+					path={SUPPORT_CONVERSATION_ROUTE}
+					lazy={loadSupportConversationPage}
+				/>
+			</Route>
 			<Route path={DASHBOARD_PATH} element={<DeliveryAgentLayout />}>
 				<Route index lazy={loadAvailableDeliveryOrders} />
 				<Route
@@ -138,13 +164,14 @@ const router = createBrowserRouter(
 				/>
 			</Route>
 			<Route path="/restaurant" element={<RestaurantLayout />}>
+				<Route index element={<RestaurantDashboardRedirect />} />
 				<Route
-					path="dashboard"
-					element={<Navigate to={RESTAURANT_ORDERS_PATH} replace />}
+					path={RESTAURANT_DASHBOARD_PATH}
+					lazy={loadRestaurantOrdersPage}
 				/>
 				<Route
 					path={RESTAURANT_ORDERS_PATH}
-					lazy={loadRestaurantOrdersPage}
+					element={<RestaurantDashboardRedirect />}
 				/>
 				<Route
 					path={RESTAURANT_PROFILE_PATH}

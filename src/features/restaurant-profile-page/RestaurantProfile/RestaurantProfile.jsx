@@ -118,6 +118,19 @@ export default function RestaurantProfile() {
 								: 'restaurantDeactivatedDescription',
 					)}
 				</p>
+				{isAdminDeactivated &&
+					restaurant.deactivationReasons?.length > 0 && (
+						<div className={styles.deactivationReasons}>
+							<h3>{t('deactivationReasons')}</h3>
+							<ol>
+								{restaurant.deactivationReasons.map(
+									(reason, index) => (
+										<li key={index}>{reason}</li>
+									),
+								)}
+							</ol>
+						</div>
+					)}
 				{!isAdminDeactivated && (
 					<div className={styles.actions}>
 						<Button

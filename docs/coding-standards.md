@@ -1,6 +1,6 @@
 # Coding Standards
 
-**Version:** 12.0 · **Date:** 2026-12-03
+**Version:** 13.0 · **Date:** 2026-12-04
 
 ## Overview
 
@@ -76,6 +76,7 @@ src/
 - **Layout and route-level page styles** for `src/app/layouts/` and `src/app/pages/` belong in `src/shared/styles/globals.css`. Use class names that identify the layout or page. Keep component-specific styles in co-located CSS modules under `src/features/` and `src/shared/components/`.
 - **Dashboard width:** Use `DashboardLayout` for role dashboards and let its content column set the width and padding. Page wrappers and their main panels fill that column. When editing a dashboard tab, compare the rendered panel edges with another tab at the same viewport width, including on wide screens. If the measured width disagrees with the source CSS, check the stylesheet Vite actually served and restart the dev server if it serves an older copy.
 - **Checkboxes:** Use the shared `Checkbox` component for new checkboxes. Keep the checkmark white on the checked background. In forced-colors mode, let the browser render the checkbox with the user's system colors.
+- **Action buttons:** Use the shared `Button` with its default orange `primary` variant for ordinary actions such as saving, sending and refreshing. Use the neutral `secondary` variant for cancelling, dismissing or navigating. Use `danger` for destructive actions and their confirmation buttons, such as closing a conversation or deactivating a restaurant. The button is neutral at rest and red on hover, keyboard focus and press. Show the consequence in the label or confirmation.
 - Use absolute imports with the `@/` prefix.
 - The OpenAPI specification is the contract between the repositories (see [API documentation](#api-documentation)).
 
@@ -172,3 +173,4 @@ return isEnabled("reviewsEnabled") && <ReviewForm />;
 | 11.0    | 2026-12-02 | Dashboard tabs fill the shared content column                                    | #66      |
 | 11.1    | 2026-12-02 | Shared checkboxes use a white checkmark                                          | #64      |
 | 12.0    | 2026-12-03 | The address register client is the one other module that talks HTTP              | #80      |
+| 13.0    | 2026-12-04 | Define theme colors for primary, secondary and destructive buttons               | #67      |

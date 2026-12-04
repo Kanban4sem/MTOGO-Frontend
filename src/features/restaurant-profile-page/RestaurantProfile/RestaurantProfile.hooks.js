@@ -28,6 +28,8 @@ export function useRestaurantProfile() {
 			)
 			return profile
 		} catch (error) {
+			if (error.status === 409 && save === saveRestaurantActivation)
+				request.reload()
 			if (error.status !== 401) setFailure(error)
 			return null
 		} finally {

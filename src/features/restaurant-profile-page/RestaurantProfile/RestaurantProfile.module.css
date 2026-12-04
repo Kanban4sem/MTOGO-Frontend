@@ -31,3 +31,16 @@
 	flex-wrap: wrap;
 	justify-content: flex-end;
 }
+
+.deactivationReasons {
+	overflow-wrap: anywhere;
+}
+
+.deactivationReasons h3,
+.deactivationReasons ol {
+	margin: 0;
+}
+
+.deactivationReasons li {
+	white-space: pre-wrap;
+}

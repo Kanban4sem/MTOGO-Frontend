@@ -6,6 +6,12 @@ export const CHECKOUT_PATH = '/checkout'
 export const RESTAURANTS_PATH = '/restaurants'
 export const DELIVERY_AGENT_APPLICATION_PATH = '/become-a-delivery-agent'
 export const APPLICATION_NOTIFICATION_ROUTE = '/notifications/:notificationId'
+export const SUPPORT_PATH = '/support'
+export const SUPPORT_CONVERSATION_ROUTE = `${SUPPORT_PATH}/:id`
+
+export function getSupportConversationPath(id) {
+	return `${SUPPORT_PATH}/${encodeURIComponent(id)}`
+}
 
 export function getApplicationNotificationPath(notificationId) {
 	return `/notifications/${encodeURIComponent(notificationId)}`
@@ -40,6 +46,7 @@ export function getCustomerOrdersPath(pageNumber) {
 }
 
 export const CUSTOMER_SETTINGS_PATH = `${PROFILE_PATH}/settings`
+export const RESTAURANT_DASHBOARD_PATH = '/restaurant/dashboard'
 export const RESTAURANT_ORDERS_PATH = '/restaurant/orders'
 export const RESTAURANT_MENU_MANAGEMENT_PATH = '/restaurant/menu'
 export const RESTAURANT_PROFILE_PATH = '/restaurant/profile'

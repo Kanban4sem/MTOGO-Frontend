@@ -8,7 +8,7 @@ import { userWithRole } from './support/users.js'
 
 const LANDINGS = [
 	['DELIVERY_AGENT', undefined, '/dashboard'],
-	['RESTAURANT', undefined, '/restaurant/orders'],
+	['RESTAURANT', undefined, '/restaurant/dashboard'],
 	['ADMIN', undefined, '/admin'],
 	['CUSTOMER', undefined, '/'],
 	['CUSTOMER', '/checkout?source=basket', '/checkout'],

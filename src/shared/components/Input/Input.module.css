@@ -44,6 +44,11 @@
 	cursor: not-allowed;
 }
 
+.multiline {
+	font-family: inherit;
+	resize: vertical;
+}
+
 .input[aria-invalid="true"] {
 	border-color: var(--mtogo-status-error);
 }

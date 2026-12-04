@@ -1,0 +1,16 @@
+{
+	"da": {
+		"subject": "Emne",
+		"message": "Besked",
+		"send": "Send besked",
+		"sending": "Sender besked …",
+		"cancel": "Annullér"
+	},
+	"en": {
+		"subject": "Subject",
+		"message": "Message",
+		"send": "Send message",
+		"sending": "Sending message …",
+		"cancel": "Cancel"
+	}
+}

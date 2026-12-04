@@ -11,6 +11,7 @@ import {
 import DashboardHeading from '@/features/admin-dashboard-page/DashboardHeading/DashboardHeading.jsx'
 import DashboardPeriod from '@/features/admin-dashboard-page/DashboardPeriod/DashboardPeriod.jsx'
 import FiguresRequest from '@/features/admin-dashboard-page/FiguresRequest/FiguresRequest.jsx'
+import RestaurantManagement from '@/features/admin-dashboard-page/RestaurantManagement/RestaurantManagement.jsx'
 import FigureTiles from '@/features/admin-dashboard-page/FigureTiles/FigureTiles.jsx'
 import {
 	DETAIL_SECTIONS,
@@ -92,8 +93,15 @@ function AcceptsOrders({ acceptsOrders }) {
 export default function DashboardDetail({ forRestaurant = false }) {
 	const t = useTranslations(messages)
 	const { restaurantId } = useParams()
-	const { days, selectPeriod, dashboard, isLoading, error, reload } =
-		useAdminDashboard()
+	const {
+		days,
+		selectPeriod,
+		dashboard,
+		isLoading,
+		error,
+		reload,
+		markRestaurantDeactivated,
+	} = useAdminDashboard()
 	const figures =
 		dashboard &&
 		findDetailFigures(dashboard, forRestaurant ? restaurantId : undefined)
@@ -128,6 +136,13 @@ export default function DashboardDetail({ forRestaurant = false }) {
 				</>
 			)}
 			<DashboardPeriod days={days} onSelect={selectPeriod} />
+			{forRestaurant && figures && (
+				<RestaurantManagement
+					key={figures.id}
+					restaurant={figures}
+					onDeactivate={() => markRestaurantDeactivated(figures.id)}
+				/>
+			)}
 			<FiguresRequest isLoading={isLoading} error={error}>
 				{() => (
 					<DetailFigures

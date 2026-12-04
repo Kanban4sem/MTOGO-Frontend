@@ -1,5 +1,6 @@
 {
 	"da": {
+		"deactivationReasons": "Begrundelser for deaktivering",
 		"settings": "Indstillinger",
 		"restaurantDetails": "Restaurantoplysninger",
 		"loading": "Henter indstillinger…",
@@ -27,6 +28,7 @@
 		"keepOpen": "Behold restauranten åben"
 	},
 	"en": {
+		"deactivationReasons": "Reasons for deactivation",
 		"settings": "Settings",
 		"restaurantDetails": "Restaurant details",
 		"loading": "Loading settings…",

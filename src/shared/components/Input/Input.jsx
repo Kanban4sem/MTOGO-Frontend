@@ -8,22 +8,29 @@ function Input({
 	className,
 	error,
 	showError = false,
+	multiline = false,
 	...options
 }) {
 	const generatedId = useId()
 	const inputId = id ?? generatedId
 	const errorId = `${inputId}-error`
 	const sizeClass = styles[size] ?? styles.m
+	const Field = multiline ? 'textarea' : 'input'
 
 	return (
 		<div className={styles.field}>
 			<label className={styles.label} htmlFor={inputId}>
 				{label}
 			</label>
-			<input
+			<Field
 				{...options}
 				id={inputId}
-				className={[styles.input, sizeClass, className]
+				className={[
+					styles.input,
+					sizeClass,
+					multiline && styles.multiline,
+					className,
+				]
 					.filter(Boolean)
 					.join(' ')}
 				{...(error && {

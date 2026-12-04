@@ -1,0 +1,90 @@
+.heading,
+.headingActions,
+.metadata {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+}
+
+.heading {
+	justify-content: space-between;
+}
+
+.heading h1,
+.heading h2,
+.message p {
+	min-width: 0;
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.messages,
+.list,
+.listItem,
+.message {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.75rem;
+}
+
+.list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.listItem,
+.message,
+.panel {
+	padding: clamp(0.75rem, 3vw, 1.25rem);
+	border: 1px solid var(--mtogo-border);
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-surface);
+	overflow-wrap: anywhere;
+}
+
+.message {
+	max-inline-size: 90%;
+	justify-self: start;
+}
+
+.ownMessage {
+	justify-self: end;
+	background: var(--mtogo-muted);
+}
+
+.message p {
+	white-space: pre-wrap;
+}
+
+.metadata {
+	color: var(--mtogo-text-secondary);
+}
+
+.listItem {
+	grid-template-columns: minmax(0, 1fr) fit-content(70%);
+	align-items: center;
+	color: var(--mtogo-text-primary);
+	text-decoration: none;
+}
+
+.listMetadata {
+	justify-content: flex-end;
+	text-align: right;
+}
+
+.listItem:is(:hover, :focus-visible) {
+	border-color: var(--mtogo-color);
+	color: var(--mtogo-text-primary);
+}
+
+.listItem:hover strong {
+	text-decoration: underline;
+}
+
+.back {
+	justify-self: start;
+	font-weight: 600;
+	text-decoration: underline;
+}

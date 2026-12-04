@@ -28,6 +28,8 @@ const ROLE_LANDINGS = [
 		'/dashboard/orders',
 	],
 	['Kunde', 'CUSTOMER', '/dashboard/orders', '/'],
+	['Kunde', 'CUSTOMER', '/support/21', '/support/21'],
+	['Leveringsbud', 'DELIVERY_AGENT', '/support', '/support'],
 ]
 
 async function submitLogin() {

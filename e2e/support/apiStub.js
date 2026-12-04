@@ -19,6 +19,7 @@ const PLACED_ORDER = {
 
 // What each guarded area asks for on load, answered with empty data, and what every page asks for.
 const EMPTY_RESPONSES = {
+	'GET /v1/support-conversations': { items: [], page: 1, totalPages: 0 },
 	'GET /v1/features': {},
 	'GET /v1/maintenance': [],
 	'GET /v1/restaurants': [],

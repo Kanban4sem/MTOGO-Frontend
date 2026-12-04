@@ -1,0 +1,89 @@
+.management,
+.panel,
+.form,
+.managers,
+.contact,
+.receipt {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.panel {
+	padding: clamp(1rem, 3vw, 1.5rem);
+	border: 1px solid var(--mtogo-border);
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-surface);
+	overflow-wrap: anywhere;
+}
+
+.panel h2,
+.panel p,
+.receipt ol {
+	margin: 0;
+}
+
+.panel h2 {
+	font-size: 1.125rem;
+}
+
+.managers {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.manager,
+.reason {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: end;
+	gap: 0.5rem 1rem;
+}
+
+.manager + .manager {
+	border-top: 1px solid var(--mtogo-border);
+	padding-top: 0.75rem;
+}
+
+.manager form {
+	grid-column: 1 / -1;
+}
+
+.contact {
+	gap: 0.25rem;
+}
+
+.contact a {
+	justify-self: start;
+	text-decoration: underline;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.5rem;
+}
+
+.panel > button,
+.form > button {
+	justify-self: start;
+}
+
+.receipt li {
+	white-space: pre-wrap;
+}
+
+@media (max-width: 32rem) {
+	.manager,
+	.reason {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.manager > button,
+	.reason > button {
+		justify-self: start;
+	}
+}

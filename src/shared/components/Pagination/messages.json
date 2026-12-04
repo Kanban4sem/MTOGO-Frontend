@@ -1,0 +1,12 @@
+{
+	"da": {
+		"previousPage": "Forrige",
+		"nextPage": "Næste",
+		"pageOf": "Side {pageNumber} af {pageCount}"
+	},
+	"en": {
+		"previousPage": "Previous",
+		"nextPage": "Next",
+		"pageOf": "Page {pageNumber} of {pageCount}"
+	}
+}

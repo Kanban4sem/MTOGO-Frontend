@@ -10,7 +10,7 @@ export function useNavBar() {
 	return {
 		isAuthenticated,
 		isCustomer,
-		customerId: isCustomer ? user.id : null,
+		userId: user?.id,
 		role: user?.role,
 		isLoading,
 		isLoggingOut,

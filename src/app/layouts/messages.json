@@ -20,7 +20,8 @@
 		"settings": "Indstillinger",
 		"menu": "Menu",
 		"staff": "Medarbejdere",
-		"administration": "Administration"
+		"administration": "Administration",
+		"support": "Support"
 	},
 	"en": {
 		"backHome": "Back to the homepage",
@@ -43,6 +44,7 @@
 		"settings": "Settings",
 		"menu": "Menu",
 		"staff": "Staff",
-		"administration": "Administration"
+		"administration": "Administration",
+		"support": "Support"
 	}
 }

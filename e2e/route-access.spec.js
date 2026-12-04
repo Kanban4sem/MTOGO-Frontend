@@ -38,7 +38,7 @@ const AREAS = {
 				.getByText('Leveringsbud', { exact: true }),
 	},
 	"Restaurant's orders": {
-		path: '/restaurant/orders',
+		path: '/restaurant/dashboard',
 		marker: (page) =>
 			page.getByRole('heading', { level: 1, name: 'Ordrer' }),
 	},

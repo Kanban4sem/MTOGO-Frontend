@@ -1,1 +1,4 @@
-export { getAdminDashboard } from '@/api/endpoints/admin.js'
+export {
+	getAdminDashboard,
+	postRestaurantDeactivation,
+} from '@/api/endpoints/admin.js'

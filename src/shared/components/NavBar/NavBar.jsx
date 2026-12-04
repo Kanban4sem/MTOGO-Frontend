@@ -19,7 +19,7 @@ import {
 	LOGIN_PATH,
 	PROFILE_PATH,
 	RESTAURANTS_PATH,
-	RESTAURANT_ORDERS_PATH,
+	RESTAURANT_DASHBOARD_PATH,
 } from '@/shared/data/paths.js'
 import { USER_ROLES } from '@/shared/data/userRoles.js'
 import { useBasket } from '@/shared/hooks/useBasket.js'
@@ -36,7 +36,7 @@ function NavBar() {
 	const {
 		isAuthenticated,
 		isCustomer,
-		customerId,
+		userId,
 		role,
 		isLoading,
 		isLoggingOut,
@@ -53,7 +53,7 @@ function NavBar() {
 		},
 		[USER_ROLES.RESTAURANT]: {
 			label: t('restaurant'),
-			links: [{ label: t('orders'), to: RESTAURANT_ORDERS_PATH }],
+			links: [{ label: t('dashboard'), to: RESTAURANT_DASHBOARD_PATH }],
 		},
 		[USER_ROLES.DELIVERY_AGENT]: {
 			label: t('yourProfile'),
@@ -76,8 +76,9 @@ function NavBar() {
 
 	const notifications = isAuthenticated && !isLoading && (
 		<NotificationDropdown
-			key={customerId ?? 'signed-in'}
-			enabled={customerId !== null}
+			key={`${role}-${userId}`}
+			enabled={isCustomer}
+			restaurantUserId={role === USER_ROLES.RESTAURANT ? userId : null}
 		/>
 	)
 

@@ -11,7 +11,9 @@ import {
 	DELIVERY_AGENT_APPLICATION_PATH,
 	ORDER_CONFIRMATION_ROUTE,
 	PROFILE_PATH,
-	RESTAURANT_ORDERS_PATH,
+	RESTAURANT_DASHBOARD_PATH,
+	SUPPORT_CONVERSATION_ROUTE,
+	SUPPORT_PATH,
 } from '@/shared/data/paths.js'
 import { USER_ROLES } from '@/shared/data/userRoles.js'
 import { useAuth } from '@/shared/hooks/useAuth.js'
@@ -22,7 +24,7 @@ import { getAuthErrorMessage } from '@/shared/utils/authErrors.js'
 const LANDING_BY_ROLE = new Map([
 	[USER_ROLES.ADMIN, ADMIN_PATH],
 	[USER_ROLES.DELIVERY_AGENT, DASHBOARD_PATH],
-	[USER_ROLES.RESTAURANT, RESTAURANT_ORDERS_PATH],
+	[USER_ROLES.RESTAURANT, RESTAURANT_DASHBOARD_PATH],
 ])
 
 const CUSTOMER_RETURN_ROUTES = [
@@ -56,7 +58,9 @@ function getReturnAddress(returnTo, role, roleWasSelected) {
 	const destination = `${pathname}${search}${hash}`
 	if (
 		!roleWasSelected ||
-		matchPath(DELIVERY_AGENT_APPLICATION_PATH, pathname)
+		matchPath(DELIVERY_AGENT_APPLICATION_PATH, pathname) ||
+		matchPath(SUPPORT_PATH, pathname) ||
+		matchPath(SUPPORT_CONVERSATION_ROUTE, pathname)
 	) {
 		return destination
 	}

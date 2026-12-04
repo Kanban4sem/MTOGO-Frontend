@@ -12,7 +12,8 @@
 		"feedback": "Feedback",
 		"oneUnreadNotification": "Notifikationer, {unreadCount} ulæst",
 		"unreadNotifications": "Notifikationer, {unreadCount} ulæste",
-		"notificationOrderStatus": "Ordre #{orderId} · {statusName}"
+		"notificationOrderStatus": "Ordre #{orderId} · {statusName}",
+		"supportReply": "Besked fra MTOGO Support · {subject}"
 	},
 	"en": {
 		"notificationsFailed": "Notifications could not be loaded.",
@@ -27,6 +28,7 @@
 		"feedback": "Feedback",
 		"oneUnreadNotification": "Notifications, {unreadCount} unread",
 		"unreadNotifications": "Notifications, {unreadCount} unread",
-		"notificationOrderStatus": "Order #{orderId} · {statusName}"
+		"notificationOrderStatus": "Order #{orderId} · {statusName}",
+		"supportReply": "Message from MTOGO Support · {subject}"
 	}
 }

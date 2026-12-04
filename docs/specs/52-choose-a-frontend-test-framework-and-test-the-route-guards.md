@@ -1,6 +1,6 @@
 # Choose a frontend test framework and test the route guards
 
-**Version:** 1.0 · **Date:** 2026-12-01 · **Issue:** #52 · **Feature flag:** None. The issue changes how the frontend is tested and analysed, not what users see
+**Version:** 1.1 · **Date:** 2026-12-04 · **Issue:** #52, amended by #67 · **Feature flag:** None. The issue changes how the frontend is tested and analysed, not what users see
 
 ## Acceptance criteria
 
@@ -18,7 +18,7 @@ Copied from #52. The issue is the source: change the issue first, then this copy
 
 ## Behaviour
 
-The guarded areas are the admin pages (`/admin`), the delivery agent's dashboard (`/dashboard`), the restaurant's orders (`/restaurant/orders`) and profile (`/restaurant/profile`), the customer's orders (`/profile/orders`) and settings (`/profile/settings`), the order confirmation (`/orders/:orderId`), the profile (`/profile`, any role) and the checkout (`/checkout`, any role). Each has its own `ProtectedRoute`; the admin and dashboard sub-routes share their layout's. Behaviours 1–8 describe what the tests pin down; the app's behaviour itself does not change.
+The guarded areas are the admin pages (`/admin`), the delivery agent's dashboard (`/dashboard`), the restaurant's orders (`/restaurant/dashboard`) and profile (`/restaurant/profile`), the customer's orders (`/profile/orders`) and settings (`/profile/settings`), the order confirmation (`/orders/:orderId`), the profile (`/profile`, any role) and the checkout (`/checkout`, any role). Each has its own `ProtectedRoute`; the admin and dashboard sub-routes share their layout's. Behaviours 1–8 describe what the tests pin down.
 
 1. While a saved session is being restored, a guarded page shows "Vi tjekker dit login…" and neither the page nor a redirect.
 2. A visitor who isn't logged in and opens a guarded page is sent to login. After logging in, they return to the same address, query included.
@@ -73,17 +73,17 @@ The test cases are tables in the test file named after the rule set, as in spec 
 - **`client-error-message`** (`test/client-error-message.test.js`), Vitest on `client()`. EP over the status classes and a decision table over `errorId`, with BVA at the 4xx/5xx edge (499, 500) and the top (599). Rows: 400, 403, 404, 409, 422, 418, 499, 500 with and without `errorId`, 599 with and without `errorId`, a 4xx with an `errorId`, and a network failure. Each row checks the exact Danish message, that it doesn't contain the `detail`, and that `status` and `data` are on the error.
 - **`route-access`** (`e2e/route-access.spec.js`), Playwright in Chromium and Firefox on the real routes, decision table with one test per row:
 
-  | Area                 | Path                  | Logged out, then logs in as | Wrong role     | Right role      | Session expires |
-  | -------------------- | --------------------- | --------------------------- | -------------- | --------------- | --------------- |
-  | Admin pages          | `/admin?days=30`      | ADMIN, back to `?days=30`   | CUSTOMER       | ADMIN           | -               |
-  | Delivery agent       | `/dashboard`          | DELIVERY_AGENT              | RESTAURANT     | DELIVERY_AGENT  | -               |
-  | Restaurant's orders  | `/restaurant/orders`  | RESTAURANT                  | ADMIN          | RESTAURANT      | -               |
-  | Restaurant's profile | `/restaurant/profile` | RESTAURANT                  | CUSTOMER       | RESTAURANT      | -               |
-  | Customer's orders    | `/profile/orders`     | CUSTOMER                    | DELIVERY_AGENT | CUSTOMER        | CUSTOMER        |
-  | Customer's settings  | `/profile/settings`   | CUSTOMER                    | RESTAURANT     | CUSTOMER        | -               |
-  | Order confirmation   | `/orders/7`           | CUSTOMER                    | ADMIN          | CUSTOMER        | -               |
-  | Profile              | `/profile`            | CUSTOMER                    | -              | CUSTOMER, ADMIN | -               |
-  | Checkout             | `/checkout`           | CUSTOMER                    | -              | CUSTOMER        | -               |
+  | Area                 | Path                    | Logged out, then logs in as | Wrong role     | Right role      | Session expires |
+  | -------------------- | ----------------------- | --------------------------- | -------------- | --------------- | --------------- |
+  | Admin pages          | `/admin?days=30`        | ADMIN, back to `?days=30`   | CUSTOMER       | ADMIN           | -               |
+  | Delivery agent       | `/dashboard`            | DELIVERY_AGENT              | RESTAURANT     | DELIVERY_AGENT  | -               |
+  | Restaurant's orders  | `/restaurant/dashboard` | RESTAURANT                  | ADMIN          | RESTAURANT      | -               |
+  | Restaurant's profile | `/restaurant/profile`   | RESTAURANT                  | CUSTOMER       | RESTAURANT      | -               |
+  | Customer's orders    | `/profile/orders`       | CUSTOMER                    | DELIVERY_AGENT | CUSTOMER        | CUSTOMER        |
+  | Customer's settings  | `/profile/settings`     | CUSTOMER                    | RESTAURANT     | CUSTOMER        | -               |
+  | Order confirmation   | `/orders/7`             | CUSTOMER                    | ADMIN          | CUSTOMER        | -               |
+  | Profile              | `/profile`              | CUSTOMER                    | -              | CUSTOMER, ADMIN | -               |
+  | Checkout             | `/checkout`             | CUSTOMER                    | -              | CUSTOMER        | -               |
 
   Logged out: the URL becomes `/login`, and a stubbed login returns to the original address. Wrong role: the URL stays, the denied text shows, the navigation bar of the normal site layout is visible, and the area's own heading or sidebar label is not. Right role: the URL stays and the area's own heading or sidebar label shows, without the denied text. Session expires: the page's own request gets a 401, and the real login page says the session expired (behaviour 3).
 
@@ -142,8 +142,14 @@ Steps an agent cannot do. Do 1–4 before `gh tt deliver`, since the first analy
 - **Ready flow 1:** the quality gate failed the first delivery on two conditions. Coverage was 0% on new code, because SonarQube Cloud's analysis scope ignores `sonar.sources` and `sonar.tests` (the scanner warned that they "have no effect"). It counted `e2e/` and `playwright.config.js` as source code, while it found `test/` by its name. `sonar-project.properties` now drops both properties and sets `sonar.coverage.exclusions` for `e2e/**` and `*.config.js`. The security rating was C: both workflows now pin the scan action to a full commit SHA, and the `main` analysis runs `npm ci --ignore-scripts`, with which `npm test` still passes.
 - **Follow-up:** Kanban4sem/MTOGO-Backend#109 copies the wording of `mtogo-quick`, `mtogo-grill` and `SPEC-FORMAT.md`.
 
+### Spec 1.1 - 2026-12-04 - #67
+
+- **Built** — The restaurant orders view is served at `/restaurant/dashboard`. The existing orders address redirects within the same route guard.
+- **Tests** — The restaurant orders rows in `route-access` use the dashboard address.
+
 ## Changelog
 
-| Version | Date       | Change        | Issue |
-| ------- | ---------- | ------------- | ----- |
-| 1.0     | 2026-12-01 | First version | #52   |
+| Version | Date       | Change                                       | Issue |
+| ------- | ---------- | -------------------------------------------- | ----- |
+| 1.0     | 2026-12-01 | First version                                | #52   |
+| 1.1     | 2026-12-04 | Update the guarded restaurant orders address | #67   |

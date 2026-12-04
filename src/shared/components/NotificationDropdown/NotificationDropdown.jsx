@@ -17,6 +17,7 @@ import { ORDER_STATUS } from '@/shared/data/orderStatus.js'
 import {
 	getApplicationNotificationPath,
 	getCustomerOrderFeedbackPath,
+	getSupportConversationPath,
 } from '@/shared/data/paths.js'
 import {
 	markOrderNotificationAsRead,
@@ -26,8 +27,12 @@ import {
 	markApplicationNotificationAsRead,
 	readApplicationNotifications,
 } from '@/shared/services/applicationNotificationService.js'
+import { createSupportNotificationFeed } from '@/shared/services/supportNotificationService.js'
 
-export default function NotificationDropdown({ enabled }) {
+export default function NotificationDropdown({
+	enabled,
+	restaurantUserId = null,
+}) {
 	const { language } = useLanguage()
 	const t = useTranslations(messages)
 	const [isOpen, setIsOpen] = useState(false)
@@ -43,6 +48,16 @@ export default function NotificationDropdown({ enabled }) {
 		readApplicationNotifications,
 		markApplicationNotificationAsRead,
 	)
+	const supportFeed = useMemo(
+		() => createSupportNotificationFeed(restaurantUserId),
+		[restaurantUserId],
+	)
+	const support = useNotificationFeed(
+		restaurantUserId !== null,
+		isOpen,
+		supportFeed.readNotifications,
+		supportFeed.markRead,
+	)
 	const notifications = useMemo(
 		() =>
 			[
@@ -54,15 +69,26 @@ export default function NotificationDropdown({ enabled }) {
 					...notification,
 					kind: 'application',
 				})),
+				...support.notifications.map((notification) => ({
+					...notification,
+					kind: 'support',
+				})),
 			].sort(
 				(first, second) =>
 					Date.parse(second.changedAt) - Date.parse(first.changedAt),
 			),
-		[orders.notifications, applications.notifications],
+		[
+			orders.notifications,
+			applications.notifications,
+			support.notifications,
+		],
 	)
-	const isLoading = orders.isLoading || applications.isLoading
-	const loadError = orders.loadError ?? applications.loadError
-	const readError = orders.readError ?? applications.readError
+	const isLoading =
+		orders.isLoading || applications.isLoading || support.isLoading
+	const loadError =
+		orders.loadError ?? applications.loadError ?? support.loadError
+	const readError =
+		orders.readError ?? applications.readError ?? support.readError
 	const unreadCount = notifications.filter(({ read }) => !read).length
 	const borderRef = useUnreadNotificationBorder(notifications, isOpen)
 	useNotificationMessage(isOpen && loadError, (language) =>
@@ -134,45 +160,78 @@ export default function NotificationDropdown({ enabled }) {
 			{!isLoading && !loadError && notifications.length === 0 && (
 				<li className={styles.empty}>{t('noNotifications')}</li>
 			)}
-			{notifications.map(({ id, kind, orderId, status, statusName }) =>
-				kind === 'application' ? (
-					<li className={styles.notification} key={`${kind}-${id}`}>
-						<span>
-							{t(
-								status === 'APPROVED'
-									? 'applicationApproved'
-									: 'applicationRejected',
-							)}
-						</span>
-						<Link
-							className={styles.feedback}
-							to={getApplicationNotificationPath(id)}
+			{notifications.map(
+				({
+					id,
+					kind,
+					orderId,
+					status,
+					statusName,
+					conversationId,
+					subject,
+				}) => {
+					if (kind === 'support')
+						return (
+							<li
+								className={styles.notification}
+								key={`${kind}-${id}`}
+							>
+								<Link
+									to={getSupportConversationPath(
+										conversationId,
+									)}
+								>
+									{t('supportReply', { subject })}
+								</Link>
+							</li>
+						)
+					return kind === 'application' ? (
+						<li
+							className={styles.notification}
+							key={`${kind}-${id}`}
 						>
-							{t('readMore')}
-						</Link>
-					</li>
-				) : (
-					<li className={styles.notification} key={`${kind}-${id}`}>
-						<span>
-							{t('notificationOrderStatus', {
-								orderId,
-								statusName: getOrderStatusName(
-									{ status, statusName },
-									language,
-								),
-							})}
-						</span>
-						{status === ORDER_STATUS.DELIVERED && (
+							<span>
+								{t(
+									status === 'APPROVED'
+										? 'applicationApproved'
+										: 'applicationRejected',
+								)}
+							</span>
 							<Link
 								className={styles.feedback}
-								to={getCustomerOrderFeedbackPath(orderId)}
-								aria-label={t('feedbackForOrder', { orderId })}
+								to={getApplicationNotificationPath(id)}
 							>
-								{t('feedback')}
+								{t('readMore')}
 							</Link>
-						)}
-					</li>
-				),
+						</li>
+					) : (
+						<li
+							className={styles.notification}
+							key={`${kind}-${id}`}
+						>
+							<span>
+								{t('notificationOrderStatus', {
+									orderId,
+									statusName: getOrderStatusName(
+										{ status, statusName },
+										language,
+									),
+								})}
+							</span>
+							{status === ORDER_STATUS.DELIVERED && (
+								<Link
+									className={styles.feedback}
+									to={getCustomerOrderFeedbackPath(orderId)}
+									aria-label={t('feedbackForOrder', {
+										orderId,
+									})}
+								>
+									{t('feedback')}
+								</Link>
+							)}
+						</li>
+					)
+				},
 			)}
 		</Dropdown>
 	)

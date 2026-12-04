@@ -6,21 +6,30 @@ import ProtectedRoute from '@/app/routes/ProtectedRoute.jsx'
 import HomeLayout from '@/app/layouts/HomeLayout.jsx'
 import {
 	RESTAURANT_MENU_MANAGEMENT_PATH,
-	RESTAURANT_ORDERS_PATH,
+	RESTAURANT_DASHBOARD_PATH,
 	RESTAURANT_PROFILE_PATH,
+	SUPPORT_CONVERSATION_ROUTE,
+	SUPPORT_PATH,
 } from '@/shared/data/paths.js'
 import { USER_ROLES } from '@/shared/data/userRoles.js'
 
 export default function RestaurantLayout() {
 	const t = useTranslations(messages)
 	const links = [
-		{ label: t('orders'), to: RESTAURANT_ORDERS_PATH },
+		{ label: t('orders'), to: RESTAURANT_DASHBOARD_PATH },
 		{ label: t('menu'), to: RESTAURANT_MENU_MANAGEMENT_PATH },
 		{ label: t('settings'), to: RESTAURANT_PROFILE_PATH },
 	]
 	const administration = {
 		label: t('administration'),
-		links: [{ label: t('staff') }],
+		links: [
+			{ label: t('staff') },
+			{
+				label: t('support'),
+				to: SUPPORT_PATH,
+				currentOn: [SUPPORT_CONVERSATION_ROUTE],
+			},
+		],
 	}
 	return (
 		<ProtectedRoute

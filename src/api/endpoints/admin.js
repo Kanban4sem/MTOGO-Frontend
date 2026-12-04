@@ -7,6 +7,13 @@ export function getAdminDashboard(days, signal) {
 	})
 }
 
+export function postRestaurantDeactivation(restaurantId, reasons, signal) {
+	return client(
+		`/admin/restaurants/${encodeURIComponent(restaurantId)}/deactivations`,
+		{ method: 'POST', body: JSON.stringify({ reasons }), signal },
+	)
+}
+
 export function getAdminOrders({ page, restaurantId, status }, signal) {
 	const query = new URLSearchParams({ page })
 	if (restaurantId) query.set('restaurantId', restaurantId)

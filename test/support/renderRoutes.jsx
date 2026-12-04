@@ -12,6 +12,8 @@ import { userWithRole } from './users.js'
 
 export function stubRouteRequests(responses = {}, signedInRole) {
 	const requests = {
+		'GET /v1/support-conversations': () =>
+			Response.json({ items: [], page: 1, totalPages: 0 }),
 		'GET /v1/maintenance': () => Response.json([]),
 		'GET /v1/customer/orders/notifications': () => Response.json([]),
 		'GET /v1/customer/delivery-agent-applications/notifications': () =>

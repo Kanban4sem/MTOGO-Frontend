@@ -1,10 +1,10 @@
 # Add a management dashboard
 
-**Version:** 3.0 · **Date:** 2026-12-04 · **Issue:** #16, amended by #74 and #75 · **Feature flag:** None. Kanban4sem/MTOGO-Backend#44 removed the ordering flag, and the views are complete when delivered. #74 and #75 also ship without a flag
+**Version:** 4.0 · **Date:** 2026-12-04 · **Issue:** #16, amended by #74, #75 and #67 · **Feature flag:** None. Kanban4sem/MTOGO-Backend#44 removed the ordering flag, and the views are complete when delivered. #74, #75 and #67 also ship without a flag
 
 ## Acceptance criteria
 
-Copied from #16, #74 and #75. The issues are the source: change the issue first, then this copy.
+Copied from #16, #74, #75 and #67. The issues are the source: change the issue first, then this copy.
 
 ### From #16
 
@@ -34,6 +34,15 @@ The first criterion from #74 replaced the criterion that the dashboard shows eve
 - [ ] All text is at least the site's body size and readable without zooming
 - [ ] Every figure on the dashboard, in its detail views and in each restaurant view, and every field on the commission scales page, can be read and used on a phone
 - [ ] The admin sidebar doesn't take the width from the content on a phone
+
+### From #67
+
+- [ ] Only admins can deactivate any restaurant, and a deactivation needs at least one reason
+- [ ] A deactivation records the admin, the time and the reasons
+- [ ] The restaurant manager can see the reasons for their restaurant's deactivation
+- [ ] The restaurant view from #74 shows the email and phone of the restaurant's managers
+- [ ] A restaurant deactivated by an admin can't be reactivated by its restaurant manager
+- [ ] The admin deactivates a restaurant from its restaurant view
 
 ## Behaviour
 
@@ -109,6 +118,17 @@ Behaviours 1–51 come from #16, and #74 changed behaviour 8. Behaviours 52–67
 65. When the figures can't be loaded, a detail page shows the shared error state, with the error reference on a 5xx.
 66. On a narrow screen a detail page fits the screen, without the page scrolling sideways.
 67. Every text on the detail pages is in the user's language.
+68. The restaurant view shows the activation state, and each manager's email and phone number when available.
+69. An admin can deactivate an active or self-deactivated restaurant with one to ten non-blank reasons, each up to 1000 characters. The reasons keep their order and the form trims surrounding whitespace.
+70. The successful action shows the recorded admin, time and reasons, and the restaurant view updates its status and order acceptance. A deactivation by another admin also updates the status when the server reports a conflict.
+71. A restaurant manager reads the reasons for an admin deactivation in the restaurant's settings. The activation action is unavailable while the restaurant has that status.
+72. An admin can start a support conversation by choosing a restaurant and manager from Support, or by selecting a manager in the restaurant view. The subject and first message are required. The form opens the new conversation after sending.
+73. Admins have a Support link in the dashboard navigation. Restaurant managers find Support under Administration and see their own conversations at `/support`. A conversation at `/support/:id` opens directly for a signed-in account with access. The backend checks that access and allows the conversation owner and admins.
+74. A conversation shows the latest page of messages initially and lets users browse earlier pages. The owner and admins can reply while it is open. An admin can close it, and both sides can still read its message history.
+75. Restaurant managers can start a support conversation from the support list with a subject and first message. The new conversation opens when the message is sent.
+76. A restaurant manager's default login destination and the Dashboard link in the public account menu both open `/restaurant/dashboard`. It shows the orders view. Existing links to `/restaurant/orders` redirect there with their query and fragment.
+77. In a support thread, the other participant appears as MTOGO Support or the restaurant's name when the admin can look it up.
+78. The restaurant manager's notification bell on the public site links to recent conversations whose latest message came from MTOGO Support. Read status is saved per account in the browser.
 
 ## Implementation decisions
 
@@ -144,6 +164,11 @@ Behaviours 1–51 come from #16, and #74 changed behaviour 8. Behaviours 52–67
 - **Glossary:** _Restaurant view_ is added, with a row for 1.3, and the code names the page after it. Kanban4sem/MTOGO-Backend#108 copies the term to the backend.
 - **API:** no change.
 - **ADRs:** none.
+
+### Restaurant deactivation and support (#67)
+
+- The restaurant view reads the activation and manager contacts from the dashboard. The deactivation action uses `POST /v1/admin/restaurants/{restaurantId}/deactivations`. Its receipt uses the response from that action, and the restaurant's settings read deactivation reasons from `GET /v1/restaurant/profile`.
+- The admin's Support form gets restaurant contacts from the dashboard with a one-day period. Both admin entry points use the manager-specific opening endpoint. A restaurant manager opens a conversation through `POST /v1/support-conversations`. The support list, thread, messages and closure use the support endpoints in [backend #97](https://github.com/Kanban4sem/MTOGO-Backend/issues/97). They follow the API's one-based pagination and access rules. Users can refresh a conversation to see new activity.
 
 ## Testing decisions
 
@@ -200,19 +225,24 @@ There is no frontend test framework yet (#52), but `npm test` runs `node:test` o
   - a detail page fits a phone-width screen
   - a logged-out visitor who opens a restaurant view returns to it, period included, after logging in
 
+### Tests for restaurant deactivation and support (#67)
+
+- Component tests cover eligible and ineligible activation states, validation, the audit receipt, manager contacts, conflicts, server errors and manager-side reasons.
+- Component tests cover the contact request, reply, latest page and older messages, signed-out and inaccessible visits, and closed conversation history.
+- Playwright covers the admin and manager support navigation at 375 px in Chromium and Firefox, including starting a conversation directly from Support in both roles, a direct reload and closing it as an admin. It checks the restaurant login destination and the Dashboard link in the public account menu.
+
 ## Out of scope
 
 - Orders per channel on the dashboard (#61).
 - MTOGO's revenue on the dashboard (#62).
 - Browsing orders as an admin (#63).
-- Deactivating restaurants and contacting their managers (#67).
 - Restaurant managers seeing the commission and service fee on their orders (#71).
 - The delivery agent dashboard's divider between shared and personal views (#72).
 - Live updates, all-time figures and calendar-day periods.
 - A history of scale changes.
 - An admin endpoint that lists every restaurant.
 - An admin endpoint for one restaurant's figures. A detail page picks its figures from the whole dashboard (#74).
-- Orders per channel (#61), a restaurant's orders (#63), and its managers and deactivation (#67) in the restaurant view.
+- Orders per channel (#61) and a restaurant's orders (#63) in the restaurant view.
 
 ## Further notes
 
@@ -279,6 +309,13 @@ Issue #74 groups a detail page's figures into sections that follow an order's li
 - **Built:** The admin, restaurant and delivery agent dashboards and the public site share a full-screen navigation dialog at widths below 48 rem. The close button occupies the hamburger's position, with the language selector beside it and the account name on the left in dashboards. The dashboard links form one column, with logout in a separate area underneath. Dashboard sub-navigation options scroll horizontally when they exceed the available width. The public account dropdown expands within the menu. The admin dashboard shows a card for every restaurant at phone width and keeps the selected period in each details link. Figure text wraps, and commission bracket fields stack.
 - **Tests:** Component tests cover the four menus, the public account dropdown and restaurant card links and figures. Playwright checks all admin pages at 375 px, tests a commission field edit, and checks menu dismissal and control placement.
 
+### Spec 4.0 - 2026-12-04 - #67
+
+- **Built** — Restaurant activation and manager contacts in the admin restaurant view, deactivation reasons in the manager's settings, and support conversations with replies and admin closure. Support is in both dashboards' navigation. Admins can choose a restaurant and manager there, and restaurant managers can open conversations with MTOGO. The restaurant login and account menu lead to `/restaurant/dashboard`.
+- **Deviations** — Participants refresh the conversation to see new activity.
+- **Tests** — The `admin-restaurant-deactivation`, `restaurant-management` and `support-conversation` component tests, plus the `restaurant-support` and `login-landing` Playwright tests.
+- **Follow-up** — None.
+
 ## Changelog
 
 | Version | Date       | Change                                                                            | Issue |
@@ -286,3 +323,4 @@ Issue #74 groups a detail page's figures into sections that follow an order's li
 | 1.0     | 2026-11-30 | First version                                                                     | #16   |
 | 2.0     | 2026-12-01 | The dashboard is slimmed, with a restaurant view and the details for all of MTOGO | #74   |
 | 3.0     | 2026-12-04 | Admin pages and shared navigation work at phone width                             | #75   |
+| 4.0     | 2026-12-04 | Restaurant deactivation, manager contacts and their support conversations         | #67   |

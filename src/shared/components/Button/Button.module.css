@@ -42,7 +42,8 @@
 	background: var(--mtogo-active);
 }
 
-.secondary {
+.secondary,
+.danger {
 	border-color: var(--mtogo-border);
 	background: transparent;
 	color: var(--mtogo-text-primary);
@@ -54,15 +55,14 @@
 	background: var(--mtogo-muted);
 }
 
-.danger {
+.danger:is(:hover, :focus-visible, :active):not(:disabled) {
 	border-color: var(--mtogo-error-text);
 	background: var(--mtogo-error-text);
+	color: var(--mtogo-surface);
 }
 
-.danger:hover:not(:disabled),
-.danger:active:not(:disabled) {
-	border-color: color-mix(in srgb, var(--mtogo-error-text), black 20%);
-	background: color-mix(in srgb, var(--mtogo-error-text), black 20%);
+.danger:focus-visible:not(:disabled) {
+	outline-color: var(--mtogo-error-text);
 }
 
 .button:disabled {

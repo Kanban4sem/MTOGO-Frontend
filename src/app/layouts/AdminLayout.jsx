@@ -11,6 +11,8 @@ import {
 	ADMIN_PATH,
 	ADMIN_REQUESTS_PATH,
 	ADMIN_RESTAURANT_VIEW_ROUTE,
+	SUPPORT_CONVERSATION_ROUTE,
+	SUPPORT_PATH,
 } from '@/shared/data/paths.js'
 import { USER_ROLES } from '@/shared/data/userRoles.js'
 
@@ -24,6 +26,11 @@ export default function AdminLayout() {
 		},
 		{ label: t('orders'), to: ADMIN_ORDERS_PATH },
 		{ label: t('commissionScales'), to: ADMIN_COMMISSION_SCALES_PATH },
+		{
+			label: t('support'),
+			to: SUPPORT_PATH,
+			currentOn: [SUPPORT_CONVERSATION_ROUTE],
+		},
 	]
 	const requestsSection = {
 		label: t('accessManagement'),
