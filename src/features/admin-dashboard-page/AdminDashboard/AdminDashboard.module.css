@@ -81,3 +81,46 @@
 	outline: 2px solid var(--mtogo-active);
 	outline-offset: -2px;
 }
+
+.restaurantCards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+	gap: 0.75rem;
+}
+
+.restaurantCard {
+	min-width: 0;
+	padding: 1rem;
+	border: 1px solid var(--mtogo-border);
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-surface);
+	overflow-wrap: anywhere;
+}
+
+.restaurantCard h3 {
+	margin: 0 0 0.75rem;
+	font-size: 1.125rem;
+}
+
+.restaurantCard dl,
+.restaurantCard dd {
+	margin: 0;
+}
+
+.restaurantCard dl > div {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) fit-content(55%);
+	align-items: baseline;
+	gap: 0.5rem;
+	padding-block: 0.5rem;
+	border-top: 1px solid var(--mtogo-border);
+}
+
+.restaurantCard dt {
+	color: var(--mtogo-text-secondary);
+}
+
+.restaurantCard dd {
+	font-weight: 600;
+	text-align: end;
+}

@@ -1,10 +1,10 @@
 # Add a management dashboard
 
-**Version:** 2.0 · **Date:** 2026-12-01 · **Issue:** #16, amended by #74 · **Feature flag:** None. Kanban4sem/MTOGO-Backend#44 removed the ordering flag, and the views are complete when delivered. #74 needs none either, because the API doesn't change
+**Version:** 3.0 · **Date:** 2026-12-04 · **Issue:** #16, amended by #74 and #75 · **Feature flag:** None. Kanban4sem/MTOGO-Backend#44 removed the ordering flag, and the views are complete when delivered. #74 and #75 also ship without a flag
 
 ## Acceptance criteria
 
-Copied from #16 and #74. The issues are the source: change the issue first, then this copy.
+Copied from #16, #74 and #75. The issues are the source: change the issue first, then this copy.
 
 ### From #16
 
@@ -28,6 +28,13 @@ The first criterion from #74 replaced the criterion that the dashboard shows eve
 - [ ] The admin can change the period on a detail page and go back to the dashboard with the same period
 - [ ] A restaurant with no orders shows zeros and "–", and an unknown restaurant shows that it wasn't found
 
+### From #75
+
+- [ ] At 375 px wide, no admin page scrolls sideways
+- [ ] All text is at least the site's body size and readable without zooming
+- [ ] Every figure on the dashboard, in its detail views and in each restaurant view, and every field on the commission scales page, can be read and used on a phone
+- [ ] The admin sidebar doesn't take the width from the content on a phone
+
 ## Behaviour
 
 Behaviours 1–51 come from #16, and #74 changed behaviour 8. Behaviours 52–67 come from #74. A detail page is a restaurant view or the details for all of MTOGO.
@@ -47,7 +54,7 @@ Behaviours 1–51 come from #16, and #74 changed behaviour 8. Behaviours 52–67
 13. Without a period in the address, or with any value other than the six, the dashboard shows week (7).
 14. Changing the period fetches the figures for that period.
 15. The admin can refresh the figures. The dashboard doesn't update by itself.
-16. On a narrow screen the restaurant table scrolls sideways, and the page doesn't.
+16. At viewport widths below 48 rem, the sidebar becomes a header with a full-screen menu, figures fit the content column, restaurants appear as linked cards and commission bracket fields stack. Each card shows the same figures and order acceptance status as a table row.
 17. When the figures can't be loaded, the dashboard shows the shared error state, with the error reference on a 5xx.
 18. The admin sees every sales tier, sorted by minimum sales, each with its minimum sales, service fee and commission brackets.
 19. The first tier is labelled as the default scale. Its minimum sales is fixed at 0.00 DKK and can't be edited, and it can't be removed.
@@ -83,7 +90,7 @@ Behaviours 1–51 come from #16, and #74 changed behaviour 8. Behaviours 52–67
 49. Removing a tier or a bracket from the form first asks in a pop-up. No keeps it. The removal reaches the backend only when the form is saved, which asks again.
 50. A save with a broken rule opens a pop-up that lists every broken rule with the field it belongs to, such as "Sales tier 2 › Bracket 3 › Commission rate (%)", and says nothing was saved. The messages also stay at the fields.
 51. Every pop-up is in the user's language.
-52. Each restaurant's name in the dashboard's table is a link to its restaurant view, with the dashboard's period.
+52. Each restaurant has a link to its restaurant view in the table or mobile card, with the dashboard's period.
 53. Below the figures for all of MTOGO, a "Show details" link opens the details for all of MTOGO, with the dashboard's period.
 54. A restaurant view has its own address, `/admin/restaurants/<id>?days=<period>`, and the details for all of MTOGO are at `/admin/mtogo?days=<period>`. A reload or a shared link shows the same page and period, and behaviours 2, 3 and 13 apply to both addresses.
 55. A detail page is headed with the restaurant's name or "All of MTOGO". A restaurant view shows whether the restaurant accepts orders, also when it doesn't.
@@ -157,7 +164,7 @@ There is no frontend test framework yet (#52), but `npm test` runs `node:test` o
   - a `null` average time shows "–"
   - a restaurant that doesn't accept orders is listed and marked
   - a restaurant with no orders shows zeros and "–"
-  - the table scrolls sideways at phone width
+  - at 375 px the dashboard uses restaurant cards and the admin pages fit without sideways scrolling
   - a failed load shows the shared error state
   - a valid tier list is saved and is still there after a reload
   - each comparison rule and each field rule shows its message at the right field, and a 6th tier and an 11th bracket can't be added
@@ -267,9 +274,15 @@ Issue #74 groups a detail page's figures into sections that follow an order's li
 - **Tests:** the rule sets `admin-detail-path` and `find-detail-figures` in files named after them, and the localization test covers the new messages. `npm run lint`, `npm test` and `npm run build` pass. The developer ran the manual checks against the running API in [Tests for the detail pages](#tests-for-the-detail-pages-74) after review round 1, and they all passed.
 - **Follow-up:** None.
 
+### Spec 3.0 - 2026-12-04 - #75
+
+- **Built:** The admin, restaurant and delivery agent dashboards and the public site share a full-screen navigation dialog at widths below 48 rem. The close button occupies the hamburger's position, with the language selector beside it and the account name on the left in dashboards. The dashboard links form one column, with logout in a separate area underneath. Dashboard sub-navigation options scroll horizontally when they exceed the available width. The public account dropdown expands within the menu. The admin dashboard shows a card for every restaurant at phone width and keeps the selected period in each details link. Figure text wraps, and commission bracket fields stack.
+- **Tests:** Component tests cover the four menus, the public account dropdown and restaurant card links and figures. Playwright checks all admin pages at 375 px, tests a commission field edit, and checks menu dismissal and control placement.
+
 ## Changelog
 
 | Version | Date       | Change                                                                            | Issue |
 | ------- | ---------- | --------------------------------------------------------------------------------- | ----- |
 | 1.0     | 2026-11-30 | First version                                                                     | #16   |
 | 2.0     | 2026-12-01 | The dashboard is slimmed, with a restaurant view and the details for all of MTOGO | #74   |
+| 3.0     | 2026-12-04 | Admin pages and shared navigation work at phone width                             | #75   |

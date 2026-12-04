@@ -1,5 +1,5 @@
 import { fireEvent, screen, within } from '@testing-library/react'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import AdminLayout from '@/app/layouts/AdminLayout.jsx'
 import DeliveryAgentLayout from '@/app/layouts/DeliveryAgentLayout.jsx'
 import HomeLayout from '@/app/layouts/HomeLayout.jsx'
@@ -230,3 +230,44 @@ test('dashboard-navigation: unknown pages show the shared sad face and a home li
 	expect(screen.getByText(':(')).toBeInTheDocument()
 	expect(screen.getByRole('link')).toHaveAttribute('href', '/')
 })
+
+for (const [id, name, status] of [
+	[1, 'Test Pizza', 'JA'],
+	[2, 'Test Burger', 'NEJ'],
+]) {
+	test(`dashboard-navigation: the mobile card for ${name} shows figures and links to its details`, async () => {
+		vi.stubGlobal('matchMedia', () => ({
+			matches: true,
+			addEventListener() {},
+			removeEventListener() {},
+		}))
+		stubRouteRequests(
+			{
+				'GET /v1/admin/dashboard': () =>
+					dashboardResponse(
+						RESTAURANTS.map((restaurant) => ({
+							...restaurant,
+							openOrders: 42,
+						})),
+					),
+			},
+			'ADMIN',
+		)
+		renderRoutes([ADMIN], '/admin?days=30')
+
+		const card = await screen.findByRole('article', { name })
+		expect(screen.queryByRole('table')).toBeNull()
+		expect(within(card).getByText('Åbne ordrer')).toBeVisible()
+		expect(within(card).getByText('42')).toBeVisible()
+		expect(within(card).getByText(status)).toBeVisible()
+		const details = within(card).getByRole('link', { name })
+		expect(details).toHaveAttribute(
+			'href',
+			`/admin/restaurants/${id}?days=30`,
+		)
+		fireEvent.click(details)
+		expect(
+			await screen.findByRole('heading', { name, level: 1 }),
+		).toBeVisible()
+	})
+}

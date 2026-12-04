@@ -57,8 +57,34 @@
 	background: var(--mtogo-badge-color);
 }
 
-@media (max-width: 42rem) {
-	.links {
-		flex-direction: row;
+:global(.dashboardMobileNavigation) .links :is(a, span) {
+	justify-content: center;
+}
+
+:global(.dashboardMobileNavigation) .links a {
+	border: 1px solid var(--mtogo-border);
+	background: var(--mtogo-surface);
+}
+
+:global(.dashboardMobileNavigation) .links a:hover {
+	background: var(--mtogo-muted);
+}
+
+:global(.dashboardMobileNavigation) .links a[aria-current="page"] {
+	border-color: var(--mtogo-active);
+}
+
+@media (width < 48rem) {
+	.options {
+		min-width: 0;
+		max-width: 100%;
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+	}
+
+	.options button {
+		flex: 0 0 auto;
+		white-space: nowrap;
 	}
 }

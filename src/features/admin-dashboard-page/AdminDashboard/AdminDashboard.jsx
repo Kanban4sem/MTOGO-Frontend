@@ -1,3 +1,5 @@
+import { useId } from 'react'
+import { useMobileViewport } from '@/shared/hooks/useMobileViewport.js'
 import { Link } from 'react-router-dom'
 import messages from '@/features/admin-dashboard-page/messages.json'
 import { useLanguage } from '@/shared/i18n/useLanguage.js'
@@ -36,7 +38,45 @@ function TotalFigures({ figures, days }) {
 	)
 }
 
+function RestaurantCard({ restaurant, days }) {
+	const titleId = useId()
+	const { language } = useLanguage()
+	const t = useTranslations(messages)
+
+	return (
+		<article className={styles.restaurantCard} aria-labelledby={titleId}>
+			<h3 id={titleId}>
+				<Link to={getAdminRestaurantViewPath(restaurant.id, days)}>
+					{restaurant.name}
+				</Link>
+			</h3>
+			<dl>
+				{DASHBOARD_DEFINITIONS.map((definition) => (
+					<div key={definition.key}>
+						<dt>{getFigureLabel(definition, t, language)}</dt>
+						<dd>
+							{definition.format(
+								definition.read(restaurant),
+								language,
+							)}
+						</dd>
+					</div>
+				))}
+				<div>
+					<dt>{t('acceptsOrders')}</dt>
+					<dd>
+						<StatusBadge>
+							{t(restaurant.acceptsOrders ? 'yes' : 'no')}
+						</StatusBadge>
+					</dd>
+				</div>
+			</dl>
+		</article>
+	)
+}
+
 function RestaurantFigures({ restaurants, days }) {
+	const isMobile = useMobileViewport()
 	const { language } = useLanguage()
 	const t = useTranslations(messages)
 
@@ -45,6 +85,16 @@ function RestaurantFigures({ restaurants, days }) {
 			<h2 id="dashboard-restaurants-title">{t('restaurants')}</h2>
 			{restaurants.length === 0 ? (
 				<RequestState title={t('noRestaurants')} headingLevel="h3" />
+			) : isMobile ? (
+				<div className={styles.restaurantCards}>
+					{restaurants.map((restaurant) => (
+						<RestaurantCard
+							key={restaurant.id}
+							restaurant={restaurant}
+							days={days}
+						/>
+					))}
+				</div>
 			) : (
 				<div
 					className={styles.tableScroll}

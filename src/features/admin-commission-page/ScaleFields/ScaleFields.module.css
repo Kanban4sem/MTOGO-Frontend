@@ -57,18 +57,19 @@
 	justify-self: start;
 }
 
-@media (max-width: 36rem) {
+@media (width < 48rem) {
 	.bracket {
 		grid-template-columns: minmax(0, 1fr) 2.75rem;
 	}
 
 	.bracketName {
+		grid-row: 1;
 		padding-top: 0;
 	}
 
 	.bracket > :nth-child(2),
 	.bracket > :nth-child(3) {
-		grid-column: 1;
+		grid-column: 1 / -1;
 	}
 
 	.removeBracket {

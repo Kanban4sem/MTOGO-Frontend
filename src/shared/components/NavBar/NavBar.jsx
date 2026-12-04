@@ -2,6 +2,8 @@ import { useLanguage } from '@/shared/i18n/useLanguage.js'
 import messages from '@/shared/components/NavBar/messages.json'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
 import { Link, NavLink } from 'react-router-dom'
+import MobileNavigation from '@/shared/components/MobileNavigation/MobileNavigation.jsx'
+import { useMobileViewport } from '@/shared/hooks/useMobileViewport.js'
 import BrandLink from '@/shared/components/BrandLink/BrandLink.jsx'
 import Button from '@/shared/components/Button/Button.jsx'
 import Dropdown from '@/shared/components/Dropdown/Dropdown.jsx'
@@ -28,6 +30,7 @@ import { useNavBar } from '@/shared/components/NavBar/NavBar.hooks.js'
 import styles from '@/shared/components/NavBar/NavBar.module.css'
 
 function NavBar() {
+	const isMobile = useMobileViewport()
 	const { language } = useLanguage()
 	const t = useTranslations(messages)
 	const {
@@ -71,86 +74,99 @@ function NavBar() {
 		(!isAuthenticated || isCustomer) &&
 		itemCount > 0
 
+	const notifications = isAuthenticated && !isLoading && (
+		<NotificationDropdown
+			key={customerId ?? 'signed-in'}
+			enabled={customerId !== null}
+		/>
+	)
+
+	const navigationEntries = (
+		<>
+			<ul className={styles.entries}>
+				<li>
+					<NavLink to={RESTAURANTS_PATH}>{t('restaurants')}</NavLink>
+				</li>
+				{!isLoading && (!isAuthenticated || isCustomer) && (
+					<li>
+						<NavLink to={DELIVERY_AGENT_APPLICATION_PATH}>
+							{t('becomeDeliveryAgent')}
+						</NavLink>
+					</li>
+				)}
+			</ul>
+			<div className={styles.actions}>
+				{showBasket && (
+					<Link
+						className={styles.link}
+						to={CHECKOUT_PATH}
+						aria-label={t('basketWithCount', {
+							count: formatItemCount(itemCount, language),
+						})}
+					>
+						{t('basket')}
+						<span className={styles.basketCount}>{itemCount}</span>
+					</Link>
+				)}
+				{!isMobile && notifications}
+				{isLoading ? (
+					<span className={styles.loading} role="status">
+						{t('checkingLoginStatus')}
+					</span>
+				) : isAuthenticated ? (
+					<>
+						<Button
+							className={styles.logout}
+							label={isLoggingOut ? t('loggingOut') : t('logout')}
+							onClick={logout}
+							disabled={isLoggingOut}
+						/>
+						{navigation ? (
+							<Dropdown
+								label={navigation.label}
+								links={navigation.links}
+								buttonClassName={styles.account}
+							/>
+						) : (
+							<Link className={styles.account} to={PROFILE_PATH}>
+								{t('yourProfile')}
+							</Link>
+						)}
+					</>
+				) : (
+					<>
+						<Link className={styles.link} to={LOGIN_PATH}>
+							{t('login')}
+						</Link>
+						<Link
+							className={isMobile ? styles.link : styles.account}
+							to="/register"
+						>
+							{t('createUser')}
+						</Link>
+					</>
+				)}
+				{!isMobile && <LanguageIndicator />}
+			</div>
+		</>
+	)
+
 	return (
 		<header className={styles.header}>
 			<nav className={styles.nav} aria-label={t('mainNavigation')}>
 				<BrandLink />
-				<ul className={styles.entries}>
-					<li>
-						<NavLink to={RESTAURANTS_PATH}>
-							{t('restaurants')}
-						</NavLink>
-					</li>
-					{!isLoading && (!isAuthenticated || isCustomer) && (
-						<li>
-							<NavLink to={DELIVERY_AGENT_APPLICATION_PATH}>
-								{t('becomeDeliveryAgent')}
-							</NavLink>
-						</li>
-					)}
-				</ul>
-				<div className={styles.actions}>
-					{showBasket && (
-						<Link
-							className={styles.link}
-							to={CHECKOUT_PATH}
-							aria-label={t('basketWithCount', {
-								count: formatItemCount(itemCount, language),
-							})}
-						>
-							{t('basket')}
-							<span className={styles.basketCount}>
-								{itemCount}
-							</span>
-						</Link>
-					)}
-					{isAuthenticated && !isLoading && (
-						<NotificationDropdown
-							key={customerId ?? 'signed-in'}
-							enabled={customerId !== null}
-						/>
-					)}
-					{isLoading ? (
-						<span className={styles.loading} role="status">
-							{t('checkingLoginStatus')}
-						</span>
-					) : isAuthenticated ? (
-						<>
-							<Button
-								className={styles.logout}
-								label={
-									isLoggingOut ? t('loggingOut') : t('logout')
-								}
-								onClick={logout}
-								disabled={isLoggingOut}
-							/>
-							{navigation ? (
-								<Dropdown
-									label={navigation.label}
-									links={navigation.links}
-									buttonClassName={styles.account}
-								/>
-							) : (
-								<Link
-									className={styles.account}
-									to={PROFILE_PATH}
-								>
-									{t('yourProfile')}
-								</Link>
-							)}
-						</>
-					) : (
-						<>
-							<Link className={styles.link} to={LOGIN_PATH}>
-								{t('login')}
-							</Link>
-							<Link className={styles.account} to="/register">
-								{t('createUser')}
-							</Link>
-						</>
-					)}
-					<LanguageIndicator />
-				</div>
+				{isMobile ? (
+					<div className={styles.mobileActions}>
+						{notifications}
+						<MobileNavigation label={t('mainNavigation')}>
+							<div className={styles.mobileEntries}>
+								{navigationEntries}
+							</div>
+						</MobileNavigation>
+					</div>
+				) : (
+					navigationEntries
+				)}
 			</nav>
 		</header>
 	)

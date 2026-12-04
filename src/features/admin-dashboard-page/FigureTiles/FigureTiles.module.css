@@ -32,3 +32,18 @@
 .line {
 	font-size: 0.875rem;
 }
+
+@media (width < 48rem) {
+	.tiles {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+	}
+
+	.value {
+		overflow-wrap: anywhere;
+		white-space: normal;
+	}
+
+	.line {
+		font-size: inherit;
+	}
+}

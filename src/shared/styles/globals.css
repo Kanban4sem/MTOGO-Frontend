@@ -49,6 +49,7 @@
 
 	--mtogo-title-size: 1.5rem;
 	--mtogo-text-size: 0.9rem;
+	--mtogo-mobile-header-padding: 0.75rem 1rem;
 	--mtogo-title-shadow: 0 4px 1px rgba(0, 0, 0, 0.4);
 	--mtogo-text-shadow: 0 2px 1px rgba(0, 0, 0, 0.3);
 
@@ -382,17 +383,31 @@ a {
 	scrollbar-width: none;
 }
 
-@media (max-width: 42rem) {
-	.dashboardLayout {
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: fit-content(50%) minmax(0, 1fr);
-	}
+.dashboardLayout:has(.dashboardMobileHeader) {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto minmax(0, 1fr);
+}
 
-	.dashboardSidebar {
-		max-height: 50dvh;
-		border-inline-end: 0;
-		border-bottom: 1px solid var(--mtogo-border);
-	}
+.dashboardMobileHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: var(--mtogo-mobile-header-padding);
+	border-bottom: 1px solid var(--mtogo-border);
+	background: var(--mtogo-surface);
+}
+
+.dashboardMobileNavigation {
+	display: grid;
+	gap: 1rem;
+}
+
+.dashboardMobileNavigation .dashboardActions {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.75rem;
+	margin-top: 0;
 }
 
 .profilePage {

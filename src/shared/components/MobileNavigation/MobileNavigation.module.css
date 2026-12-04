@@ -1,0 +1,101 @@
+.toggle {
+	display: inline-grid;
+	place-items: center;
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	padding: 0;
+	border: 1px solid var(--mtogo-border);
+	border-radius: var(--mtogo-border-radius);
+	background: var(--mtogo-surface);
+	color: var(--mtogo-text-primary);
+	cursor: pointer;
+}
+
+.hamburger {
+	width: 1.125rem;
+	height: 2px;
+	border-radius: 2px;
+	background: currentColor;
+	box-shadow:
+		0 -6px currentColor,
+		0 6px currentColor;
+}
+
+.dialog {
+	position: fixed;
+	inset: 0;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	height: 100dvh;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: var(--mtogo-surface);
+	color: var(--mtogo-text-primary);
+	overscroll-behavior: contain;
+}
+
+.panel {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	gap: 1rem;
+	min-height: 100%;
+	padding: var(--mtogo-mobile-header-padding);
+	padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.controls {
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: flex-start;
+	gap: 0.75rem;
+}
+
+.controls > button {
+	flex-shrink: 0;
+}
+
+.title {
+	align-self: center;
+	min-width: 0;
+	margin-inline-end: auto;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+
+.cross {
+	display: grid;
+	place-items: center;
+}
+
+.cross::before,
+.cross::after {
+	grid-area: 1 / 1;
+	width: 1.125rem;
+	height: 2px;
+	border-radius: 2px;
+	background: currentColor;
+	content: "";
+}
+
+.cross::before {
+	transform: rotate(45deg);
+}
+
+.cross::after {
+	transform: rotate(-45deg);
+}
+
+.content {
+	align-self: center;
+	justify-self: center;
+	width: min(100%, 24rem);
+	padding-block: 0.5rem 2rem;
+	text-align: center;
+}
+
+:global(html:has(dialog[data-mobile-navigation][open])) {
+	overflow: hidden;
+}

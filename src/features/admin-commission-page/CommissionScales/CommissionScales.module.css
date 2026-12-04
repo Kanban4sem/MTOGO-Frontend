@@ -7,3 +7,9 @@
 .page h1 {
 	margin: 0;
 }
+
+@media (width < 48rem) {
+	.page :is(input, select) {
+		font-size: 1rem;
+	}
+}
