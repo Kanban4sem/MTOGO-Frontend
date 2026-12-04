@@ -7,6 +7,7 @@ import HomeLayout from '@/app/layouts/HomeLayout.jsx'
 import {
 	ADMIN_COMMISSION_SCALES_PATH,
 	ADMIN_MTOGO_PATH,
+	ADMIN_ORDERS_PATH,
 	ADMIN_PATH,
 	ADMIN_REQUESTS_PATH,
 	ADMIN_RESTAURANT_VIEW_ROUTE,
@@ -21,6 +22,7 @@ export default function AdminLayout() {
 			to: ADMIN_PATH,
 			currentOn: [ADMIN_MTOGO_PATH, ADMIN_RESTAURANT_VIEW_ROUTE],
 		},
+		{ label: t('orders'), to: ADMIN_ORDERS_PATH },
 		{ label: t('commissionScales'), to: ADMIN_COMMISSION_SCALES_PATH },
 	]
 	const requestsSection = {

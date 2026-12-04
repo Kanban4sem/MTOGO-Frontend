@@ -7,6 +7,13 @@ export function getAdminDashboard(days, signal) {
 	})
 }
 
+export function getAdminOrders({ page, restaurantId, status }, signal) {
+	const query = new URLSearchParams({ page })
+	if (restaurantId) query.set('restaurantId', restaurantId)
+	if (status) query.set('status', status)
+	return client(`/admin/orders?${query}`, { signal, cache: 'no-store' })
+}
+
 export function getCommissionScales(signal) {
 	return client('/admin/commission-scales', { signal, cache: 'no-store' })
 }

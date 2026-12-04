@@ -19,6 +19,11 @@ const AREAS = {
 		path: '/admin/requests',
 		marker: (page) => page.getByRole('heading', { name: 'Anmodninger' }),
 	},
+	'Admin orders': {
+		path: '/admin/orders',
+		marker: (page) =>
+			page.getByRole('heading', { name: 'Ordrer', level: 1 }),
+	},
 	'Delivery agent application': {
 		path: '/become-a-delivery-agent',
 		loginWarning: loginMessages.da.loginToApply,
@@ -82,6 +87,8 @@ const ROUTE_ACCESS = [
 	['Admin pages', 'signed in', 'ADMIN', 'the area'],
 	['Admin applications', 'signed in', 'ADMIN', 'the area'],
 	['Admin applications', 'signed in', 'CUSTOMER', 'denied'],
+	['Admin orders', 'logged out', 'ADMIN', 'login, then the area'],
+	['Admin orders', 'signed in', 'CUSTOMER', 'denied'],
 	[
 		'Delivery agent application',
 		'logged out',

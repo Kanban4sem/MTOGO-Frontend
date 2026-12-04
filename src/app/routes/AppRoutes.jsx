@@ -15,6 +15,7 @@ import {
 import {
 	ADMIN_COMMISSION_SCALES_PATH,
 	ADMIN_MTOGO_PATH,
+	ADMIN_ORDERS_PATH,
 	ADMIN_PATH,
 	ADMIN_REQUESTS_PATH,
 	ADMIN_RESTAURANT_VIEW_ROUTE,
@@ -75,6 +76,9 @@ const loadRestaurantOrdersPage = loadPage(
 const loadAdminDashboardPage = loadPage(
 	() => import('@/app/pages/AdminDashboardPage.jsx'),
 )
+const loadAdminOrdersPage = loadPage(
+	() => import('@/app/pages/AdminOrdersPage.jsx'),
+)
 const loadAdminMtogoPage = loadPage(
 	() => import('@/app/pages/AdminMtogoPage.jsx'),
 )
@@ -118,6 +122,7 @@ const router = createBrowserRouter(
 			</Route>
 			<Route path={ADMIN_PATH} element={<AdminLayout />}>
 				<Route index lazy={loadAdminDashboardPage} />
+				<Route path={ADMIN_ORDERS_PATH} lazy={loadAdminOrdersPage} />
 				<Route
 					path={ADMIN_REQUESTS_PATH}
 					lazy={loadAdminRequestsPage}

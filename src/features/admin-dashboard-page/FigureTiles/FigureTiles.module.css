@@ -23,6 +23,10 @@
 	color: var(--mtogo-text-secondary);
 }
 
+.label a {
+	text-decoration: underline;
+}
+
 .value {
 	font-size: 1.375rem;
 	font-weight: 700;

@@ -4,7 +4,10 @@ import messages from '@/features/admin-dashboard-page/messages.json'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
 import RequestState from '@/shared/components/RequestState/RequestState.jsx'
 import StatusBadge from '@/shared/components/StatusBadge/StatusBadge.jsx'
-import { getAdminDashboardPath } from '@/shared/data/paths.js'
+import {
+	getAdminDashboardPath,
+	getAdminOrdersPath,
+} from '@/shared/data/paths.js'
 import DashboardHeading from '@/features/admin-dashboard-page/DashboardHeading/DashboardHeading.jsx'
 import DashboardPeriod from '@/features/admin-dashboard-page/DashboardPeriod/DashboardPeriod.jsx'
 import FiguresRequest from '@/features/admin-dashboard-page/FiguresRequest/FiguresRequest.jsx'
@@ -12,15 +15,20 @@ import FigureTiles from '@/features/admin-dashboard-page/FigureTiles/FigureTiles
 import {
 	DETAIL_SECTIONS,
 	getDefinitionsInSection,
+	SECTION,
 } from '@/features/admin-dashboard-page/FigureTiles/dashboardFigures.js'
 import { useAdminDashboard } from '@/features/admin-dashboard-page/AdminDashboard/AdminDashboard.hooks.js'
 import { findDetailFigures } from '@/features/admin-dashboard-page/DashboardDetail/findDetailFigures.js'
 import styles from '@/features/admin-dashboard-page/DashboardDetail/DashboardDetail.module.css'
 
-function DetailSection({ section, figures }) {
+function DetailSection({ section, figures, restaurantId }) {
 	const t = useTranslations(messages)
 	const definitions = getDefinitionsInSection(section.key)
 	const titleId = `dashboard-detail-${section.key}-title`
+	const linkForStatus =
+		restaurantId && section.key === SECTION.OPEN_ORDERS
+			? ({ status }) => getAdminOrdersPath({ restaurantId, status })
+			: undefined
 
 	return (
 		<section className={styles.section} aria-labelledby={titleId}>
@@ -40,13 +48,14 @@ function DetailSection({ section, figures }) {
 					figures={figures}
 					ordered
 					label={t(section.lifecycleLabelKey)}
+					linkForFigure={linkForStatus}
 				/>
 			)}
 		</section>
 	)
 }
 
-function DetailFigures({ figures, days }) {
+function DetailFigures({ figures, days, restaurantId }) {
 	const t = useTranslations(messages)
 
 	if (figures === null) {
@@ -59,7 +68,12 @@ function DetailFigures({ figures, days }) {
 		)
 	}
 	return DETAIL_SECTIONS.map((section) => (
-		<DetailSection key={section.key} section={section} figures={figures} />
+		<DetailSection
+			key={section.key}
+			section={section}
+			figures={figures}
+			restaurantId={restaurantId}
+		/>
 	))
 }
 
@@ -103,11 +117,25 @@ export default function DashboardDetail({ forRestaurant = false }) {
 				onRefresh={reload}
 			/>
 			{forRestaurant && figures && (
-				<AcceptsOrders acceptsOrders={figures.acceptsOrders} />
+				<>
+					<AcceptsOrders acceptsOrders={figures.acceptsOrders} />
+					<Link
+						className={styles.ordersLink}
+						to={getAdminOrdersPath({ restaurantId })}
+					>
+						{t('viewRestaurantOrders')}
+					</Link>
+				</>
 			)}
 			<DashboardPeriod days={days} onSelect={selectPeriod} />
 			<FiguresRequest isLoading={isLoading} error={error}>
-				{() => <DetailFigures figures={figures} days={days} />}
+				{() => (
+					<DetailFigures
+						figures={figures}
+						days={days}
+						restaurantId={forRestaurant ? restaurantId : undefined}
+					/>
+				)}
 			</FiguresRequest>
 		</section>
 	)

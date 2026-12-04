@@ -4,9 +4,14 @@
 	min-width: 0;
 }
 
-.backLink {
+.backLink,
+.ordersLink {
 	justify-self: start;
 	font-weight: 600;
+}
+
+.ordersLink {
+	text-decoration: underline;
 }
 
 .section {

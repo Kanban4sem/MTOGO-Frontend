@@ -23,6 +23,7 @@ const EMPTY_RESPONSES = {
 	'GET /v1/maintenance': [],
 	'GET /v1/restaurants': [],
 	'GET /v1/admin/dashboard': { total: {}, restaurants: [] },
+	'GET /v1/admin/orders': { items: [], page: 1, totalPages: 0 },
 	'GET /v1/admin/delivery-agent-applications': [],
 	'GET /v1/delivery-agent/orders': [],
 	'GET /v1/restaurant/orders': [],

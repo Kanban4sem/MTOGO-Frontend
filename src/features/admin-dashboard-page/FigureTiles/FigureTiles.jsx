@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import messages from '@/features/admin-dashboard-page/messages.json'
 import { useLanguage } from '@/shared/i18n/useLanguage.js'
 import { useTranslations } from '@/shared/i18n/useTranslations.js'
@@ -9,6 +10,7 @@ export default function FigureTiles({
 	figures,
 	ordered = false,
 	label,
+	linkForFigure,
 }) {
 	const { language } = useLanguage()
 	const t = useTranslations(messages)
@@ -16,21 +18,33 @@ export default function FigureTiles({
 
 	return (
 		<List className={styles.tiles} aria-label={label}>
-			{definitions.map((definition) => (
-				<li key={definition.key} className={styles.tile}>
-					<span className={styles.label}>
-						{getFigureLabel(definition, t, language)}
-					</span>
-					<span className={styles.value}>
-						{definition.format(definition.read(figures), language)}
-					</span>
-					{definition.lineKey && (
-						<span className={styles.line}>
-							{t(definition.lineKey)}
+			{definitions.map((definition) => {
+				const heading = getFigureLabel(definition, t, language)
+				return (
+					<li key={definition.key} className={styles.tile}>
+						<span className={styles.label}>
+							{linkForFigure ? (
+								<Link to={linkForFigure(definition)}>
+									{heading}
+								</Link>
+							) : (
+								heading
+							)}
 						</span>
-					)}
-				</li>
-			))}
+						<span className={styles.value}>
+							{definition.format(
+								definition.read(figures),
+								language,
+							)}
+						</span>
+						{definition.lineKey && (
+							<span className={styles.line}>
+								{t(definition.lineKey)}
+							</span>
+						)}
+					</li>
+				)
+			})}
 		</List>
 	)
 }

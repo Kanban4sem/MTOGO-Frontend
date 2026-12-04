@@ -1,0 +1,36 @@
+{
+	"da": {
+		"title": "Ordrer",
+		"restaurant": "Restaurant",
+		"restaurantWithId": "Restaurant #{restaurantId}",
+		"allRestaurants": "Alle restauranter",
+		"status": "Status",
+		"allStatuses": "Alle statusser",
+		"orderId": "Ordre-ID",
+		"placedAt": "Bestilt",
+		"total": "I alt",
+		"loading": "Henter ordrer",
+		"ordersFailed": "Ordrerne kunne ikke hentes",
+		"restaurantsFailed": "Restaurantfilteret kunne ikke indlæses.",
+		"retry": "Prøv igen",
+		"noOrders": "Der er ingen ordrer endnu.",
+		"noMatches": "Ingen ordrer matcher filtrene."
+	},
+	"en": {
+		"title": "Orders",
+		"restaurant": "Restaurant",
+		"restaurantWithId": "Restaurant #{restaurantId}",
+		"allRestaurants": "All restaurants",
+		"status": "Status",
+		"allStatuses": "All statuses",
+		"orderId": "Order ID",
+		"placedAt": "Placed",
+		"total": "Total",
+		"loading": "Loading orders",
+		"ordersFailed": "Orders could not be loaded",
+		"restaurantsFailed": "The restaurant filter could not be loaded.",
+		"retry": "Try again",
+		"noOrders": "There are no orders yet.",
+		"noMatches": "No orders match the filters."
+	}
+}
